@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sports Buddy · Tournament strength lab</title>
+<style>
+body{font:17px/1.55 system-ui,sans-serif;margin:0;background:#f4f7fa;color:#193149}main{max-width:850px;margin:36px auto;padding:24px}h1{line-height:1.15}header p{max-width:720px}.panel{background:white;padding:24px;border:1px solid #ccd6df;border-radius:12px;margin:22px 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:20px}label{display:block;font-weight:650}input,select,button{font:inherit;padding:10px;border:1px solid #8295a7;border-radius:5px;box-sizing:border-box}input,select{width:100%;margin-top:6px}small{display:block;color:#4a6073;font-weight:400}button{background:#165b48;color:white;cursor:pointer;margin-top:20px}button:disabled{opacity:.6}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid #dde3e9}caption{text-align:left;font-weight:bold;margin:10px 0}.scroll{overflow-x:auto}#error{color:#a02020}.bar{display:inline-block;background:#327d67;height:12px;min-width:1px}a{color:#165b48}@media(max-width:560px){main{margin:0;padding:16px}.fields{grid-template-columns:1fr}.panel{padding:16px}}
+</style></head>
+<body><main>
+<nav aria-label="Tournament Lab modes"><strong aria-current="page">Strength experiment</strong> · <a href="test-bracket.html">Test My Bracket</a></nav><header><small>SPORTS BUDDY · PS4 SIMULATION</small><h1>Tournament strength lab</h1><p>How does a team’s strength advantage affect its chance of winning a tournament?</p><p>Follow one team through a single-elimination tournament. Every opponent has the same strength. A 10-point advantage gives your team a 60% chance in each game. This is a simplified experiment, not a forecast for a named team.</p></header>
+<form id="controls" class="panel"><div class="fields">
+<label>Strength advantage (percentage points)<input name="advantage" type="number" min="0" max="50" step="any" value="10" required><small>0–50. Added to a 50% game-win chance.</small></label>
+<label>Teams in tournament<select name="teams"><option>2</option><option>4</option><option>8</option><option>16</option><option>32</option><option selected>64</option></select><small>2, 4, 8, 16, 32 or 64; no byes.</small></label>
+<label>Tournaments to simulate<input name="trials" type="number" min="100" max="100000" step="1" value="20000" required><small>100–100,000, whole numbers.</small></label>
+<label>Random seed (optional to change)<input name="seed" type="number" min="1" max="2147483647" step="1" value="212" required><small>Leave this at 212. Change it to try a different batch of tournaments. The same number and settings repeat the same results.</small></label>
+</div><button type="submit">Run simulation</button><p id="error" role="alert"></p></form>
+<section id="results" class="panel" aria-live="polite"><p>Choose settings and run the simulation.</p></section>
+<p><a href="../../index.html">← Back to Sports Buddy</a></p>
+</main><script src="sim.js"></script><script src="app.js"></script></body></html>

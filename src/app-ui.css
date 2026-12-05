@@ -1,0 +1,40 @@
+:root{--muted:#aab3c4;--text2:#c6cddd}
+.header-inner{padding:18px 24px 0;gap:16px}
+.header-inner>div:first-child{padding-right:112px;min-width:0;max-width:100%}
+.logo{font-size:clamp(19px,2.4vw,25px);line-height:1.3;overflow-wrap:anywhere}
+.logo-sub{font-size:12px;text-transform:none;letter-spacing:.2px;margin:3px 0 8px}
+.tabs{flex-basis:100%;max-width:100%;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:0 0 3px}
+.tab{padding:13px 17px;font-family:var(--font-r);font-size:14px;text-transform:none;letter-spacing:0;flex-shrink:0;border-radius:8px 8px 0 0;color:var(--text2)}
+.tab.active{color:#fff;animation:none;background:var(--primary)}
+.tab-flash{display:none}
+.panel.active{animation:none;opacity:1}
+.sbtn{font-family:var(--font-r);text-transform:none;letter-spacing:0;font-size:14px;min-height:44px;border-radius:8px;padding:11px 20px}
+.sbtn.pri:hover{transform:none}
+.sbtn:disabled{opacity:.55}
+.bb-account-link{top:18px;min-height:40px;font-family:var(--font-r)}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.sim-head p{font-size:14px;line-height:1.65;letter-spacing:0}
+.bb-page-head{text-align:center;margin:22px 0 28px}
+.bb-page-head h2{font-family:var(--font-h);font-size:38px;line-height:1.2}
+.bb-page-head h2 span{color:var(--gold)}
+.bb-page-head p{color:var(--muted);font-size:14px;line-height:1.65;margin-top:8px}
+#panel-saved{max-width:1100px;margin:0 auto}
+#savedBracketPanel{background:none;border:0;padding:0;max-width:none;margin:0}
+#savedBracketPanel>summary{font-size:16px;color:var(--text2);margin-bottom:12px;cursor:pointer}
+.bb-season-notice{max-width:1100px;margin:0 auto 28px;padding:16px 20px;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;background:var(--bg2);display:flex;align-items:center;justify-content:space-between;gap:16px;line-height:1.6}
+.bb-season-kicker{display:block;color:var(--gold);font-size:12px;font-weight:700;margin-bottom:3px}
+.bb-season-notice p{font-size:14px}.bb-season-notice strong{white-space:nowrap}
+.bb-season-current{font-size:12px;color:var(--text2)}
+.bb-season-current a{display:block;color:var(--gold);text-underline-offset:3px}
+@media(max-width:650px){
+  .main{padding:16px 14px}.header-inner{padding:14px 14px 0;gap:8px}
+  .header-inner>div:first-child{padding-right:86px}
+  .bb-account-link{position:absolute;top:14px;right:14px;margin:0;font-size:12px;padding:8px 10px}
+  .tab{padding:12px 13px;font-size:13px}
+  .bb-season-notice{flex-direction:column;align-items:flex-start;padding:14px 16px;gap:8px;margin-bottom:20px}
+  .bb-season-notice strong{white-space:normal}
+  .bb-season-notice{line-height:1.45;gap:7px}
+  .sim-head h2,.bb-page-head h2{font-size:30px}
+  .sim-ctrl .sbtn{flex:1 1 auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.panel,.panel.exit{animation:none!important}.sbtn,.tab{transition:none}}

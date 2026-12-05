@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-22T14:36:28Z",
+  "season": 2026,
+  "week": 7,
+  "scope": "context-only",
+  "insights": [
+    {
+      "id": "ne-chi-guard-continuity",
+      "title": "New England changes both guards after its best recent sack stretch",
+      "teamCodes": [
+        "NE",
+        "CHI"
+      ],
+      "category": "offensive-line",
+      "summary": "New England confirmed Walter Rouse and Matt Pryor as Thursday starters after ruling out Alijah Vera-Tucker and Ben Brown. Morgan Moses remains questionable. The prior game against the Jets produced no sacks allowed despite line changes.",
+      "whyItMatters": "Inference: watch protection communication and the actual tackle combination, rather than assuming the season average describes this line. Counterevidence: New England allowed only two sacks in its last three games; zero sacks does not mean zero pressure. Both teams have four calendar days between games. No injury-based point adjustment is justified.",
+      "confidence": "high",
+      "status": "watch",
+      "expiresAt": "2026-10-23T00:15:00Z",
+      "scoreAdjustment": null,
+      "stats": [
+        {
+          "label": "NE sack-allowed proxy, early vs recent",
+          "value": "Weeks 1\u20133: 9 / (86 attempts + 9 sacks) = 9.47%; Weeks 4\u20136: 2 / (103 + 2) = 1.90%; three games each",
+          "cutoff": "Completed 2026 regular-season Weeks 1\u20136, through 2026-10-19; downloaded 2026-10-22. No Week 7 result used."
+        },
+        {
+          "label": "NE Week 6 protection outcome",
+          "value": "0 sacks / 32 attempts; NYJ entered that game with 17 defensive sacks",
+          "cutoff": "Completed NE\u2013NYJ game on 2026-10-18; NYJ prior Weeks 1\u20135."
+        },
+        {
+          "label": "CHI defensive sack proxy",
+          "value": "17 credited defensive sacks / 180 opponent attempt-plus-sack plays = 9.44%; five sacks in Week 6",
+          "cutoff": "Completed 2026 regular-season Weeks 1\u20136, through 2026-10-19; downloaded 2026-10-22. No Week 7 result used."
+        },
+        {
+          "label": "Scheduled rest",
+          "value": "NE 4 calendar days; CHI 4 calendar days",
+          "cutoff": "Both played 2026-10-18; next kickoff 2026-10-23T00:15:00Z."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Patriots final Week 7 injury report analysis",
+          "url": "https://www.patriots.com/news/injury-report-analysis-patriots-rule-out-five-players-for-thursday-night-football-vs-the-bears",
+          "publishedAt": "2026-10-21",
+          "eventDate": "2026-10-21",
+          "fact": "Vrabel confirmed Rouse and Pryor as starters. Vera-Tucker and Brown are out; Moses is questionable. The projected tackle arrangement remains conditional.",
+          "publishedTimeAsDisplayed": "Oct 21, 2026 at 03:14 PM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "Patriots at Bears game preview",
+          "url": "https://www.patriots.com/news/game-preview-patriots-at-bears-nfl-week-7",
+          "publishedAt": "2026-10-21",
+          "eventDate": "2026-10-18",
+          "fact": "New England allowed no sack against the Jets; New York entered that game with 17 defensive sacks. The displayed publication date differs from an earlier search snippet.",
+          "publishedTimeAsDisplayed": "Oct 21, 2026 at 02:53 AM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "nflverse 2026 weekly team statistics",
+          "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-19",
+          "retrievedAt": "2026-10-22T14:19:53.662Z",
+          "fact": "NE attempts/sacks are 86/9 in Weeks 1\u20133 and 103/2 in Weeks 4\u20136. CHI has 17 credited defensive sacks; opponent attempts plus sacks total 180."
+        },
+        {
+          "title": "nflverse schedules and completed results",
+          "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-19",
+          "retrievedAt": "2026-10-22T14:19:53.431Z",
+          "fact": "Both clubs played October 18 and meet October 22 at Soldier Field; each schedule rest field is four calendar days."
+        }
+      ]
+    },
+    {
+      "id": "no-pit-right-guard-watch",
+      "title": "New Orleans practiced with a replacement right guard after the Giants win",
+      "teamCodes": [
+        "NO",
+        "PIT"
+      ],
+      "category": "offensive-line",
+      "summary": "Cesar Ruiz did not finish the Giants game with a knee issue and did not practice Wednesday. Jeremiah Wright finished that game and worked with the starters during the media-open portion of Wednesday practice.",
+      "whyItMatters": "Inference: the right-side pairing deserves attention against Pittsburgh, independently of the Saints\u2019 34-point result. Counterevidence: Wednesday participation and a brief open-practice observation do not confirm Sunday\u2019s starting lineup. Recent sack totals are a small, opponent-dependent sample and do not measure the replacement\u2019s individual quality.",
+      "confidence": "high",
+      "status": "watch",
+      "expiresAt": "2026-10-25T13:30:00Z",
+      "scoreAdjustment": null,
+      "stats": [
+        {
+          "label": "NO sack-allowed proxy, recent window",
+          "value": "Weeks 4\u20136: 3 sacks / (103 attempts + 3 sacks) = 2.83%; three games",
+          "cutoff": "Completed 2026 regular-season Weeks 1\u20136, through 2026-10-19; downloaded 2026-10-22. No Week 7 result used."
+        },
+        {
+          "label": "PIT defensive sack proxy",
+          "value": "16 credited sacks / 217 opponent attempt-plus-sack plays = 7.37%; six games",
+          "cutoff": "Completed 2026 regular-season Weeks 1\u20136, through 2026-10-19; downloaded 2026-10-22. No Week 7 result used."
+        },
+        {
+          "label": "Latest NO result",
+          "value": "NO 34, NYG 27 on October 18",
+          "cutoff": "Completed 2026-10-18 game; preceding Wednesday practice on 2026-10-21."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Saints practice report within the Mickey Loomis feature",
+          "url": "https://www.neworleanssaints.com/news/executive-vice-president-gm-mickey-loomis-sees-path-to-success-for-new-orleans-saints",
+          "publishedAt": "2026-10-21",
+          "eventDate": "2026-10-21",
+          "fact": "Ruiz did not finish the Giants game and missed Wednesday practice; Wright worked with the starters during the portion open to media.",
+          "publishedTimeAsDisplayed": "Oct 21, 2026 at 11:45 AM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "nflverse 2026 weekly team statistics",
+          "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-19",
+          "retrievedAt": "2026-10-22T14:19:53.662Z",
+          "fact": "NO allowed three sacks on 103 attempts in Weeks 4\u20136. PIT has 16 credited defensive sacks against 217 opponent attempt-plus-sack plays through Week 6."
+        },
+        {
+          "title": "nflverse schedules and completed results",
+          "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-19",
+          "retrievedAt": "2026-10-22T14:19:53.431Z",
+          "fact": "New Orleans won 34\u201327 at the Giants on October 18; PIT\u2013NO is scheduled at Stade de France on October 25."
+        }
+      ]
+    },
+    {
+      "id": "pit-no-paris-preparation",
+      "title": "Paris preparation differs; New Orleans is the designated home team at a neutral venue",
+      "teamCodes": [
+        "PIT",
+        "NO"
+      ],
+      "category": "schedule-travel",
+      "summary": "New Orleans arrived in Paris Monday directly after its Giants game. Pittsburgh planned a Thursday-night flight and Friday arrival. Both have seven calendar days between games; the public schedule marks Stade de France neutral.",
+      "whyItMatters": "Paris is a neutral venue despite the New Orleans home designation. The v4 model now removes the baseline home advantage and symmetrizes the ridge score means. Earlier archived forecasts retain their original home designation bias. Preparation and travel reporting remain context only.",
+      "confidence": "high",
+      "status": "supported",
+      "expiresAt": "2026-10-25T13:30:00Z",
+      "scoreAdjustment": null,
+      "stats": [
+        {
+          "label": "Schedule venue and rest",
+          "value": "Stade de France; location=Neutral; PIT 7 calendar days, NO 7",
+          "cutoff": "Week 7 schedule retrieved 2026-10-22; kickoff 2026-10-25T13:30:00Z."
+        },
+        {
+          "label": "Prior game workload context",
+          "value": "PIT beat TB 26\u201319 in overtime on October 18; NO beat NYG 34\u201327 on October 18",
+          "cutoff": "Completed 2026 regular-season Weeks 1\u20136, through 2026-10-19; downloaded 2026-10-22. No Week 7 result used."
+        },
+        {
+          "label": "Cached model limitation",
+          "value": "NO 24.0 / PIT 21.9 is unchanged; neutral-site indicator is absent from active normalized model inputs",
+          "cutoff": "Local model/build.py and data/app-data.json inspected 2026-10-22; scoring data through 2026-10-12."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Saints arrival and Paris preparation",
+          "url": "https://www.neworleanssaints.com/news/new-orleans-saints-aware-prepared-to-deal-with-paris-unrest",
+          "publishedAt": "2026-10-19",
+          "eventDate": "2026-10-19",
+          "fact": "The Saints arrived Monday directly from the Giants game; Moore described acclimation and a normal Wednesday-through-Sunday work pattern.",
+          "publishedTimeAsDisplayed": "Oct 19, 2026 at 04:00 PM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "Steelers Week 7 travel blog",
+          "url": "https://www.steelers.com/news/week-7-blog-the-stacking-has-begun",
+          "publishedAt": "2026-10-21",
+          "eventDate": "2026-10-21",
+          "fact": "The team described a planned Thursday-night departure and Friday arrival, with plans to complete most game planning before departure. This was a plan, not confirmation of a completed flight.",
+          "publishedTimeAsDisplayed": "Oct 21, 2026 at 07:01 PM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "Steelers recovery and travel preparation",
+          "url": "https://www.steelers.com/news/ready-to-fly",
+          "publishedAt": "2026-10-21",
+          "eventDate": "2026-10-21",
+          "fact": "McCarthy discussed recovery after Tampa Bay overtime and heat, retaining most preparation in Pittsburgh, and the challenges of a normal seven-day international week.",
+          "publishedTimeAsDisplayed": "Oct 21, 2026 at 06:40 PM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "nflverse schedules and completed results",
+          "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-19",
+          "retrievedAt": "2026-10-22T14:19:53.431Z",
+          "fact": "PIT\u2013NO is explicitly location=Neutral at Stade de France. Both rest fields equal seven; PIT\u2013TB has overtime=1 and a 26\u201319 final."
+        }
+      ]
+    },
+    {
+      "id": "sea-close-losses-protection",
+      "title": "Seattle\u2019s narrow losses coexist with a worsening recent sack rate",
+      "teamCodes": [
+        "SEA",
+        "KC"
+      ],
+      "category": "efficiency-context",
+      "summary": "Seattle\u2019s three losses total eight points, with six interceptions, four lost fumbles and ten sacks allowed in those games. Its latest two games produced ten sacks on 90 attempt-plus-sack plays. Anthony Bradford has only opened a return-to-practice window; Christian Haynes started the previous five games in his place.",
+      "whyItMatters": "Inference: close margins alone do not establish a rebound; protection and ball security need separate review. Counterevidence: selecting only losses conditions on the outcome, two games are a tiny sample, and sacks depend on opponents and quarterback decisions. Bradford\u2019s practice window does not confirm activation or a new starting guard. Seattle has ten calendar rest days versus Kansas City\u2019s seven.",
+      "confidence": "high",
+      "status": "supported",
+      "expiresAt": "2026-10-26T00:20:00Z",
+      "scoreAdjustment": null,
+      "stats": [
+        {
+          "label": "SEA losses and mistakes",
+          "value": "31\u201333 WAS, 29\u201332 SF, 14\u201317 DEN; aggregate loss margin 8; 6 interceptions + 4 lost fumbles; 10 sacks",
+          "cutoff": "Completed SEA games through 2026-10-15; three selected losses in Weeks 3, 5 and 6."
+        },
+        {
+          "label": "SEA sack-allowed proxy",
+          "value": "Latest two games: 10 / (80 attempts + 10 sacks) = 11.11%; first four: 6 / (118 + 6) = 4.84%",
+          "cutoff": "SEA completed games through 2026-10-15; windows have two and four games respectively."
+        },
+        {
+          "label": "Week 7 rest",
+          "value": "SEA 10 calendar days; KC 7",
+          "cutoff": "SEA last played 2026-10-15; KC 2026-10-18; next game 2026-10-25."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Seahawks open Anthony Bradford\u2019s practice window",
+          "url": "https://www.seahawks.com/news/seahawks-guard-anthony-bradford-designated-for-return-to-practice",
+          "publishedAt": "2026-10-19",
+          "eventDate": "2026-10-19",
+          "fact": "Bradford was designated to return to practice. Haynes had started the preceding five games in his place; Stephens also had right-guard snaps. Activation was not announced.",
+          "publishedTimeAsDisplayed": "Oct 19, 2026 at 02:58 PM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "Seahawks Week 7 Wednesday practice report",
+          "url": "https://www.seahawks.com/news/2026-week-7-injury-report-chiefs-at-seahawks",
+          "publishedAt": "2026-10-21",
+          "eventDate": "2026-10-21",
+          "fact": "Bradford and Beau Stephens were limited. The displayed update time precedes the publication clock, so neither is used to infer a later update sequence.",
+          "publishedTimeAsDisplayed": "Oct 21, 2026 at 04:39 PM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "nflverse 2026 weekly team statistics",
+          "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-19",
+          "retrievedAt": "2026-10-22T14:19:53.662Z",
+          "fact": "SEA loss-game rows total six interceptions, four lost fumbles and ten sacks. Its latest two games have 80 attempts and ten sacks; first four have 118 attempts and six sacks."
+        },
+        {
+          "title": "nflverse schedules and completed results",
+          "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-19",
+          "retrievedAt": "2026-10-22T14:19:53.431Z",
+          "fact": "SEA lost by two, three and three points to WAS, SF and DEN. Its next scheduled game is KC, with ten versus seven calendar days of rest."
+        }
+      ]
+    },
+    {
+      "id": "kc-opponent-mix-tackle-watch",
+      "title": "Kansas City\u2019s unbeaten record needs opponent context and a fresh tackle check",
+      "teamCodes": [
+        "KC",
+        "SEA"
+      ],
+      "category": "opponent-strength",
+      "summary": "Kansas City is 5\u20130 with a 140\u201383 scoring line. Its last three opponents are currently 3\u201314 combined, or 3\u201311 excluding their games against Kansas City. Wednesday\u2019s report lists Jaylon Moore and Josh Simmons as nonparticipants, while Mahomes and Trey Smith practiced fully.",
+      "whyItMatters": "Inference: opponent mix and the tackle combination are better checks than treating the record as a complete matchup rating. Counterevidence: removing KC games changes the comparison, these records are not opponent-adjusted ratings, and Wednesday DNP is not a Sunday absence. Seattle\u2019s own mistakes also matter. No new playcaller, scheme change or numerical injury adjustment is established.",
+      "confidence": "medium",
+      "status": "watch",
+      "expiresAt": "2026-10-26T00:20:00Z",
+      "scoreAdjustment": null,
+      "stats": [
+        {
+          "label": "KC through Week 6",
+          "value": "5\u20130 in five games; 140 points for, 83 against; Week 5 bye",
+          "cutoff": "Completed 2026 regular-season Weeks 1\u20136, through 2026-10-19; downloaded 2026-10-22. No Week 7 result used."
+        },
+        {
+          "label": "KC\u2019s last three opponents",
+          "value": "MIA 0\u20135, LV 3\u20133, LAC 0\u20136; combined 3\u201314; excluding each KC loss, combined 3\u201311",
+          "cutoff": "Opponent records through completed Week 6; descriptive retrospective context, not ratings available before those past games."
+        },
+        {
+          "label": "KC pass protection / rush proxies",
+          "value": "6 sacks allowed / 164 attempt-plus-sack plays = 3.66%; 7 credited defensive sacks / 192 opponent attempt-plus-sack plays = 3.65%; five games",
+          "cutoff": "Completed 2026 regular-season Weeks 1\u20136, through 2026-10-19; downloaded 2026-10-22. No Week 7 result used."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Chiefs Week 7 Wednesday injury report",
+          "url": "https://www.chiefs.com/news/week-7-injury-report-chiefs-vs-seahawks-2026",
+          "publishedAt": "2026-10-21",
+          "eventDate": "2026-10-21",
+          "fact": "Moore was DNP with a concussion; Simmons DNP with back/non-injury personal reasons. Mahomes and Trey Smith were full participants. No final Sunday designations were given.",
+          "publishedTimeAsDisplayed": "Oct 21, 2026 at 05:38 PM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "nflverse 2026 weekly team statistics",
+          "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-19",
+          "retrievedAt": "2026-10-22T14:19:53.662Z",
+          "fact": "KC has six sacks suffered on 158 attempts and seven credited defensive sacks against 192 opponent attempt-plus-sack plays. Weeks 1\u20134 and 6 supply five games."
+        },
+        {
+          "title": "nflverse schedules and completed results",
+          "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-19",
+          "retrievedAt": "2026-10-22T14:19:53.431Z",
+          "fact": "KC is 5\u20130 with 140\u201383 points. Its latest three opponents MIA, LV and LAC have current records 0\u20135, 3\u20133 and 0\u20136; removing their three KC losses gives 3\u201311."
+        }
+      ]
+    }
+  ]
+}

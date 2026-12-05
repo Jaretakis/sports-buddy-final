@@ -1,0 +1,4 @@
+project_id = "bracket-buddy-ps3"
+
+[functions.bracket-api]
+verify_jwt = false

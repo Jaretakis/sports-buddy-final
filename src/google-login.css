@@ -1,0 +1,27 @@
+.bb-account-link{position:absolute;right:24px;top:12px;border:1px solid #444;background:#17171c;color:#fff;border-radius:7px;padding:8px 12px;font:600 12px 'Barlow',sans-serif;cursor:pointer;z-index:3}
+.bb-login{position:fixed;inset:0;z-index:1000;overflow:auto;background:#0c0d11;color:#f4f3ef;font-family:'Barlow',sans-serif;display:grid;place-items:center;padding:32px 24px}
+.bb-login::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 70%,#9d201d35,transparent 55%),linear-gradient(125deg,transparent 55%,#ffffff03 55%);pointer-events:none}
+.bb-login-layout{position:relative;max-width:1020px;width:100%;display:grid;grid-template-columns:1.15fr 1fr;gap:72px;align-items:center}
+.bb-login-brand{font:700 24px 'Barlow Condensed',sans-serif;letter-spacing:1px;text-decoration:none;color:#fff}
+.bb-login-brand span{color:#ea3b2e}
+.bb-login-kicker{font-size:11px;font-weight:700;letter-spacing:3px;color:#f09453;margin-top:70px;margin-bottom:20px}
+.bb-login h1{font:800 clamp(52px,8vw,94px)/.98 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-1px;margin:0 0 24px}
+.bb-login h1 span{color:#ee4436}
+.bb-login-intro{font-size:17px;line-height:1.7;color:#a5a5ad;max-width:340px}
+.bb-login-features{display:flex;gap:22px;margin-top:34px;flex-wrap:wrap}
+.bb-login-features strong{display:block;font:700 28px 'Barlow Condensed',sans-serif}
+.bb-login-features small{font-size:10px;letter-spacing:1px;color:#a5a5ad;text-transform:uppercase}
+.bb-login-card{border:1px solid #34343e;border-radius:18px;background:#191a21;padding:38px;box-shadow:0 28px 80px #0005}
+.bb-login-card h2{font:700 30px 'Barlow Condensed',sans-serif;margin:0 0 10px;text-transform:none}
+.bb-login-card p{color:#b2b3bd;font-size:14px;line-height:1.6;margin:0 0 26px}
+.bb-google{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:#202124;border:0;border-radius:8px;padding:15px;font:600 15px 'Barlow',sans-serif;cursor:pointer}
+.bb-google:disabled{opacity:.6;cursor:default}
+.bb-google svg{width:20px;height:20px;flex-shrink:0}
+.bb-login-status{margin-top:18px!important;margin-bottom:0!important;font-size:12px!important;color:#c2c3cc!important;min-height:38px}
+.bb-login-guest{display:block;width:100%;border:1px solid #494955;border-radius:8px;background:transparent;color:#eee;padding:13px;margin-top:20px;cursor:pointer;font:600 14px 'Barlow',sans-serif}
+.bb-login-divider{display:flex;align-items:center;gap:12px;color:#7e7f8a;font-size:11px;margin:24px 0 0}
+.bb-login-divider::before,.bb-login-divider::after{content:'';flex:1;height:1px;background:#373741}
+.bb-login-foot{font-size:11px!important;color:#898a96!important;margin-top:24px!important;margin-bottom:0!important;text-align:center}
+.bb-login[hidden]{display:none!important}
+.bb-login button:focus-visible,.bb-login-brand:focus-visible,.bb-account-link:focus-visible{outline:3px solid #f09453;outline-offset:4px}
+@media(max-width:760px){.bb-login-layout{grid-template-columns:1fr;gap:32px;max-width:440px}.bb-login-kicker{margin-top:32px}.bb-login h1{font-size:58px}.bb-login-intro{font-size:14px}.bb-login-features{margin-top:22px}.bb-login-card{padding:26px}.bb-account-link{position:static;display:block;margin:10px 24px}}

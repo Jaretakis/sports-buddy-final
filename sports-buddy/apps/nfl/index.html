@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171817" />
+    <meta
+      name="description"
+      content="NFL Buddy is a local weekly football picks and forecast workspace."
+    />
+    <title>NFL Buddy · Local weekly picks</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/history.css" />
+    <link rel="stylesheet" href="../../src/nfl-desk.css" />
+  <link rel="stylesheet" href="theme.css" data-sports-buddy-theme>
+</head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="app-header">
+        <div class="header-inner">
+          <a class="brand" href="#" aria-label="NFL Buddy home">
+            <span class="brand-icon" aria-hidden="true">N</span>
+            <span>
+              <span class="brand-name">NFL BUDDY</span>
+              <span class="brand-sub">Weekly forecast lab</span>
+            </span>
+          </a>
+          <span class="local-badge">LOCAL ONLY</span>
+        </div>
+      </header>
+
+      <main class="page" aria-labelledby="page-title">
+        <section class="loading" aria-live="polite">
+          <span class="loading-mark" aria-hidden="true"></span>
+          <p>Loading this week’s slate…</p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>NFL Buddy runs in this browser. Picks stay on this local device.</p>
+        <span class="footer-rule" aria-hidden="true"></span>
+        <p>Built for weekly decision making.</p>
+      </footer>
+    </div>
+
+    <div id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="dialog-root"></div>
+
+    <script src="../../data/team-logos.js"></script>
+    <script src="../../src/team-logos.js"></script>
+    <script src="../../src/market-core.js"></script>
+    <script src="../../src/nfl-picks.js"></script>
+    <script src="../../src/nfl-desk.js"></script>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

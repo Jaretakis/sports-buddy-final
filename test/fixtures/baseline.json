@@ -1,0 +1,2078 @@
+{
+  "original": {
+    "east": {
+      "name": "East",
+      "r64": [
+        {
+          "team1": "Duke",
+          "team2": "Siena",
+          "winner": "Duke",
+          "loser": "Siena",
+          "winPct": 1,
+          "team1Seed": 1,
+          "team2Seed": 16,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Ohio State",
+          "team2": "TCU",
+          "winner": "Ohio State",
+          "loser": "TCU",
+          "winPct": 0.612,
+          "team1Seed": 8,
+          "team2Seed": 9,
+          "winnerSeed": 8
+        },
+        {
+          "team1": "St. John's",
+          "team2": "Northern Iowa",
+          "winner": "St. John's",
+          "loser": "Northern Iowa",
+          "winPct": 1,
+          "team1Seed": 5,
+          "team2Seed": 12,
+          "winnerSeed": 5
+        },
+        {
+          "team1": "Kansas",
+          "team2": "Cal Baptist",
+          "winner": "Kansas",
+          "loser": "Cal Baptist",
+          "winPct": 1,
+          "team1Seed": 4,
+          "team2Seed": 13,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "Louisville",
+          "team2": "South Florida",
+          "winner": "South Florida",
+          "loser": "Louisville",
+          "winPct": 0.823,
+          "team1Seed": 6,
+          "team2Seed": 11,
+          "winnerSeed": 11
+        },
+        {
+          "team1": "Michigan State",
+          "team2": "North Dakota State",
+          "winner": "Michigan State",
+          "loser": "North Dakota State",
+          "winPct": 1,
+          "team1Seed": 3,
+          "team2Seed": 14,
+          "winnerSeed": 3
+        },
+        {
+          "team1": "UCLA",
+          "team2": "UCF",
+          "winner": "UCLA",
+          "loser": "UCF",
+          "winPct": 0.968,
+          "team1Seed": 7,
+          "team2Seed": 10,
+          "winnerSeed": 7
+        },
+        {
+          "team1": "UConn",
+          "team2": "Furman",
+          "winner": "UConn",
+          "loser": "Furman",
+          "winPct": 1,
+          "team1Seed": 2,
+          "team2Seed": 15,
+          "winnerSeed": 2
+        }
+      ],
+      "r32": [
+        {
+          "team1": "Duke",
+          "team2": "Ohio State",
+          "winner": "Duke",
+          "loser": "Ohio State",
+          "winPct": 1,
+          "team1Seed": 1,
+          "team2Seed": 8,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "St. John's",
+          "team2": "Kansas",
+          "winner": "Kansas",
+          "loser": "St. John's",
+          "winPct": 0.30900000000000005,
+          "team1Seed": 5,
+          "team2Seed": 4,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "South Florida",
+          "team2": "Michigan State",
+          "winner": "Michigan State",
+          "loser": "South Florida",
+          "winPct": 1,
+          "team1Seed": 11,
+          "team2Seed": 3,
+          "winnerSeed": 3
+        },
+        {
+          "team1": "UCLA",
+          "team2": "UConn",
+          "winner": "UConn",
+          "loser": "UCLA",
+          "winPct": 0.998,
+          "team1Seed": 7,
+          "team2Seed": 2,
+          "winnerSeed": 2
+        }
+      ],
+      "s16": [
+        {
+          "team1": "Duke",
+          "team2": "Kansas",
+          "winner": "Duke",
+          "loser": "Kansas",
+          "winPct": 1,
+          "team1Seed": 1,
+          "team2Seed": 4,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Michigan State",
+          "team2": "UConn",
+          "winner": "Michigan State",
+          "loser": "UConn",
+          "winPct": 0.5,
+          "team1Seed": 3,
+          "team2Seed": 2,
+          "winnerSeed": 3
+        }
+      ],
+      "e8": [
+        {
+          "team1": "Duke",
+          "team2": "Michigan State",
+          "winner": "Duke",
+          "loser": "Michigan State",
+          "winPct": 1,
+          "team1Seed": 1,
+          "team2Seed": 3,
+          "winnerSeed": 1
+        }
+      ],
+      "winner": "Duke",
+      "winnerSeed": 1,
+      "winnerWinPct": 1
+    },
+    "west": {
+      "name": "West",
+      "r64": [
+        {
+          "team1": "Arizona",
+          "team2": "LIU",
+          "winner": "Arizona",
+          "loser": "LIU",
+          "winPct": 1,
+          "team1Seed": 1,
+          "team2Seed": 16,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Villanova",
+          "team2": "Utah State",
+          "winner": "Utah State",
+          "loser": "Villanova",
+          "winPct": 0.642,
+          "team1Seed": 8,
+          "team2Seed": 9,
+          "winnerSeed": 9
+        },
+        {
+          "team1": "Wisconsin",
+          "team2": "High Point",
+          "winner": "Wisconsin",
+          "loser": "High Point",
+          "winPct": 0.957,
+          "team1Seed": 5,
+          "team2Seed": 12,
+          "winnerSeed": 5
+        },
+        {
+          "team1": "Arkansas",
+          "team2": "Hawai'i",
+          "winner": "Arkansas",
+          "loser": "Hawai'i",
+          "winPct": 1,
+          "team1Seed": 4,
+          "team2Seed": 13,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "BYU",
+          "team2": "NC State",
+          "winner": "BYU",
+          "loser": "NC State",
+          "winPct": 1,
+          "team1Seed": 6,
+          "team2Seed": 11,
+          "winnerSeed": 6
+        },
+        {
+          "team1": "Gonzaga",
+          "team2": "Kennesaw State",
+          "winner": "Gonzaga",
+          "loser": "Kennesaw State",
+          "winPct": 1,
+          "team1Seed": 3,
+          "team2Seed": 14,
+          "winnerSeed": 3
+        },
+        {
+          "team1": "Miami (FL)",
+          "team2": "Missouri",
+          "winner": "Miami (FL)",
+          "loser": "Missouri",
+          "winPct": 0.999,
+          "team1Seed": 7,
+          "team2Seed": 10,
+          "winnerSeed": 7
+        },
+        {
+          "team1": "Purdue",
+          "team2": "Queens",
+          "winner": "Purdue",
+          "loser": "Queens",
+          "winPct": 1,
+          "team1Seed": 2,
+          "team2Seed": 15,
+          "winnerSeed": 2
+        }
+      ],
+      "r32": [
+        {
+          "team1": "Arizona",
+          "team2": "Utah State",
+          "winner": "Arizona",
+          "loser": "Utah State",
+          "winPct": 1,
+          "team1Seed": 1,
+          "team2Seed": 9,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Wisconsin",
+          "team2": "Arkansas",
+          "winner": "Arkansas",
+          "loser": "Wisconsin",
+          "winPct": 0.8180000000000001,
+          "team1Seed": 5,
+          "team2Seed": 4,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "BYU",
+          "team2": "Gonzaga",
+          "winner": "Gonzaga",
+          "loser": "BYU",
+          "winPct": 0.955,
+          "team1Seed": 6,
+          "team2Seed": 3,
+          "winnerSeed": 3
+        },
+        {
+          "team1": "Miami (FL)",
+          "team2": "Purdue",
+          "winner": "Purdue",
+          "loser": "Miami (FL)",
+          "winPct": 1,
+          "team1Seed": 7,
+          "team2Seed": 2,
+          "winnerSeed": 2
+        }
+      ],
+      "s16": [
+        {
+          "team1": "Arizona",
+          "team2": "Arkansas",
+          "winner": "Arizona",
+          "loser": "Arkansas",
+          "winPct": 1,
+          "team1Seed": 1,
+          "team2Seed": 4,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Gonzaga",
+          "team2": "Purdue",
+          "winner": "Purdue",
+          "loser": "Gonzaga",
+          "winPct": 0.7130000000000001,
+          "team1Seed": 3,
+          "team2Seed": 2,
+          "winnerSeed": 2
+        }
+      ],
+      "e8": [
+        {
+          "team1": "Arizona",
+          "team2": "Purdue",
+          "winner": "Arizona",
+          "loser": "Purdue",
+          "winPct": 0.98,
+          "team1Seed": 1,
+          "team2Seed": 2,
+          "winnerSeed": 1
+        }
+      ],
+      "winner": "Arizona",
+      "winnerSeed": 1,
+      "winnerWinPct": 0.98
+    },
+    "midwest": {
+      "name": "Midwest",
+      "r64": [
+        {
+          "team1": "Michigan",
+          "team2": "UMBC",
+          "winner": "Michigan",
+          "loser": "UMBC",
+          "winPct": 1,
+          "team1Seed": 1,
+          "team2Seed": 16,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Georgia",
+          "team2": "Saint Louis",
+          "winner": "Saint Louis",
+          "loser": "Georgia",
+          "winPct": 0.895,
+          "team1Seed": 8,
+          "team2Seed": 9,
+          "winnerSeed": 9
+        },
+        {
+          "team1": "Texas Tech",
+          "team2": "Akron",
+          "winner": "Texas Tech",
+          "loser": "Akron",
+          "winPct": 0.795,
+          "team1Seed": 5,
+          "team2Seed": 12,
+          "winnerSeed": 5
+        },
+        {
+          "team1": "Alabama",
+          "team2": "Hofstra",
+          "winner": "Alabama",
+          "loser": "Hofstra",
+          "winPct": 1,
+          "team1Seed": 4,
+          "team2Seed": 13,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "Tennessee",
+          "team2": "Miami (OH)",
+          "winner": "Tennessee",
+          "loser": "Miami (OH)",
+          "winPct": 0.98,
+          "team1Seed": 6,
+          "team2Seed": 11,
+          "winnerSeed": 6
+        },
+        {
+          "team1": "Virginia",
+          "team2": "Wright State",
+          "winner": "Virginia",
+          "loser": "Wright State",
+          "winPct": 1,
+          "team1Seed": 3,
+          "team2Seed": 14,
+          "winnerSeed": 3
+        },
+        {
+          "team1": "Kentucky",
+          "team2": "Santa Clara",
+          "winner": "Kentucky",
+          "loser": "Santa Clara",
+          "winPct": 0.956,
+          "team1Seed": 7,
+          "team2Seed": 10,
+          "winnerSeed": 7
+        },
+        {
+          "team1": "Iowa State",
+          "team2": "Tennessee State",
+          "winner": "Iowa State",
+          "loser": "Tennessee State",
+          "winPct": 1,
+          "team1Seed": 2,
+          "team2Seed": 15,
+          "winnerSeed": 2
+        }
+      ],
+      "r32": [
+        {
+          "team1": "Michigan",
+          "team2": "Saint Louis",
+          "winner": "Michigan",
+          "loser": "Saint Louis",
+          "winPct": 1,
+          "team1Seed": 1,
+          "team2Seed": 9,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Texas Tech",
+          "team2": "Alabama",
+          "winner": "Alabama",
+          "loser": "Texas Tech",
+          "winPct": 0.8089999999999999,
+          "team1Seed": 5,
+          "team2Seed": 4,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "Tennessee",
+          "team2": "Virginia",
+          "winner": "Virginia",
+          "loser": "Tennessee",
+          "winPct": 0.767,
+          "team1Seed": 6,
+          "team2Seed": 3,
+          "winnerSeed": 3
+        },
+        {
+          "team1": "Kentucky",
+          "team2": "Iowa State",
+          "winner": "Iowa State",
+          "loser": "Kentucky",
+          "winPct": 0.996,
+          "team1Seed": 7,
+          "team2Seed": 2,
+          "winnerSeed": 2
+        }
+      ],
+      "s16": [
+        {
+          "team1": "Michigan",
+          "team2": "Alabama",
+          "winner": "Michigan",
+          "loser": "Alabama",
+          "winPct": 1,
+          "team1Seed": 1,
+          "team2Seed": 4,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Virginia",
+          "team2": "Iowa State",
+          "winner": "Iowa State",
+          "loser": "Virginia",
+          "winPct": 0.849,
+          "team1Seed": 3,
+          "team2Seed": 2,
+          "winnerSeed": 2
+        }
+      ],
+      "e8": [
+        {
+          "team1": "Michigan",
+          "team2": "Iowa State",
+          "winner": "Michigan",
+          "loser": "Iowa State",
+          "winPct": 0.84,
+          "team1Seed": 1,
+          "team2Seed": 2,
+          "winnerSeed": 1
+        }
+      ],
+      "winner": "Michigan",
+      "winnerSeed": 1,
+      "winnerWinPct": 0.84
+    },
+    "south": {
+      "name": "South",
+      "r64": [
+        {
+          "team1": "Florida",
+          "team2": "Lehigh",
+          "winner": "Florida",
+          "loser": "Lehigh",
+          "winPct": 1,
+          "team1Seed": 1,
+          "team2Seed": 16,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Clemson",
+          "team2": "Iowa",
+          "winner": "Iowa",
+          "loser": "Clemson",
+          "winPct": 0.779,
+          "team1Seed": 8,
+          "team2Seed": 9,
+          "winnerSeed": 9
+        },
+        {
+          "team1": "Vanderbilt",
+          "team2": "McNeese",
+          "winner": "Vanderbilt",
+          "loser": "McNeese",
+          "winPct": 1,
+          "team1Seed": 5,
+          "team2Seed": 12,
+          "winnerSeed": 5
+        },
+        {
+          "team1": "Nebraska",
+          "team2": "Troy",
+          "winner": "Nebraska",
+          "loser": "Troy",
+          "winPct": 1,
+          "team1Seed": 4,
+          "team2Seed": 13,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "North Carolina",
+          "team2": "VCU",
+          "winner": "North Carolina",
+          "loser": "VCU",
+          "winPct": 0.58,
+          "team1Seed": 6,
+          "team2Seed": 11,
+          "winnerSeed": 6
+        },
+        {
+          "team1": "Illinois",
+          "team2": "Penn",
+          "winner": "Illinois",
+          "loser": "Penn",
+          "winPct": 1,
+          "team1Seed": 3,
+          "team2Seed": 14,
+          "winnerSeed": 3
+        },
+        {
+          "team1": "Saint Mary's",
+          "team2": "Texas A&M",
+          "winner": "Texas A&M",
+          "loser": "Saint Mary's",
+          "winPct": 0.16600000000000004,
+          "team1Seed": 7,
+          "team2Seed": 10,
+          "winnerSeed": 10
+        },
+        {
+          "team1": "Houston",
+          "team2": "Idaho",
+          "winner": "Houston",
+          "loser": "Idaho",
+          "winPct": 1,
+          "team1Seed": 2,
+          "team2Seed": 15,
+          "winnerSeed": 2
+        }
+      ],
+      "r32": [
+        {
+          "team1": "Florida",
+          "team2": "Iowa",
+          "winner": "Florida",
+          "loser": "Iowa",
+          "winPct": 1,
+          "team1Seed": 1,
+          "team2Seed": 9,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Vanderbilt",
+          "team2": "Nebraska",
+          "winner": "Nebraska",
+          "loser": "Vanderbilt",
+          "winPct": 0.18200000000000005,
+          "team1Seed": 5,
+          "team2Seed": 4,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "North Carolina",
+          "team2": "Illinois",
+          "winner": "Illinois",
+          "loser": "North Carolina",
+          "winPct": 1,
+          "team1Seed": 6,
+          "team2Seed": 3,
+          "winnerSeed": 3
+        },
+        {
+          "team1": "Texas A&M",
+          "team2": "Houston",
+          "winner": "Houston",
+          "loser": "Texas A&M",
+          "winPct": 1,
+          "team1Seed": 10,
+          "team2Seed": 2,
+          "winnerSeed": 2
+        }
+      ],
+      "s16": [
+        {
+          "team1": "Florida",
+          "team2": "Nebraska",
+          "winner": "Florida",
+          "loser": "Nebraska",
+          "winPct": 1,
+          "team1Seed": 1,
+          "team2Seed": 4,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Illinois",
+          "team2": "Houston",
+          "winner": "Houston",
+          "loser": "Illinois",
+          "winPct": 0.972,
+          "team1Seed": 3,
+          "team2Seed": 2,
+          "winnerSeed": 2
+        }
+      ],
+      "e8": [
+        {
+          "team1": "Florida",
+          "team2": "Houston",
+          "winner": "Florida",
+          "loser": "Houston",
+          "winPct": 0.692,
+          "team1Seed": 1,
+          "team2Seed": 2,
+          "winnerSeed": 1
+        }
+      ],
+      "winner": "Florida",
+      "winnerSeed": 1,
+      "winnerWinPct": 0.692
+    },
+    "finalFour": [
+      {
+        "team1": "Duke",
+        "team2": "Arizona",
+        "winner": "Duke",
+        "loser": "Arizona",
+        "winPct": 0.61,
+        "team1Seed": 1,
+        "team2Seed": 1,
+        "winnerSeed": 1
+      },
+      {
+        "team1": "Michigan",
+        "team2": "Florida",
+        "winner": "Florida",
+        "loser": "Michigan",
+        "winPct": 0.741,
+        "team1Seed": 1,
+        "team2Seed": 1,
+        "winnerSeed": 1
+      }
+    ],
+    "championship": {
+      "team1": "Duke",
+      "team2": "Florida",
+      "winner": "Duke",
+      "loser": "Florida",
+      "winPct": 0.762,
+      "team1Seed": 1,
+      "team2Seed": 1,
+      "winnerSeed": 1
+    },
+    "champion": "Duke",
+    "championSeed": 1
+  },
+  "historical_logistic": {
+    "east": {
+      "name": "East",
+      "r64": [
+        {
+          "team1": "Duke",
+          "team2": "Siena",
+          "winner": "Duke",
+          "loser": "Siena",
+          "winPct": 0.9826119160152308,
+          "team1Seed": 1,
+          "team2Seed": 16,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Ohio State",
+          "team2": "TCU",
+          "winner": "TCU",
+          "loser": "Ohio State",
+          "winPct": 0.38329727740137687,
+          "team1Seed": 8,
+          "team2Seed": 9,
+          "winnerSeed": 9
+        },
+        {
+          "team1": "St. John's",
+          "team2": "Northern Iowa",
+          "winner": "St. John's",
+          "loser": "Northern Iowa",
+          "winPct": 0.8255636390985852,
+          "team1Seed": 5,
+          "team2Seed": 12,
+          "winnerSeed": 5
+        },
+        {
+          "team1": "Kansas",
+          "team2": "Cal Baptist",
+          "winner": "Kansas",
+          "loser": "Cal Baptist",
+          "winPct": 0.8829405581234225,
+          "team1Seed": 4,
+          "team2Seed": 13,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "Louisville",
+          "team2": "South Florida",
+          "winner": "Louisville",
+          "loser": "South Florida",
+          "winPct": 0.7373606808099288,
+          "team1Seed": 6,
+          "team2Seed": 11,
+          "winnerSeed": 6
+        },
+        {
+          "team1": "Michigan State",
+          "team2": "North Dakota State",
+          "winner": "Michigan State",
+          "loser": "North Dakota State",
+          "winPct": 0.898720009454638,
+          "team1Seed": 3,
+          "team2Seed": 14,
+          "winnerSeed": 3
+        },
+        {
+          "team1": "UCLA",
+          "team2": "UCF",
+          "winner": "UCF",
+          "loser": "UCLA",
+          "winPct": 0.3574016018433276,
+          "team1Seed": 7,
+          "team2Seed": 10,
+          "winnerSeed": 10
+        },
+        {
+          "team1": "UConn",
+          "team2": "Furman",
+          "winner": "UConn",
+          "loser": "Furman",
+          "winPct": 0.9442245864228638,
+          "team1Seed": 2,
+          "team2Seed": 15,
+          "winnerSeed": 2
+        }
+      ],
+      "r32": [
+        {
+          "team1": "Duke",
+          "team2": "TCU",
+          "winner": "Duke",
+          "loser": "TCU",
+          "winPct": 0.922718626562645,
+          "team1Seed": 1,
+          "team2Seed": 9,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "St. John's",
+          "team2": "Kansas",
+          "winner": "Kansas",
+          "loser": "St. John's",
+          "winPct": 0.4665103073720548,
+          "team1Seed": 5,
+          "team2Seed": 4,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "Louisville",
+          "team2": "Michigan State",
+          "winner": "Michigan State",
+          "loser": "Louisville",
+          "winPct": 0.499202850054415,
+          "team1Seed": 6,
+          "team2Seed": 3,
+          "winnerSeed": 3
+        },
+        {
+          "team1": "UCF",
+          "team2": "UConn",
+          "winner": "UConn",
+          "loser": "UCF",
+          "winPct": 0.8191926212553552,
+          "team1Seed": 10,
+          "team2Seed": 2,
+          "winnerSeed": 2
+        }
+      ],
+      "s16": [
+        {
+          "team1": "Duke",
+          "team2": "Kansas",
+          "winner": "Duke",
+          "loser": "Kansas",
+          "winPct": 0.8212487957004914,
+          "team1Seed": 1,
+          "team2Seed": 4,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Michigan State",
+          "team2": "UConn",
+          "winner": "Michigan State",
+          "loser": "UConn",
+          "winPct": 0.4803807056564711,
+          "team1Seed": 3,
+          "team2Seed": 2,
+          "winnerSeed": 3
+        }
+      ],
+      "e8": [
+        {
+          "team1": "Duke",
+          "team2": "Michigan State",
+          "winner": "Duke",
+          "loser": "Michigan State",
+          "winPct": 0.7836011153821204,
+          "team1Seed": 1,
+          "team2Seed": 3,
+          "winnerSeed": 1
+        }
+      ],
+      "winner": "Duke",
+      "winnerSeed": 1,
+      "winnerWinPct": 0.7836011153821204
+    },
+    "west": {
+      "name": "West",
+      "r64": [
+        {
+          "team1": "Arizona",
+          "team2": "LIU",
+          "winner": "LIU",
+          "loser": "Arizona",
+          "winPct": 0.017522248686269615,
+          "team1Seed": 1,
+          "team2Seed": 16,
+          "winnerSeed": 16
+        },
+        {
+          "team1": "Villanova",
+          "team2": "Utah State",
+          "winner": "Villanova",
+          "loser": "Utah State",
+          "winPct": 0.43637015125953077,
+          "team1Seed": 8,
+          "team2Seed": 9,
+          "winnerSeed": 8
+        },
+        {
+          "team1": "Wisconsin",
+          "team2": "High Point",
+          "winner": "High Point",
+          "loser": "Wisconsin",
+          "winPct": 0.2583386412331752,
+          "team1Seed": 5,
+          "team2Seed": 12,
+          "winnerSeed": 12
+        },
+        {
+          "team1": "Arkansas",
+          "team2": "Hawai'i",
+          "winner": "Arkansas",
+          "loser": "Hawai'i",
+          "winPct": 0.9051059617638268,
+          "team1Seed": 4,
+          "team2Seed": 13,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "BYU",
+          "team2": "NC State",
+          "winner": "NC State",
+          "loser": "BYU",
+          "winPct": 0.35458911536552795,
+          "team1Seed": 6,
+          "team2Seed": 11,
+          "winnerSeed": 11
+        },
+        {
+          "team1": "Gonzaga",
+          "team2": "Kennesaw State",
+          "winner": "Gonzaga",
+          "loser": "Kennesaw State",
+          "winPct": 0.953124792157647,
+          "team1Seed": 3,
+          "team2Seed": 14,
+          "winnerSeed": 3
+        },
+        {
+          "team1": "Miami (FL)",
+          "team2": "Missouri",
+          "winner": "Missouri",
+          "loser": "Miami (FL)",
+          "winPct": 0.33046693241054115,
+          "team1Seed": 7,
+          "team2Seed": 10,
+          "winnerSeed": 10
+        },
+        {
+          "team1": "Purdue",
+          "team2": "Queens",
+          "winner": "Purdue",
+          "loser": "Queens",
+          "winPct": 0.9607148862582924,
+          "team1Seed": 2,
+          "team2Seed": 15,
+          "winnerSeed": 2
+        }
+      ],
+      "r32": [
+        {
+          "team1": "LIU",
+          "team2": "Villanova",
+          "winner": "LIU",
+          "loser": "Villanova",
+          "winPct": 0.11695156059919457,
+          "team1Seed": 16,
+          "team2Seed": 8,
+          "winnerSeed": 16
+        },
+        {
+          "team1": "High Point",
+          "team2": "Arkansas",
+          "winner": "Arkansas",
+          "loser": "High Point",
+          "winPct": 0.8325576503562833,
+          "team1Seed": 12,
+          "team2Seed": 4,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "NC State",
+          "team2": "Gonzaga",
+          "winner": "Gonzaga",
+          "loser": "NC State",
+          "winPct": 0.7922995249718385,
+          "team1Seed": 11,
+          "team2Seed": 3,
+          "winnerSeed": 3
+        },
+        {
+          "team1": "Missouri",
+          "team2": "Purdue",
+          "winner": "Purdue",
+          "loser": "Missouri",
+          "winPct": 0.8483478550619337,
+          "team1Seed": 10,
+          "team2Seed": 2,
+          "winnerSeed": 2
+        }
+      ],
+      "s16": [
+        {
+          "team1": "LIU",
+          "team2": "Arkansas",
+          "winner": "Arkansas",
+          "loser": "LIU",
+          "winPct": 0.9542485640674392,
+          "team1Seed": 16,
+          "team2Seed": 4,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "Gonzaga",
+          "team2": "Purdue",
+          "winner": "Gonzaga",
+          "loser": "Purdue",
+          "winPct": 0.5183569200402407,
+          "team1Seed": 3,
+          "team2Seed": 2,
+          "winnerSeed": 3
+        }
+      ],
+      "e8": [
+        {
+          "team1": "Arkansas",
+          "team2": "Gonzaga",
+          "winner": "Gonzaga",
+          "loser": "Arkansas",
+          "winPct": 0.5928309926993041,
+          "team1Seed": 4,
+          "team2Seed": 3,
+          "winnerSeed": 3
+        }
+      ],
+      "winner": "Gonzaga",
+      "winnerSeed": 3,
+      "winnerWinPct": 0.5928309926993041
+    },
+    "midwest": {
+      "name": "Midwest",
+      "r64": [
+        {
+          "team1": "Michigan",
+          "team2": "UMBC",
+          "winner": "Michigan",
+          "loser": "UMBC",
+          "winPct": 0.9848559735626524,
+          "team1Seed": 1,
+          "team2Seed": 16,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Georgia",
+          "team2": "Saint Louis",
+          "winner": "Saint Louis",
+          "loser": "Georgia",
+          "winPct": 0.48915090572849074,
+          "team1Seed": 8,
+          "team2Seed": 9,
+          "winnerSeed": 9
+        },
+        {
+          "team1": "Texas Tech",
+          "team2": "Akron",
+          "winner": "Texas Tech",
+          "loser": "Akron",
+          "winPct": 0.7470126183034093,
+          "team1Seed": 5,
+          "team2Seed": 12,
+          "winnerSeed": 5
+        },
+        {
+          "team1": "Alabama",
+          "team2": "Hofstra",
+          "winner": "Alabama",
+          "loser": "Hofstra",
+          "winPct": 0.8498447502555952,
+          "team1Seed": 4,
+          "team2Seed": 13,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "Tennessee",
+          "team2": "Miami (OH)",
+          "winner": "Tennessee",
+          "loser": "Miami (OH)",
+          "winPct": 0.7960938776033339,
+          "team1Seed": 6,
+          "team2Seed": 11,
+          "winnerSeed": 6
+        },
+        {
+          "team1": "Virginia",
+          "team2": "Wright State",
+          "winner": "Virginia",
+          "loser": "Wright State",
+          "winPct": 0.9186923879388275,
+          "team1Seed": 3,
+          "team2Seed": 14,
+          "winnerSeed": 3
+        },
+        {
+          "team1": "Kentucky",
+          "team2": "Santa Clara",
+          "winner": "Santa Clara",
+          "loser": "Kentucky",
+          "winPct": 0.3941226756224607,
+          "team1Seed": 7,
+          "team2Seed": 10,
+          "winnerSeed": 10
+        },
+        {
+          "team1": "Iowa State",
+          "team2": "Tennessee State",
+          "winner": "Iowa State",
+          "loser": "Tennessee State",
+          "winPct": 0.958680685155735,
+          "team1Seed": 2,
+          "team2Seed": 15,
+          "winnerSeed": 2
+        }
+      ],
+      "r32": [
+        {
+          "team1": "Michigan",
+          "team2": "Saint Louis",
+          "winner": "Michigan",
+          "loser": "Saint Louis",
+          "winPct": 0.8677441205629575,
+          "team1Seed": 1,
+          "team2Seed": 9,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Texas Tech",
+          "team2": "Alabama",
+          "winner": "Texas Tech",
+          "loser": "Alabama",
+          "winPct": 0.4518626477990266,
+          "team1Seed": 5,
+          "team2Seed": 4,
+          "winnerSeed": 5
+        },
+        {
+          "team1": "Tennessee",
+          "team2": "Virginia",
+          "winner": "Tennessee",
+          "loser": "Virginia",
+          "winPct": 0.4556489003718364,
+          "team1Seed": 6,
+          "team2Seed": 3,
+          "winnerSeed": 6
+        },
+        {
+          "team1": "Santa Clara",
+          "team2": "Iowa State",
+          "winner": "Iowa State",
+          "loser": "Santa Clara",
+          "winPct": 0.8107361210324128,
+          "team1Seed": 10,
+          "team2Seed": 2,
+          "winnerSeed": 2
+        }
+      ],
+      "s16": [
+        {
+          "team1": "Michigan",
+          "team2": "Texas Tech",
+          "winner": "Michigan",
+          "loser": "Texas Tech",
+          "winPct": 0.8179091655603525,
+          "team1Seed": 1,
+          "team2Seed": 5,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Tennessee",
+          "team2": "Iowa State",
+          "winner": "Tennessee",
+          "loser": "Iowa State",
+          "winPct": 0.3195692939243908,
+          "team1Seed": 6,
+          "team2Seed": 2,
+          "winnerSeed": 6
+        }
+      ],
+      "e8": [
+        {
+          "team1": "Michigan",
+          "team2": "Tennessee",
+          "winner": "Tennessee",
+          "loser": "Michigan",
+          "winPct": 0.18066442995990306,
+          "team1Seed": 1,
+          "team2Seed": 6,
+          "winnerSeed": 6
+        }
+      ],
+      "winner": "Tennessee",
+      "winnerSeed": 6,
+      "winnerWinPct": 0.18066442995990306
+    },
+    "south": {
+      "name": "South",
+      "r64": [
+        {
+          "team1": "Florida",
+          "team2": "Lehigh",
+          "winner": "Florida",
+          "loser": "Lehigh",
+          "winPct": 0.9878808781311875,
+          "team1Seed": 1,
+          "team2Seed": 16,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Clemson",
+          "team2": "Iowa",
+          "winner": "Clemson",
+          "loser": "Iowa",
+          "winPct": 0.48776848098965914,
+          "team1Seed": 8,
+          "team2Seed": 9,
+          "winnerSeed": 8
+        },
+        {
+          "team1": "Vanderbilt",
+          "team2": "McNeese",
+          "winner": "Vanderbilt",
+          "loser": "McNeese",
+          "winPct": 0.8362665744557221,
+          "team1Seed": 5,
+          "team2Seed": 12,
+          "winnerSeed": 5
+        },
+        {
+          "team1": "Nebraska",
+          "team2": "Troy",
+          "winner": "Nebraska",
+          "loser": "Troy",
+          "winPct": 0.8885120376839359,
+          "team1Seed": 4,
+          "team2Seed": 13,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "North Carolina",
+          "team2": "VCU",
+          "winner": "North Carolina",
+          "loser": "VCU",
+          "winPct": 0.6478993584474783,
+          "team1Seed": 6,
+          "team2Seed": 11,
+          "winnerSeed": 6
+        },
+        {
+          "team1": "Illinois",
+          "team2": "Penn",
+          "winner": "Illinois",
+          "loser": "Penn",
+          "winPct": 0.9445079303873213,
+          "team1Seed": 3,
+          "team2Seed": 14,
+          "winnerSeed": 3
+        },
+        {
+          "team1": "Saint Mary's",
+          "team2": "Texas A&M",
+          "winner": "Saint Mary's",
+          "loser": "Texas A&M",
+          "winPct": 0.5962405829538895,
+          "team1Seed": 7,
+          "team2Seed": 10,
+          "winnerSeed": 7
+        },
+        {
+          "team1": "Houston",
+          "team2": "Idaho",
+          "winner": "Houston",
+          "loser": "Idaho",
+          "winPct": 0.9510539980347315,
+          "team1Seed": 2,
+          "team2Seed": 15,
+          "winnerSeed": 2
+        }
+      ],
+      "r32": [
+        {
+          "team1": "Florida",
+          "team2": "Clemson",
+          "winner": "Florida",
+          "loser": "Clemson",
+          "winPct": 0.8478719817962656,
+          "team1Seed": 1,
+          "team2Seed": 8,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Vanderbilt",
+          "team2": "Nebraska",
+          "winner": "Vanderbilt",
+          "loser": "Nebraska",
+          "winPct": 0.5907389296538893,
+          "team1Seed": 5,
+          "team2Seed": 4,
+          "winnerSeed": 5
+        },
+        {
+          "team1": "North Carolina",
+          "team2": "Illinois",
+          "winner": "North Carolina",
+          "loser": "Illinois",
+          "winPct": 0.30821043458235764,
+          "team1Seed": 6,
+          "team2Seed": 3,
+          "winnerSeed": 6
+        },
+        {
+          "team1": "Saint Mary's",
+          "team2": "Houston",
+          "winner": "Saint Mary's",
+          "loser": "Houston",
+          "winPct": 0.2638966852004637,
+          "team1Seed": 7,
+          "team2Seed": 2,
+          "winnerSeed": 7
+        }
+      ],
+      "s16": [
+        {
+          "team1": "Florida",
+          "team2": "Vanderbilt",
+          "winner": "Vanderbilt",
+          "loser": "Florida",
+          "winPct": 0.32151489102861774,
+          "team1Seed": 1,
+          "team2Seed": 5,
+          "winnerSeed": 5
+        },
+        {
+          "team1": "North Carolina",
+          "team2": "Saint Mary's",
+          "winner": "Saint Mary's",
+          "loser": "North Carolina",
+          "winPct": 0.4657155135336919,
+          "team1Seed": 6,
+          "team2Seed": 7,
+          "winnerSeed": 7
+        }
+      ],
+      "e8": [
+        {
+          "team1": "Vanderbilt",
+          "team2": "Saint Mary's",
+          "winner": "Vanderbilt",
+          "loser": "Saint Mary's",
+          "winPct": 0.6741095203552514,
+          "team1Seed": 5,
+          "team2Seed": 7,
+          "winnerSeed": 5
+        }
+      ],
+      "winner": "Vanderbilt",
+      "winnerSeed": 5,
+      "winnerWinPct": 0.6741095203552514
+    },
+    "finalFour": [
+      {
+        "team1": "Duke",
+        "team2": "Gonzaga",
+        "winner": "Duke",
+        "loser": "Gonzaga",
+        "winPct": 0.705783784928363,
+        "team1Seed": 1,
+        "team2Seed": 3,
+        "winnerSeed": 1
+      },
+      {
+        "team1": "Tennessee",
+        "team2": "Vanderbilt",
+        "winner": "Vanderbilt",
+        "loser": "Tennessee",
+        "winPct": 0.5779985479443901,
+        "team1Seed": 6,
+        "team2Seed": 5,
+        "winnerSeed": 5
+      }
+    ],
+    "championship": {
+      "team1": "Duke",
+      "team2": "Vanderbilt",
+      "winner": "Duke",
+      "loser": "Vanderbilt",
+      "winPct": 0.7645365919077182,
+      "team1Seed": 1,
+      "team2Seed": 5,
+      "winnerSeed": 1
+    },
+    "champion": "Duke",
+    "championSeed": 1
+  },
+  "seed_only": {
+    "east": {
+      "name": "East",
+      "r64": [
+        {
+          "team1": "Duke",
+          "team2": "Siena",
+          "winner": "Duke",
+          "loser": "Siena",
+          "winPct": 0.916899754959305,
+          "team1Seed": 1,
+          "team2Seed": 16,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Ohio State",
+          "team2": "TCU",
+          "winner": "TCU",
+          "loser": "Ohio State",
+          "winPct": 0.46006937481952137,
+          "team1Seed": 8,
+          "team2Seed": 9,
+          "winnerSeed": 9
+        },
+        {
+          "team1": "St. John's",
+          "team2": "Northern Iowa",
+          "winner": "St. John's",
+          "loser": "Northern Iowa",
+          "winPct": 0.7540709839994211,
+          "team1Seed": 5,
+          "team2Seed": 12,
+          "winnerSeed": 5
+        },
+        {
+          "team1": "Kansas",
+          "team2": "Cal Baptist",
+          "winner": "Kansas",
+          "loser": "Cal Baptist",
+          "winPct": 0.808542949865434,
+          "team1Seed": 4,
+          "team2Seed": 13,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "Louisville",
+          "team2": "South Florida",
+          "winner": "Louisville",
+          "loser": "South Florida",
+          "winPct": 0.6900422505708751,
+          "team1Seed": 6,
+          "team2Seed": 11,
+          "winnerSeed": 6
+        },
+        {
+          "team1": "Michigan State",
+          "team2": "North Dakota State",
+          "winner": "North Dakota State",
+          "loser": "Michigan State",
+          "winPct": 0.14670306304789837,
+          "team1Seed": 3,
+          "team2Seed": 14,
+          "winnerSeed": 14
+        },
+        {
+          "team1": "UCLA",
+          "team2": "UCF",
+          "winner": "UCF",
+          "loser": "UCLA",
+          "winPct": 0.38220723702090076,
+          "team1Seed": 7,
+          "team2Seed": 10,
+          "winnerSeed": 10
+        },
+        {
+          "team1": "UConn",
+          "team2": "Furman",
+          "winner": "UConn",
+          "loser": "Furman",
+          "winPct": 0.8890253313339479,
+          "team1Seed": 2,
+          "team2Seed": 15,
+          "winnerSeed": 2
+        }
+      ],
+      "r32": [
+        {
+          "team1": "Duke",
+          "team2": "TCU",
+          "winner": "Duke",
+          "loser": "TCU",
+          "winPct": 0.7825360550825117,
+          "team1Seed": 1,
+          "team2Seed": 9,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "St. John's",
+          "team2": "Kansas",
+          "winner": "Kansas",
+          "loser": "St. John's",
+          "winPct": 0.5399306251804787,
+          "team1Seed": 5,
+          "team2Seed": 4,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "Louisville",
+          "team2": "North Dakota State",
+          "winner": "North Dakota State",
+          "loser": "Louisville",
+          "winPct": 0.21746394491748833,
+          "team1Seed": 6,
+          "team2Seed": 14,
+          "winnerSeed": 14
+        },
+        {
+          "team1": "UCF",
+          "team2": "UConn",
+          "winner": "UCF",
+          "loser": "UConn",
+          "winPct": 0.2174639449174883,
+          "team1Seed": 10,
+          "team2Seed": 2,
+          "winnerSeed": 10
+        }
+      ],
+      "s16": [
+        {
+          "team1": "Duke",
+          "team2": "Kansas",
+          "winner": "Duke",
+          "loser": "Kansas",
+          "winPct": 0.6177927629790992,
+          "team1Seed": 1,
+          "team2Seed": 4,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "North Dakota State",
+          "team2": "UCF",
+          "winner": "UCF",
+          "loser": "North Dakota State",
+          "winPct": 0.6548107546765196,
+          "team1Seed": 14,
+          "team2Seed": 10,
+          "winnerSeed": 10
+        }
+      ],
+      "e8": [
+        {
+          "team1": "Duke",
+          "team2": "UCF",
+          "winner": "Duke",
+          "loser": "UCF",
+          "winPct": 0.808542949865434,
+          "team1Seed": 1,
+          "team2Seed": 10,
+          "winnerSeed": 1
+        }
+      ],
+      "winner": "Duke",
+      "winnerSeed": 1,
+      "winnerWinPct": 0.808542949865434
+    },
+    "west": {
+      "name": "West",
+      "r64": [
+        {
+          "team1": "Arizona",
+          "team2": "LIU",
+          "winner": "LIU",
+          "loser": "Arizona",
+          "winPct": 0.08310024504069502,
+          "team1Seed": 1,
+          "team2Seed": 16,
+          "winnerSeed": 16
+        },
+        {
+          "team1": "Villanova",
+          "team2": "Utah State",
+          "winner": "Villanova",
+          "loser": "Utah State",
+          "winPct": 0.5399306251804786,
+          "team1Seed": 8,
+          "team2Seed": 9,
+          "winnerSeed": 8
+        },
+        {
+          "team1": "Wisconsin",
+          "team2": "High Point",
+          "winner": "High Point",
+          "loser": "Wisconsin",
+          "winPct": 0.24592901600057893,
+          "team1Seed": 5,
+          "team2Seed": 12,
+          "winnerSeed": 12
+        },
+        {
+          "team1": "Arkansas",
+          "team2": "Hawai'i",
+          "winner": "Hawai'i",
+          "loser": "Arkansas",
+          "winPct": 0.19145705013456604,
+          "team1Seed": 4,
+          "team2Seed": 13,
+          "winnerSeed": 13
+        },
+        {
+          "team1": "BYU",
+          "team2": "NC State",
+          "winner": "NC State",
+          "loser": "BYU",
+          "winPct": 0.3099577494291249,
+          "team1Seed": 6,
+          "team2Seed": 11,
+          "winnerSeed": 11
+        },
+        {
+          "team1": "Gonzaga",
+          "team2": "Kennesaw State",
+          "winner": "Gonzaga",
+          "loser": "Kennesaw State",
+          "winPct": 0.8532969369521016,
+          "team1Seed": 3,
+          "team2Seed": 14,
+          "winnerSeed": 3
+        },
+        {
+          "team1": "Miami (FL)",
+          "team2": "Missouri",
+          "winner": "Missouri",
+          "loser": "Miami (FL)",
+          "winPct": 0.38220723702090076,
+          "team1Seed": 7,
+          "team2Seed": 10,
+          "winnerSeed": 10
+        },
+        {
+          "team1": "Purdue",
+          "team2": "Queens",
+          "winner": "Purdue",
+          "loser": "Queens",
+          "winPct": 0.8890253313339479,
+          "team1Seed": 2,
+          "team2Seed": 15,
+          "winnerSeed": 2
+        }
+      ],
+      "r32": [
+        {
+          "team1": "LIU",
+          "team2": "Villanova",
+          "winner": "LIU",
+          "loser": "Villanova",
+          "winPct": 0.2174639449174883,
+          "team1Seed": 16,
+          "team2Seed": 8,
+          "winnerSeed": 16
+        },
+        {
+          "team1": "High Point",
+          "team2": "Hawai'i",
+          "winner": "Hawai'i",
+          "loser": "High Point",
+          "winPct": 0.46006937481952137,
+          "team1Seed": 12,
+          "team2Seed": 13,
+          "winnerSeed": 13
+        },
+        {
+          "team1": "NC State",
+          "team2": "Gonzaga",
+          "winner": "NC State",
+          "loser": "Gonzaga",
+          "winPct": 0.2174639449174883,
+          "team1Seed": 11,
+          "team2Seed": 3,
+          "winnerSeed": 11
+        },
+        {
+          "team1": "Missouri",
+          "team2": "Purdue",
+          "winner": "Purdue",
+          "loser": "Missouri",
+          "winPct": 0.7825360550825117,
+          "team1Seed": 10,
+          "team2Seed": 2,
+          "winnerSeed": 2
+        }
+      ],
+      "s16": [
+        {
+          "team1": "LIU",
+          "team2": "Hawai'i",
+          "winner": "LIU",
+          "loser": "Hawai'i",
+          "winPct": 0.3822072370209008,
+          "team1Seed": 16,
+          "team2Seed": 13,
+          "winnerSeed": 16
+        },
+        {
+          "team1": "NC State",
+          "team2": "Purdue",
+          "winner": "Purdue",
+          "loser": "NC State",
+          "winPct": 0.808542949865434,
+          "team1Seed": 11,
+          "team2Seed": 2,
+          "winnerSeed": 2
+        }
+      ],
+      "e8": [
+        {
+          "team1": "LIU",
+          "team2": "Purdue",
+          "winner": "Purdue",
+          "loser": "LIU",
+          "winPct": 0.9038615738729382,
+          "team1Seed": 16,
+          "team2Seed": 2,
+          "winnerSeed": 2
+        }
+      ],
+      "winner": "Purdue",
+      "winnerSeed": 2,
+      "winnerWinPct": 0.9038615738729382
+    },
+    "midwest": {
+      "name": "Midwest",
+      "r64": [
+        {
+          "team1": "Michigan",
+          "team2": "UMBC",
+          "winner": "Michigan",
+          "loser": "UMBC",
+          "winPct": 0.916899754959305,
+          "team1Seed": 1,
+          "team2Seed": 16,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Georgia",
+          "team2": "Saint Louis",
+          "winner": "Saint Louis",
+          "loser": "Georgia",
+          "winPct": 0.46006937481952137,
+          "team1Seed": 8,
+          "team2Seed": 9,
+          "winnerSeed": 9
+        },
+        {
+          "team1": "Texas Tech",
+          "team2": "Akron",
+          "winner": "Texas Tech",
+          "loser": "Akron",
+          "winPct": 0.7540709839994211,
+          "team1Seed": 5,
+          "team2Seed": 12,
+          "winnerSeed": 5
+        },
+        {
+          "team1": "Alabama",
+          "team2": "Hofstra",
+          "winner": "Alabama",
+          "loser": "Hofstra",
+          "winPct": 0.808542949865434,
+          "team1Seed": 4,
+          "team2Seed": 13,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "Tennessee",
+          "team2": "Miami (OH)",
+          "winner": "Tennessee",
+          "loser": "Miami (OH)",
+          "winPct": 0.6900422505708751,
+          "team1Seed": 6,
+          "team2Seed": 11,
+          "winnerSeed": 6
+        },
+        {
+          "team1": "Virginia",
+          "team2": "Wright State",
+          "winner": "Virginia",
+          "loser": "Wright State",
+          "winPct": 0.8532969369521016,
+          "team1Seed": 3,
+          "team2Seed": 14,
+          "winnerSeed": 3
+        },
+        {
+          "team1": "Kentucky",
+          "team2": "Santa Clara",
+          "winner": "Santa Clara",
+          "loser": "Kentucky",
+          "winPct": 0.38220723702090076,
+          "team1Seed": 7,
+          "team2Seed": 10,
+          "winnerSeed": 10
+        },
+        {
+          "team1": "Iowa State",
+          "team2": "Tennessee State",
+          "winner": "Iowa State",
+          "loser": "Tennessee State",
+          "winPct": 0.8890253313339479,
+          "team1Seed": 2,
+          "team2Seed": 15,
+          "winnerSeed": 2
+        }
+      ],
+      "r32": [
+        {
+          "team1": "Michigan",
+          "team2": "Saint Louis",
+          "winner": "Michigan",
+          "loser": "Saint Louis",
+          "winPct": 0.7825360550825117,
+          "team1Seed": 1,
+          "team2Seed": 9,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Texas Tech",
+          "team2": "Alabama",
+          "winner": "Texas Tech",
+          "loser": "Alabama",
+          "winPct": 0.4600693748195213,
+          "team1Seed": 5,
+          "team2Seed": 4,
+          "winnerSeed": 5
+        },
+        {
+          "team1": "Tennessee",
+          "team2": "Virginia",
+          "winner": "Tennessee",
+          "loser": "Virginia",
+          "winPct": 0.3822072370209008,
+          "team1Seed": 6,
+          "team2Seed": 3,
+          "winnerSeed": 6
+        },
+        {
+          "team1": "Santa Clara",
+          "team2": "Iowa State",
+          "winner": "Iowa State",
+          "loser": "Santa Clara",
+          "winPct": 0.7825360550825117,
+          "team1Seed": 10,
+          "team2Seed": 2,
+          "winnerSeed": 2
+        }
+      ],
+      "s16": [
+        {
+          "team1": "Michigan",
+          "team2": "Texas Tech",
+          "winner": "Michigan",
+          "loser": "Texas Tech",
+          "winPct": 0.6548107546765197,
+          "team1Seed": 1,
+          "team2Seed": 5,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Tennessee",
+          "team2": "Iowa State",
+          "winner": "Tennessee",
+          "loser": "Iowa State",
+          "winPct": 0.34518924532348033,
+          "team1Seed": 6,
+          "team2Seed": 2,
+          "winnerSeed": 6
+        }
+      ],
+      "e8": [
+        {
+          "team1": "Michigan",
+          "team2": "Tennessee",
+          "winner": "Tennessee",
+          "loser": "Michigan",
+          "winPct": 0.3099577494291249,
+          "team1Seed": 1,
+          "team2Seed": 6,
+          "winnerSeed": 6
+        }
+      ],
+      "winner": "Tennessee",
+      "winnerSeed": 6,
+      "winnerWinPct": 0.3099577494291249
+    },
+    "south": {
+      "name": "South",
+      "r64": [
+        {
+          "team1": "Florida",
+          "team2": "Lehigh",
+          "winner": "Florida",
+          "loser": "Lehigh",
+          "winPct": 0.916899754959305,
+          "team1Seed": 1,
+          "team2Seed": 16,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Clemson",
+          "team2": "Iowa",
+          "winner": "Clemson",
+          "loser": "Iowa",
+          "winPct": 0.5399306251804786,
+          "team1Seed": 8,
+          "team2Seed": 9,
+          "winnerSeed": 8
+        },
+        {
+          "team1": "Vanderbilt",
+          "team2": "McNeese",
+          "winner": "Vanderbilt",
+          "loser": "McNeese",
+          "winPct": 0.7540709839994211,
+          "team1Seed": 5,
+          "team2Seed": 12,
+          "winnerSeed": 5
+        },
+        {
+          "team1": "Nebraska",
+          "team2": "Troy",
+          "winner": "Nebraska",
+          "loser": "Troy",
+          "winPct": 0.808542949865434,
+          "team1Seed": 4,
+          "team2Seed": 13,
+          "winnerSeed": 4
+        },
+        {
+          "team1": "North Carolina",
+          "team2": "VCU",
+          "winner": "North Carolina",
+          "loser": "VCU",
+          "winPct": 0.6900422505708751,
+          "team1Seed": 6,
+          "team2Seed": 11,
+          "winnerSeed": 6
+        },
+        {
+          "team1": "Illinois",
+          "team2": "Penn",
+          "winner": "Penn",
+          "loser": "Illinois",
+          "winPct": 0.14670306304789837,
+          "team1Seed": 3,
+          "team2Seed": 14,
+          "winnerSeed": 14
+        },
+        {
+          "team1": "Saint Mary's",
+          "team2": "Texas A&M",
+          "winner": "Saint Mary's",
+          "loser": "Texas A&M",
+          "winPct": 0.6177927629790992,
+          "team1Seed": 7,
+          "team2Seed": 10,
+          "winnerSeed": 7
+        },
+        {
+          "team1": "Houston",
+          "team2": "Idaho",
+          "winner": "Idaho",
+          "loser": "Houston",
+          "winPct": 0.1109746686660521,
+          "team1Seed": 2,
+          "team2Seed": 15,
+          "winnerSeed": 15
+        }
+      ],
+      "r32": [
+        {
+          "team1": "Florida",
+          "team2": "Clemson",
+          "winner": "Florida",
+          "loser": "Clemson",
+          "winPct": 0.7540709839994211,
+          "team1Seed": 1,
+          "team2Seed": 8,
+          "winnerSeed": 1
+        },
+        {
+          "team1": "Vanderbilt",
+          "team2": "Nebraska",
+          "winner": "Vanderbilt",
+          "loser": "Nebraska",
+          "winPct": 0.4600693748195213,
+          "team1Seed": 5,
+          "team2Seed": 4,
+          "winnerSeed": 5
+        },
+        {
+          "team1": "North Carolina",
+          "team2": "Penn",
+          "winner": "North Carolina",
+          "loser": "Penn",
+          "winPct": 0.7825360550825117,
+          "team1Seed": 6,
+          "team2Seed": 14,
+          "winnerSeed": 6
+        },
+        {
+          "team1": "Saint Mary's",
+          "team2": "Idaho",
+          "winner": "Saint Mary's",
+          "loser": "Idaho",
+          "winPct": 0.7825360550825117,
+          "team1Seed": 7,
+          "team2Seed": 15,
+          "winnerSeed": 7
+        }
+      ],
+      "s16": [
+        {
+          "team1": "Florida",
+          "team2": "Vanderbilt",
+          "winner": "Vanderbilt",
+          "loser": "Florida",
+          "winPct": 0.3451892453234803,
+          "team1Seed": 1,
+          "team2Seed": 5,
+          "winnerSeed": 5
+        },
+        {
+          "team1": "North Carolina",
+          "team2": "Saint Mary's",
+          "winner": "Saint Mary's",
+          "loser": "North Carolina",
+          "winPct": 0.46006937481952137,
+          "team1Seed": 6,
+          "team2Seed": 7,
+          "winnerSeed": 7
+        }
+      ],
+      "e8": [
+        {
+          "team1": "Vanderbilt",
+          "team2": "Saint Mary's",
+          "winner": "Vanderbilt",
+          "loser": "Saint Mary's",
+          "winPct": 0.5793551376318832,
+          "team1Seed": 5,
+          "team2Seed": 7,
+          "winnerSeed": 5
+        }
+      ],
+      "winner": "Vanderbilt",
+      "winnerSeed": 5,
+      "winnerWinPct": 0.5793551376318832
+    },
+    "finalFour": [
+      {
+        "team1": "Duke",
+        "team2": "Purdue",
+        "winner": "Duke",
+        "loser": "Purdue",
+        "winPct": 0.5399306251804786,
+        "team1Seed": 1,
+        "team2Seed": 2,
+        "winnerSeed": 1
+      },
+      {
+        "team1": "Tennessee",
+        "team2": "Vanderbilt",
+        "winner": "Vanderbilt",
+        "loser": "Tennessee",
+        "winPct": 0.5399306251804787,
+        "team1Seed": 6,
+        "team2Seed": 5,
+        "winnerSeed": 5
+      }
+    ],
+    "championship": {
+      "team1": "Duke",
+      "team2": "Vanderbilt",
+      "winner": "Duke",
+      "loser": "Vanderbilt",
+      "winPct": 0.6548107546765197,
+      "team1Seed": 1,
+      "team2Seed": 5,
+      "winnerSeed": 1
+    },
+    "champion": "Duke",
+    "championSeed": 1
+  }
+}

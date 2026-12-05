@@ -1,0 +1,15 @@
+{
+  "sourceName": "Sports Buddy.html",
+  "importedAt": "2026-10-15",
+  "sourceSha256": "f365fce698bdcf6a2cf1bdaec92b75a873fba5c43dcee4e6980f9fa3ebfadd83",
+  "originalApps": {
+    "basketball": {
+      "sha256": "da492a7ac8ddb6e95ff26a65dea16c695acfb8645ba1c496e1d59b88fc8b7135",
+      "bytes": 334860
+    },
+    "nfl": {
+      "sha256": "58b23840e966042e488220d3ead8a256cc5d0c8ec806ab63b05fc170bfb819fa",
+      "bytes": 702859
+    }
+  }
+}

@@ -1,0 +1,16 @@
+node_modules
+dist/
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+.superpowers/
+__pycache__/
+*.pyc
+backups/
+/sports-buddy-*-picks.json
+/nfl-*.json
+/client_secret*.json
+/credentials*.json
+*.pem

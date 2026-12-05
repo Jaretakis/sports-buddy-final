@@ -1,0 +1,108 @@
+/* Light, sport-specific surfaces shared by the shell and its embedded playbooks. */
+html{color-scheme:light!important;scroll-behavior:smooth}
+html,body{background:var(--bg)!important;color:var(--text)!important}
+body{background-image:radial-gradient(ellipse at 90% 0%,var(--surface-tint),transparent 48%)!important;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+.top,.sports-nav{background:rgba(255,255,255,.88);backdrop-filter:blur(18px);border-color:var(--line)}
+.top{height:86px}.brand{letter-spacing:.6px}.brand-mark{border-radius:14px;background:var(--deep);color:white;border:0;font:800 20px sans-serif}
+.brand small{font-size:10px;letter-spacing:1.4px}.sports-nav{gap:8px;padding-top:9px;padding-bottom:9px}
+.sports-nav button{border:0;border-radius:12px;padding:13px 17px;font-size:13px;color:var(--muted)}
+.sports-nav button.active,.sports-nav button:hover{background:var(--surface-tint);color:var(--deep)}
+.sports-nav button[data-sport=basketball]{--nav-color:#a83c19;--nav-tint:#ffe5d5}
+.sports-nav button[data-sport=nfl]{--nav-color:#1656a7;--nav-tint:#dcefff}
+.sports-nav button[data-sport=nhl]{--nav-color:#08657b;--nav-tint:#d7f5fb}
+.sports-nav button[data-sport=mlb]{--nav-color:#176746;--nav-tint:#dcf7e8}
+.sports-nav button[data-sport=cfb]{--nav-color:#6340a4;--nav-tint:#eee4ff}
+.sports-nav button[data-sport]:hover,.sports-nav button.active{background:var(--nav-tint,var(--surface-tint));color:var(--nav-color,var(--deep))}
+.hero h1,.hero-title,.section-head h2,.league h1,.original-workspace h1,.sport-card h3,.empty h3,.big-score,.score,.stat strong,.stat-value,.sstat .v,.section-head h3,.sim-head h2,.eng-head h2,.ua-header h2{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-weight:750!important;letter-spacing:-.8px!important}
+.hero h1{font-size:clamp(44px,5.5vw,78px);line-height:1.08}.hero em{font-style:normal}.hero-copy{font-size:16px;line-height:1.7}
+.hero-art{background:radial-gradient(ellipse,var(--surface-tint),transparent 70%)}.orbit{border-color:#a5b9df}.art-center{color:var(--deep);text-shadow:none;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-8px}.ball{background:white;border-color:var(--line);box-shadow:0 12px 32px #304bb21a;filter:none}.art-note{color:var(--muted)}
+.sport-card{--sport:var(--deep)!important;background:linear-gradient(145deg,#fff,var(--card-tint,#eef2ff));border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 28px #18304708;padding:25px 21px}
+.sport-card[data-sport=basketball]{--card-tint:#ffe5d5;--sport:#a83c19!important}
+.sport-card[data-sport=nfl]{--card-tint:#dcefff;--sport:#1656a7!important}
+.sport-card[data-sport=nhl]{--card-tint:#d7f5fb;--sport:#08657b!important}
+.sport-card[data-sport=mlb]{--card-tint:#dcf7e8;--sport:#176746!important}
+.sport-card[data-sport=cfb]{--card-tint:#eee4ff;--sport:#6340a4!important}
+.sport-card:hover{background:linear-gradient(145deg,#fff,var(--card-tint));box-shadow:0 16px 35px #18304715}.card-meta{font-size:10px;font-weight:700}.sport-card p{font-size:13px}.card-bottom{font-size:11px}
+.home-note,.notice,.model-details,.bb-season-notice,.original-frame-status{background:color-mix(in srgb,var(--surface-tint) 30%,white)!important;border-color:var(--line)!important;border-radius:14px!important;color:var(--muted)!important}
+.home-note{background:white!important}.footer{background:transparent;color:var(--muted)}
+.game-card,.pick-card,.saved-card,.insight-card,.history-book,.ua-card,.ua-safe-card,.bb-saved-card,.eng-result,.tg-card,.team-card,.scoreboard,.matchup-scoreboard,.matchup-context,.grade-panel,.blank-hero,.bb-builder,.bb-saved-panel{background:#fff!important;border-color:var(--line)!important;border-radius:18px!important;box-shadow:0 8px 26px #18304708!important;color:var(--text)!important}
+.game-card:hover,.ua-card:hover,.tg-card:hover{border-color:var(--deep)!important}
+.button,.btn,.sbtn,.pick-options button,.bb-builder button{border-radius:11px!important;min-height:42px;box-shadow:none!important}
+.primary,.btn-primary,.sbtn.pri,.bb-btn-primary,.blank-hero-btn{background:var(--deep)!important;color:#fff!important;border-color:var(--deep)!important}
+.secondary,.btn-secondary,.sbtn.sec{background:#fff!important;border:1px solid var(--line)!important;color:var(--deep)!important}
+.button:hover,.btn:hover{filter:brightness(.97)}input,select{background:#fff!important;color:var(--text)!important;border-color:#adbfce!important;border-radius:10px!important;font-size:13px!important}
+.view-nav{gap:8px;padding-bottom:10px;border:0;flex-wrap:wrap;overflow:visible}.view-nav button{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:10px;font-size:13px;padding:12px 15px;color:var(--muted)}
+.view-nav button.active{background:var(--deep);color:white;border-color:var(--deep)}
+.research-nav button.active{background:var(--deep);color:#fff;border-color:var(--deep)}
+.tag,.team-icon{background:color-mix(in srgb,var(--surface-tint) 45%,white)!important;color:var(--deep)!important;border-color:var(--line)!important;border-radius:9px}
+.tag{font-size:10px}.team-name strong{font-size:15px}.game-head,.game-top{font-size:11px}.quiet,.forecast-source{font-size:12px}.field{font-size:12px}
+.stats,.stats-strip,.sim-stats-bar,.toolbar,.table-wrap,.model-info,.grade,.custom-form,.history-tools{background:rgba(255,255,255,.85)!important;border-color:var(--line)!important;border-radius:16px!important}
+.stat-value,.sstat .v{color:var(--deep)!important}.stat span,.stat-label{font-size:10px!important;color:var(--muted)!important}.stat strong{font-size:30px}
+.pick,.pick-options button{background:#fff!important;color:var(--text)!important;border-color:var(--line)!important}.pick.selected,.pick-options button.selected{background:var(--surface-tint)!important;border-color:var(--deep)!important;color:var(--deep)!important}
+th{background:color-mix(in srgb,var(--surface-tint) 35%,white)!important;color:var(--muted)!important}td,th{border-color:var(--line)!important}.prob-bar,.probability-bar{background:var(--surface-tint)!important}.prob-bar span{background:var(--deep)}
+.buddy-dialog,.dialog,.dialog-panel{background:white!important;border-color:var(--line)!important;color:var(--text)!important;border-radius:20px!important;box-shadow:0 20px 80px #18304730!important}
+.toast,.status.is-visible{background:var(--deep)!important;color:white!important;border-color:var(--deep)!important;border-radius:14px!important;box-shadow:0 10px 30px #18304720!important}.delete{color:#a52a32!important}
+.team-search-shell{background:rgba(255,255,255,.6)!important;border-color:var(--line)!important}.team-search-results{background:white!important;color:var(--text)!important;border-color:var(--line)!important}
+.team-search-list button{background:#fff!important;color:var(--team-ink,#183047)!important;border-radius:12px;border-left:4px solid var(--team-ink,#183047);min-height:90px}
+.team-search-list button strong,.team-search-list button b{color:var(--team-ink,#183047)!important}
+.team-search-list button span{color:#526779!important}
+.team-search-list button:hover{border-color:var(--team-ink,#183047);box-shadow:0 4px 14px #18304714}
+.loading{background:var(--bg)!important}
+html[data-sport-theme=basketball],html[data-sport-theme=basketball] body{background:#fff!important;background-image:none!important}
+.bkt-wrap,.bkt-inner,.trow,.trow.win,.champ-box{background:#fff!important}
+.mu{border-color:#adbfce!important;box-shadow:0 2px 8px #18304708}
+.trow .tn,.trow.win .tn,.champ-box .cname{color:var(--team-ink,#183047)!important;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+.trow.win{border-left-color:var(--team-ink,#183047)!important}
+.trow.win .tn{font-weight:850!important}.trow .tn{font-size:12px;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+.trow{min-height:36px;box-sizing:border-box}
+.trow .tseed,.trow .tprob,.trow.win .tseed,.trow.win .tprob{color:#425970!important}
+.trow.win .tprob{font-weight:850;text-decoration:underline;text-underline-offset:3px}
+.ubadge{background:#a83c19!important;color:#fff!important}
+.champ-box{border-color:#adbfce!important;box-shadow:0 8px 24px #18304714!important}
+/* Keep logos out of text wrapping so mirrored rounds retain identical geometry. */
+.bkt-inner{min-width:1504px;margin-inline:auto;justify-content:center}
+.rcol{position:relative;padding-top:20px}
+.rcol>.rlabel{position:absolute;top:0;left:0;width:100%;margin:0}
+.trow{display:grid;grid-template-columns:14px minmax(0,1fr) 30px;gap:4px;height:40px;min-height:40px}
+.trow>span:first-child:not(.tseed){display:none}
+.trow .tn{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:5px;min-width:0;font-size:11px;line-height:13px}
+.trow .team-logo-badge{width:18px;height:18px;flex-basis:18px;border-radius:3px;font-size:7px}
+.bracket-team-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.trow .bracket-team-label{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:normal;max-height:26px}
+.trow .tprob{text-align:right;font-variant-numeric:tabular-nums}
+.bkt-center>.mu,.bkt-center>.champ-box{width:100%}
+.champ-box .cname{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.champ-box .team-logo-badge{width:32px;height:32px;flex-basis:32px}
+.champ-box .bracket-team-label{max-width:100%;text-align:center}
+/* A shared, fixed tournament grid keeps every feeder midpoint on its guide line. */
+.connected-bracket{position:relative;min-width:1952px;width:1952px;height:1560px}
+.connected-bracket>.bkt-half{display:grid;grid-template-rows:704px 64px 704px;width:696px;padding-block:44px}
+.connected-bracket .bracket-region{position:relative;height:704px;min-height:0}
+.connected-bracket .reg-name{position:absolute;top:-43px;left:0;width:100%;height:20px;margin:0;padding:0;border:0}
+.connected-bracket .rcol{width:174px;padding:0 12px}
+.connected-bracket .rlabel{top:-20px}
+.connected-bracket .bkt-region-divider{height:1px;margin:0 12px;align-self:center}
+.connected-bracket>.bkt-semifinal{position:relative;width:180px;flex-shrink:0;padding:0 12px}
+.connected-bracket>.bkt-center{position:relative;width:200px;padding:0 12px}
+.connected-bracket>.bkt-semifinal>.mu,.connected-bracket>.bkt-center>.champ-box{position:absolute;top:50%;left:12px;width:calc(100% - 24px);margin:0;transform:translateY(-50%)}
+.connected-bracket>.bkt-semifinal>.fflbl{position:absolute;top:calc(50% - 68px);left:0;width:100%;margin:0}
+.connected-bracket>.bkt-center>.fflbl{position:absolute;top:calc(50% - 146px);left:0;width:100%;margin:0}
+.bracket-connectors{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.bracket-connectors path{fill:none;stroke:#8b9fad;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.connected-bracket .mu,.connected-bracket .champ-box{z-index:1}
+/* Generic span typography must not add margins or padding to decorative badges. */
+.team-search-list button{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:12px}
+.team-search-list .team-logo-badge,.team-search-list .team-logo-fallback{margin:0;padding:0}
+.team-search-list .team-search-copy{margin:0;padding:0 16px 0 0;min-width:0}
+.team-search-copy strong,.team-search-copy>span{margin:0;padding:0;overflow-wrap:anywhere}
+.team-search-list button b{top:50%;transform:translateY(-50%)}
+.team-search-controls>.field{min-width:0}
+.team-search-controls input,.team-search-controls select{width:100%;min-width:0;max-width:100%}
+.game-grid>.game-card:only-child{grid-column:1/-1;justify-self:center;width:100%;max-width:680px}
+.market-table .sportsbook-link{display:inline-block;margin-top:10px}
+.bb-builder-heading,.bb-saved-heading,#panel-builder h2,#panel-saved h2{font:750 28px/1.25 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;letter-spacing:-.6px!important}
+.toolbar-note span{color:var(--muted)!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--deep)!important;outline-offset:3px!important}
+@media(max-width:700px){.sports-nav button{padding:11px 13px}.hero h1{font-size:48px}.game-card{padding:18px!important}.sport-card{border-radius:17px}.league h1,.original-workspace h1{font-size:30px}.section-head h2{font-size:27px!important}}
+@media(max-width:420px){.team-search-controls{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,20 @@
+{
+  "name": "sports-buddy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "python3 serve.py",
+    "test": "node --test test/*.test.mjs apps/nfl/test/*.test.mjs",
+    "check": "node scripts/prepare-scoring.mjs --check && node scripts/check.mjs",
+    "build": "node scripts/build.mjs",
+    "prepare:scoring": "node scripts/prepare-scoring.mjs",
+    "evaluate:scoring": "node scripts/evaluate-scoring.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "30.1.2"
+  }
+}

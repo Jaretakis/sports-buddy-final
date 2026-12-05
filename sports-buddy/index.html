@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151817"><title>Sports Buddy · Every sport. Your picks.</title><link rel="stylesheet" href="src/styles.css"></head>
+<body>
+<header class="top"><a href="#home" class="brand" aria-label="Sports Buddy home"><span class="brand-mark">SB</span><span>SPORTS <b>BUDDY</b><small>YOUR ALL-SPORT PLAYBOOK</small></span></a><span class="local-pill"><i></i> YOUR PICKS · YOUR BROWSER</span></header>
+<nav class="sports-nav" aria-label="Sports"><button data-sport="home" class="active" aria-current="page">Home</button><button data-sport="basketball">🏀 NCAA Basketball</button><button data-sport="nfl">🏈 NFL</button><button data-sport="nhl">🏒 NHL</button><button data-sport="mlb">⚾ MLB</button><button data-sport="cfb">🏈 College Football</button><a href="apps/tournament-lab/index.html" style="display:inline-flex;align-items:center;padding:13px 17px;color:inherit;text-decoration:none;border-radius:12px;font:inherit">Tournament Lab</a></nav>
+<section class="team-search-shell" aria-label="Find a team"><div class="team-search-controls"><label class="field">Search teams<input id="team-search" type="search" placeholder="Search team, school, city, or abbreviation…" autocomplete="off" aria-controls="team-search-results"></label><label class="field">Sport<select id="team-search-sport"><option value="all">All sports</option><option value="basketball">NCAA Basketball</option><option value="nfl">NFL</option><option value="nhl">NHL</option><option value="mlb">MLB</option><option value="cfb">College Football</option></select></label></div><div id="team-search-results" class="team-search-results" aria-live="polite" hidden></div></section><main id="home" class="home"><section class="hero"><div><p class="eyebrow">FIVE SPORTS. ONE HOME FIELD.</p><h1>Every matchup.<br><em>Your call.</em></h1><p class="hero-copy">Build a bracket. Pick a winner. Find your next upset.<br>Your basketball and football playbooks, together with three new leagues.</p><div class="hero-actions"><button class="button primary" data-sport="nfl">Open NFL Buddy <span>↗</span></button><button class="button secondary" data-sport="basketball">Build a bracket</button></div></div><div class="hero-art" aria-hidden="true"><div class="orbit one"></div><div class="orbit two"></div><div class="art-center">SB<span>THE PLAYBOOK</span></div><span class="ball b1">🏀</span><span class="ball b2">🏈</span><span class="ball b3">🏒</span><span class="ball b4">⚾</span><span class="art-note">PLAN · SIMULATE · PICK · SAVE</span></div></section>
+<section class="choose"><div class="section-head"><div><p class="eyebrow">PICK YOUR LEAGUE</p><h2>One tab for every sport.</h2></div><span class="quiet">Your saves stay separate by sport</span></div><div class="sport-grid">
+<button class="sport-card" data-sport="basketball" style="--sport:#ee8e43"><span class="sport-icon">🏀</span><span class="card-meta">BRACKET BUDDY</span><h3>NCAA<br>Basketball</h3><p>Generate a tournament bracket, build your own, and explore every matchup.</p><span class="card-bottom">2026 tournament <b>↗</b></span></button>
+<button class="sport-card" data-sport="nfl" style="--sport:#d3a342"><span class="sport-icon">🏈</span><span class="card-meta">NFL BUDDY</span><h3>Pro<br>Football</h3><p>Weekly simulations, custom picks, team ratings, and matchup insights.</p><span class="card-bottom">Original NFL workspace <b>↗</b></span></button>
+<button class="sport-card" data-sport="nhl" style="--sport:#77b9d5"><span class="sport-icon">🏒</span><span class="card-meta">NHL BUDDY</span><h3>Ice<br>Hockey</h3><p>Explore the daily slate, test team strengths, and pick your winners.</p><span class="card-bottom">Daily matchups <b>↗</b></span></button>
+<button class="sport-card" data-sport="mlb" style="--sport:#80b98c"><span class="sport-icon">⚾</span><span class="card-meta">MLB BUDDY</span><h3>Major League<br>Baseball</h3><p>Build your picks, compare projected runs, and save every slate.</p><span class="card-bottom">Daily matchups <b>↗</b></span></button>
+<button class="sport-card" data-sport="cfb" style="--sport:#b99de5"><span class="sport-icon">🏈</span><span class="card-meta">COLLEGE FOOTBALL BUDDY</span><h3>College<br>Football</h3><p>Simulate a Saturday, make your calls, and keep your pick sheet.</p><span class="card-bottom">FBS schedule <b>↗</b></span></button>
+</div></section><aside class="home-note"><span>✦</span><div><strong>Your playbooks come with you.</strong><p>Your basketball and NFL workspaces are included in this app. New sports include schedule snapshots and an optional online refresh. Saves live in this browser; export a backup to keep them.</p></div></aside></main>
+<section id="originals" class="original-workspace" hidden aria-label="Sport workspace"><div id="original-heading"></div><nav id="original-nav" class="view-nav" aria-label="Sport views"></nav><div id="nfl-desk" hidden></div><div id="betting-panel" hidden></div><iframe id="basketball-frame" title="NCAA Basketball Bracket Buddy" hidden></iframe><iframe id="nfl-frame" title="NFL Buddy" hidden></iframe></section>
+<section id="league" class="league" hidden></section><div id="status" class="toast" role="status" aria-live="polite" hidden></div>
+<footer class="footer"><span>SPORTS BUDDY <b> / </b> YOUR ALL-SPORT PLAYBOOK</span><span>Browser saves · Export for backup</span></footer>
+<script src="data/sports-data.js"></script>
+<script src="data/team-logos.js"></script>
+<script src="data/scoring-data.js"></script>
+<script src="src/score-core.js"></script>
+<script src="src/market-core.js"></script>
+<script src="src/team-logos.js"></script>
+<script src="src/market-ui.js"></script>
+<link rel="stylesheet" href="src/light-workspace.css">
+<link rel="stylesheet" href="src/nfl-desk.css">
+<script src="data/team-colors.js"></script>
+<script src="src/sport-themes.js"></script>
+<script src="src/app.js"></script>
+<script src="src/nfl-picks.js"></script>
+<script src="src/nfl-desk.js"></script>
+<script src="src/originals.js"></script>
+</body>
+</html>

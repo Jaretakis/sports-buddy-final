@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-15T14:20:46Z",
+  "season": 2026,
+  "week": 6,
+  "scope": "context-only",
+  "insights": [
+    {
+      "id": "sea-den-secondary-availability",
+      "title": "Denver's secondary losses differ from the five-game forecast sample",
+      "teamCodes": [
+        "SEA",
+        "DEN"
+      ],
+      "category": "secondary-availability",
+      "summary": "Denver ruled out Pat Surtain II and Talanoa Hufanga; Riley Moss is questionable. Seattle cleared Jaxon Smith-Njigba, while starting linebacker Drake Thomas is out and Tyrice Knight is expected to replace him.",
+      "whyItMatters": "Inference: coverage assignments and Seattle's linebacker rotation deserve a separate look from the cached scoring forecast. Counterevidence: Denver has 13 defensive sacks over five games, Seattle has allowed 11, and Moss could return. These small-sample totals do not isolate coverage quality or justify an injury-based point adjustment.",
+      "confidence": "high",
+      "status": "watch",
+      "expiresAt": "2026-10-16T00:15:00Z",
+      "scoreAdjustment": null,
+      "stats": [
+        {
+          "label": "SEA pass protection proxy",
+          "value": "11 sacks / (147 attempts + 11 sacks) = 6.96%",
+          "cutoff": "2026-10-11 completed games; regular-season Weeks 1–5"
+        },
+        {
+          "label": "DEN defensive sack proxy",
+          "value": "13 sacks / 178 opponent attempt-plus-sack plays = 7.30%",
+          "cutoff": "2026-10-11 completed games; regular-season Weeks 1–5"
+        },
+        {
+          "label": "Thursday rest interval",
+          "value": "SEA 4 days; DEN 4 days",
+          "cutoff": "Schedule dates through 2026-10-15; both last played 2026-10-11"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Broncos final Week 6 injury report",
+          "url": "https://www.denverbroncos.com/news/injury-report-cb-riley-moss-listed-as-questionable-for-thursday-night-football-vs-seahawks",
+          "publishedAt": "2026-10-14",
+          "eventDate": "2026-10-14",
+          "fact": "Surtain and Hufanga were ruled out. Moss remained questionable; Brandon Jones and Ben Powers had no game designation.",
+          "publishedTimeAsDisplayed": "Oct 14, 2026 at 04:12 PM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "Seahawks Week 6 injury report",
+          "url": "https://www.seahawks.com/news/week-6-injury-report-seahawks-at-broncos",
+          "publishedAt": "2026-10-14",
+          "eventDate": "2026-10-14",
+          "fact": "Smith-Njigba had full Wednesday participation and no game designation. Thomas was ruled out, with Knight identified as his replacement.",
+          "publishedTimeAsDisplayed": "Oct 14, 2026 at 04:10 PM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "nflverse 2026 weekly team statistics",
+          "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-11",
+          "fact": "Week 1–5 focal-team rows match the provider download checked October 15. Rates use the October 11 cutoff; passing dropback proxy means attempts plus sacks suffered.",
+          "retrievedAt": "2026-10-15T14:18:10Z"
+        },
+        {
+          "title": "nflverse schedules and completed results",
+          "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-12",
+          "fact": "Cached completed results and Week 6 fixtures supply records, points, venues and rest intervals; no future result is used.",
+          "retrievedAt": "2026-10-13T13:34:29.454921Z"
+        }
+      ]
+    },
+    {
+      "id": "phi-injury-role-change",
+      "title": "Philadelphia's backup-back and interior-line options also need a Week 6 check",
+      "teamCodes": [
+        "PHI"
+      ],
+      "category": "injury-role",
+      "summary": "Barkley, DeVonta Smith, Drew Kendall and Will Shipley did not practice Wednesday. Landon Dickerson returned as a limited participant in an IR practice window; Jalen Hurts and Fred Johnson practiced fully.",
+      "whyItMatters": "Inference: Shipley cannot simply be carried forward as a healthy replacement back from the Week 5 story, and an opened IR window is not activation. Counterevidence: Wednesday participation is not a Sunday game designation; Hurts and Johnson were full participants. The 22 rushing yards in London do not isolate an injury effect.",
+      "confidence": "high",
+      "status": "watch",
+      "expiresAt": "2026-10-18T17:00:00Z",
+      "scoreAdjustment": null,
+      "stats": [
+        {
+          "label": "PHI Week 5 raw rushing output",
+          "value": "22 rushing yards and 17 points",
+          "cutoff": "2026-10-11 completed game vs JAX"
+        },
+        {
+          "label": "PHI pass protection proxy",
+          "value": "13 sacks / (155 attempts + 13 sacks) = 7.74%",
+          "cutoff": "2026-10-11 completed games; regular-season Weeks 1–5"
+        },
+        {
+          "label": "PHI through Week 5",
+          "value": "2-3; 92 points for, 112 against",
+          "cutoff": "2026-10-11 completed games; regular-season Weeks 1–5"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Panthers vs. Eagles Wednesday injury report",
+          "url": "https://www.philadelphiaeagles.com/news/panthers-vs-eagles-injury-report-2026-nfl-week-6-saquon-barkley-devonta-smith",
+          "publishedAt": "2026-10-14",
+          "eventDate": "2026-10-14",
+          "fact": "Barkley, Smith, Kendall and Shipley were DNP. Dickerson was limited in an opened IR practice window. Hurts and Fred Johnson were full participants.",
+          "publishedTimeAsDisplayed": "Oct 14, 2026 at 06:12 PM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "nflverse 2026 weekly team statistics",
+          "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-11",
+          "fact": "Week 1–5 focal-team rows match the provider download checked October 15. Rates use the October 11 cutoff; passing dropback proxy means attempts plus sacks suffered.",
+          "retrievedAt": "2026-10-15T14:18:10Z"
+        },
+        {
+          "title": "nflverse schedules and completed results",
+          "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-12",
+          "fact": "Cached completed results and Week 6 fixtures supply records, points, venues and rest intervals; no future result is used.",
+          "retrievedAt": "2026-10-13T13:34:29.454921Z"
+        }
+      ]
+    },
+    {
+      "id": "phi-car-rest-travel",
+      "title": "Carolina's extra rest does not settle its tackle availability",
+      "teamCodes": [
+        "PHI",
+        "CAR"
+      ],
+      "category": "schedule-rest",
+      "summary": "Carolina has 14 days between games versus Philadelphia’s seven after London. Carolina’s Wednesday report was an estimate: Monroe Freeling was DNP, while Taylor Moton received full participation credit with his return-to-practice window open.",
+      "whyItMatters": "Inference: extra preparation and tackle combinations should be considered separately. Counterevidence: Moton’s practice credit does not confirm activation, and Freeling has not been given a final Sunday designation. Carolina is 2-2; its +12 point differential includes a 31-point win at Atlanta and is not opponent-adjusted.",
+      "confidence": "medium",
+      "status": "watch",
+      "expiresAt": "2026-10-18T17:00:00Z",
+      "scoreAdjustment": null,
+      "stats": [
+        {
+          "label": "CAR through Week 4",
+          "value": "2-2; 121 points for, 109 against; +12 margin",
+          "cutoff": "2026-10-04 completed games; no Week 5 game"
+        },
+        {
+          "label": "Rest by scheduled game dates",
+          "value": "CAR 14 days; PHI 7 days",
+          "cutoff": "CAR last played 2026-10-04; PHI last played 2026-10-11; next game 2026-10-18"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Panthers Wednesday estimated injury report",
+          "url": "https://www.panthers.com/news/week-6-wednesday-injury-report-two-players-listed-as-out-monroe-freeling-aj-dillon",
+          "publishedAt": "2026-10-14",
+          "eventDate": "2026-10-13",
+          "fact": "The October 14 report estimates Wednesday participation using Tuesday activity: Freeling DNP and Moton full after a practice window opened. Actual Thursday participation was not yet reported.",
+          "publishedTimeAsDisplayed": "Oct 14, 2026 at 03:59 PM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "What to watch while the Panthers are on a bye week",
+          "url": "https://www.panthers.com/news/what-to-watch-while-the-panthers-are-on-a-bye-week-bryce-young-jalen-hurts-saquon-barkley",
+          "publishedAt": "2026-10-10",
+          "eventDate": "2026-10-10",
+          "fact": "Carolina described Week 5 as its early bye and identified Philadelphia as its Week 6 opponent."
+        },
+        {
+          "title": "Eagles announce 2026 schedule",
+          "url": "https://www.philadelphiaeagles.com/news/eagles-schedule-release-2026",
+          "publishedAt": "2026-05-14",
+          "eventDate": "2026-10-18",
+          "fact": "The Eagles schedule lists Panthers at Eagles on Sunday, Oct. 18, after the London game."
+        },
+        {
+          "title": "nflverse schedules and completed results",
+          "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-12",
+          "fact": "Cached completed results and Week 6 fixtures supply records, points, venues and rest intervals; no future result is used.",
+          "retrievedAt": "2026-10-13T13:34:29.454921Z"
+        }
+      ]
+    },
+    {
+      "id": "hou-pressure-rebound",
+      "title": "Jacksonville changes its left-side pairing against Houston's pressure",
+      "teamCodes": [
+        "HOU",
+        "JAX"
+      ],
+      "category": "offensive-line",
+      "summary": "Jacksonville placed Anton Harrison on IR Tuesday. Walker Little is scheduled to start at left tackle, with Cole Van Lanen staying at right tackle. It will be Little’s first start beside rookie left guard Emmanuel Pregnon.",
+      "whyItMatters": "Inference: protection communication is a more specific watch than assuming every replacement is a downgrade. Counterevidence: Little has 31 prior left-tackle starts. Houston’s 18 sacks include four against winless Tennessee; Anderson’s Wednesday limitation was non-injury rest. Five-game sack rates cannot isolate line quality or determine Sunday pressure.",
+      "confidence": "high",
+      "status": "watch",
+      "expiresAt": "2026-10-18T13:30:00Z",
+      "scoreAdjustment": null,
+      "stats": [
+        {
+          "label": "HOU defensive sack proxy",
+          "value": "18 sacks / 195 opponent attempt-plus-sack plays = 9.23%; 4 sacks in Week 5 vs TEN",
+          "cutoff": "2026-10-11 completed games; regular-season Weeks 1–5"
+        },
+        {
+          "label": "JAX pass protection proxy",
+          "value": "10 sacks / (143 attempts + 10 sacks) = 6.54%",
+          "cutoff": "2026-10-11 completed games; regular-season Weeks 1–5"
+        },
+        {
+          "label": "Opponent/result context",
+          "value": "HOU 1-4, 110-112 points; TEN 0-5; JAX 4-1, 123-70 points",
+          "cutoff": "2026-10-11 completed games; regular-season Weeks 1–5"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Jaguars Wednesday: Little excited for Sunday start",
+          "url": "https://www.jaguars.com/news/jaguars-wednesday-little-excited-for-start-sunday",
+          "publishedAt": "2026-10-14",
+          "eventDate": "2026-10-14",
+          "fact": "Harrison went to IR Tuesday. Little will start at left tackle beside Pregnon; Van Lanen stays at right tackle. Little has 31 career left-tackle starts.",
+          "publishedTimeAsDisplayed": "Oct 14, 2026 at 03:09 PM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "Texans at Jaguars Wednesday injury report",
+          "url": "https://www.houstontexans.com/news/week-6-injury-report-texans-at-jaguars",
+          "publishedAt": "2026-10-14",
+          "eventDate": "2026-10-14",
+          "fact": "Will Anderson Jr. was limited for non-injury rest; Cole Van Lanen and Emmanuel Pregnon were limited with knee and toe issues. These are practice statuses.",
+          "publishedTimeAsDisplayed": "Oct 14, 2026 at 05:10 PM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "nflverse 2026 weekly team statistics",
+          "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-11",
+          "fact": "Week 1–5 focal-team rows match the provider download checked October 15. Rates use the October 11 cutoff; passing dropback proxy means attempts plus sacks suffered.",
+          "retrievedAt": "2026-10-15T14:18:10Z"
+        },
+        {
+          "title": "nflverse schedules and completed results",
+          "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-12",
+          "fact": "Cached completed results and Week 6 fixtures supply records, points, venues and rest intervals; no future result is used.",
+          "retrievedAt": "2026-10-13T13:34:29.454921Z"
+        }
+      ]
+    },
+    {
+      "id": "jax-consecutive-london",
+      "title": "Jacksonville's UK continuity is separate from the neutral-site forecast",
+      "teamCodes": [
+        "JAX",
+        "HOU"
+      ],
+      "category": "schedule-travel",
+      "summary": "Jacksonville’s Week 5 game was at Tottenham; its Week 6 game against Houston is at Wembley. The schedule classifies the latter as neutral-site, despite Jacksonville being the designated home team.",
+      "whyItMatters": "Inference: the back-to-back UK arrangement is preparation context, not normal home-field advantage. Counterevidence: both teams have seven days between games, and Jacksonville’s latest 19-17 win was much closer than its +53 season point differential. This sample cannot estimate an acclimatization benefit.",
+      "confidence": "high",
+      "status": "watch",
+      "expiresAt": "2026-10-18T13:30:00Z",
+      "scoreAdjustment": null,
+      "stats": [
+        {
+          "label": "JAX completed results",
+          "value": "4-1; 123 points for, 70 against; latest win 19-17",
+          "cutoff": "2026-10-11 completed games; regular-season Weeks 1–5"
+        },
+        {
+          "label": "Week 6 venue and rest",
+          "value": "Wembley, neutral site; HOU 7 days, JAX 7 days",
+          "cutoff": "Scheduled 2026-10-18; both last played 2026-10-11"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Where to Watch: Eagles vs. Jaguars, Week 5 of 2026 NFL Season",
+          "url": "https://www.jaguars.com/news/where-to-watch-eagles-vs-jaguars-week-5-of-2026-nfl-season",
+          "publishedAt": "2026-10-09",
+          "eventDate": "2026-10-11",
+          "fact": "Jacksonville listed Tottenham in Week 5 and Wembley against Houston in Week 6 as consecutive UK games."
+        },
+        {
+          "title": "Texans 2026 schedule",
+          "url": "https://www.houstontexans.com/schedule/2026/",
+          "publishedAt": null,
+          "eventDate": "2026-10-18",
+          "fact": "Houston is scheduled to play Jacksonville at Wembley in Week 6.",
+          "retrievedAt": "2026-10-15T14:20:46Z"
+        },
+        {
+          "title": "nflverse schedules and completed results",
+          "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-12",
+          "fact": "Cached completed results and Week 6 fixtures supply records, points, venues and rest intervals; no future result is used.",
+          "retrievedAt": "2026-10-13T13:34:29.454921Z"
+        }
+      ]
+    },
+    {
+      "id": "lac-oline-continuity",
+      "title": "Chargers line concerns meet a Chiefs rush with only three recorded sacks",
+      "teamCodes": [
+        "LAC",
+        "KC"
+      ],
+      "category": "offensive-line",
+      "summary": "Los Angeles listed tackle Joe Alt and guard Kayode Awosika as Wednesday nonparticipants, with Ladd McConkey limited. Kansas City listed Rashee Rice DNP and tackle Josh Simmons limited; Patrick Mahomes practiced fully.",
+      "whyItMatters": "Inference: protection and receiver roles remain unsettled on both sides. Counterevidence: Kansas City’s three defensive sacks in four games are not evidence of an overwhelming rush, while a Wednesday DNP is not a final absence. The Chargers’ sack rate is descriptive, affected by opponents and quarterback decisions; no numerical injury adjustment is applied.",
+      "confidence": "high",
+      "status": "watch",
+      "expiresAt": "2026-10-18T20:25:00Z",
+      "scoreAdjustment": null,
+      "stats": [
+        {
+          "label": "LAC pass protection proxy",
+          "value": "17 sacks / (144 attempts + 17 sacks) = 10.56%",
+          "cutoff": "2026-10-11 completed games; regular-season Weeks 1–5"
+        },
+        {
+          "label": "KC defensive sack proxy",
+          "value": "3 sacks / 151 opponent attempt-plus-sack plays = 1.99%; four games",
+          "cutoff": "2026-10-11 completed games; regular-season Weeks 1–5"
+        },
+        {
+          "label": "Week 6 rest",
+          "value": "LAC 7 days; KC 14 days after its Week 5 bye",
+          "cutoff": "Scheduled 2026-10-18; prior games LAC 2026-10-11, KC 2026-10-04"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Chargers vs. Chiefs Wednesday injury report",
+          "url": "https://www.chargers.com/news/chiefs-injury-report-ladd-mcconkey-week-6",
+          "publishedAt": "2026-10-14",
+          "eventDate": "2026-10-14",
+          "fact": "Alt and Awosika did not practice; McConkey was limited. Thursday, Friday and game-status columns were blank at review.",
+          "publishedTimeAsDisplayed": "Oct 14, 2026 at 03:28 PM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "Chiefs Week 6 injury report",
+          "url": "https://www.chiefs.com/news/week-6-injury-report-chargers-vs-chiefs-2026",
+          "publishedAt": "2026-10-14",
+          "eventDate": "2026-10-14",
+          "fact": "Rice was DNP, Simmons limited and Mahomes full on Wednesday. These are participation categories, not final game designations.",
+          "publishedTimeAsDisplayed": "Oct 14, 2026 at 03:45 PM",
+          "publicationTimeZone": null
+        },
+        {
+          "title": "nflverse 2026 weekly team statistics",
+          "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-11",
+          "fact": "Week 1–5 focal-team rows match the provider download checked October 15. Rates use the October 11 cutoff; passing dropback proxy means attempts plus sacks suffered.",
+          "retrievedAt": "2026-10-15T14:18:10Z"
+        },
+        {
+          "title": "nflverse schedules and completed results",
+          "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+          "publishedAt": null,
+          "eventDate": "2026-10-12",
+          "fact": "Cached completed results and Week 6 fixtures supply records, points, venues and rest intervals; no future result is used.",
+          "retrievedAt": "2026-10-13T13:34:29.454921Z"
+        }
+      ]
+    }
+  ]
+}

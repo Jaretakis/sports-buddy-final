@@ -1,0 +1,537 @@
+season,team_a,team_b,outcome,model,probability
+2022,Indiana,Wyoming,1,seed_only,0.5
+2022,TAM C. Christi,TX Southern,0,seed_only,0.5
+2022,Notre Dame,Rutgers,1,seed_only,0.5
+2022,Bryant,Wright St,0,seed_only,0.5
+2022,Arkansas,Vermont,1,seed_only,0.810080079091182
+2022,Baylor,Norfolk St,1,seed_only,0.918155900147423
+2022,Creighton,San Diego St,1,seed_only,0.45979447676881346
+2022,Georgia St,Gonzaga,0,seed_only,0.08184409985257701
+2022,Kansas,TX Southern,1,seed_only,0.918155900147423
+2022,Boise St,Memphis,0,seed_only,0.5402055232311865
+2022,Colorado St,Michigan,0,seed_only,0.6912245302516915
+2022,Murray St,San Francisco,1,seed_only,0.6185764134089284
+2022,Connecticut,New Mexico St,0,seed_only,0.7555048003190831
+2022,Marquette,North Carolina,0,seed_only,0.45979447676881346
+2022,Providence,S Dakota St,1,seed_only,0.810080079091182
+2022,Iowa,Richmond,0,seed_only,0.7555048003190831
+2022,Indiana,St Mary's CA,0,seed_only,0.2444951996809169
+2022,Kentucky,St Peter's,0,seed_only,0.8904368270396941
+2022,Longwood,Tennessee,0,seed_only,0.14518568967462891
+2022,Akron,UCLA,0,seed_only,0.1899199209088181
+2022,Arizona,Wright St,1,seed_only,0.918155900147423
+2022,Auburn,Jacksonville St,1,seed_only,0.8904368270396941
+2022,CS Fullerton,Duke,0,seed_only,0.10956317296030599
+2022,Houston,UAB,1,seed_only,0.7555048003190831
+2022,Chattanooga,Illinois,0,seed_only,0.1899199209088181
+2022,Iowa St,LSU,1,seed_only,0.3087754697483084
+2022,Miami FL,USC,1,seed_only,0.3814235865910717
+2022,Davidson,Michigan St,0,seed_only,0.3814235865910717
+2022,Alabama,Notre Dame,0,seed_only,0.6912245302516915
+2022,Loyola-Chicago,Ohio St,0,seed_only,0.3814235865910717
+2022,Purdue,Yale,1,seed_only,0.8548143103253711
+2022,Seton Hall,TCU,0,seed_only,0.5402055232311865
+2022,Texas,Virginia Tech,1,seed_only,0.6912245302516915
+2022,Montana St,Texas Tech,0,seed_only,0.14518568967462891
+2022,Delaware,Villanova,0,seed_only,0.10956317296030599
+2022,Colgate,Wisconsin,0,seed_only,0.14518568967462891
+2022,Arkansas,New Mexico St,1,seed_only,0.7840389318545143
+2022,Gonzaga,Memphis,1,seed_only,0.7840389318545143
+2022,Creighton,Kansas,0,seed_only,0.21596106814548569
+2022,Michigan,Tennessee,1,seed_only,0.21596106814548569
+2022,Baylor,North Carolina,0,seed_only,0.7555048003190831
+2022,Providence,Richmond,1,seed_only,0.7840389318545143
+2022,Murray St,St Peter's,0,seed_only,0.7840389318545143
+2022,St Mary's CA,UCLA,0,seed_only,0.45979447676881346
+2022,Arizona,TCU,1,seed_only,0.7840389318545143
+2022,Duke,Michigan St,1,seed_only,0.6912245302516915
+2022,Houston,Illinois,1,seed_only,0.45979447676881346
+2022,Iowa St,Wisconsin,1,seed_only,0.21596106814548569
+2022,Auburn,Miami FL,0,seed_only,0.7840389318545143
+2022,Purdue,Texas,1,seed_only,0.6185764134089284
+2022,Notre Dame,Texas Tech,0,seed_only,0.21596106814548569
+2022,Ohio St,Villanova,0,seed_only,0.3087754697483084
+2022,Arkansas,Gonzaga,1,seed_only,0.3814235865910717
+2022,Duke,Texas Tech,1,seed_only,0.5402055232311865
+2022,Arizona,Houston,0,seed_only,0.6558106727667303
+2022,Michigan,Villanova,0,seed_only,0.1899199209088181
+2022,Kansas,Providence,1,seed_only,0.6185764134089284
+2022,Iowa St,Miami FL,0,seed_only,0.45979447676881346
+2022,North Carolina,UCLA,1,seed_only,0.3441893272332698
+2022,Purdue,St Peter's,0,seed_only,0.8736959998899245
+2022,Arkansas,Duke,0,seed_only,0.4201055459953881
+2022,Houston,Villanova,0,seed_only,0.3814235865910717
+2022,Kansas,Miami FL,1,seed_only,0.810080079091182
+2022,North Carolina,St Peter's,1,seed_only,0.7555048003190831
+2022,Kansas,Villanova,1,seed_only,0.5402055232311865
+2022,Duke,North Carolina,0,seed_only,0.7245252009745723
+2022,Kansas,North Carolina,1,seed_only,0.7555048003190831
+2022,Indiana,Wyoming,1,historical_logistic,0.5399381576115733
+2022,TAM C. Christi,TX Southern,0,historical_logistic,0.381797301838281
+2022,Notre Dame,Rutgers,1,historical_logistic,0.5736449089587196
+2022,Bryant,Wright St,0,historical_logistic,0.47047286905587077
+2022,Arkansas,Vermont,1,historical_logistic,0.6592754496605212
+2022,Baylor,Norfolk St,1,historical_logistic,0.9422136131154574
+2022,Creighton,San Diego St,1,historical_logistic,0.39302987675731477
+2022,Georgia St,Gonzaga,0,historical_logistic,0.025651790681484966
+2022,Kansas,TX Southern,1,historical_logistic,0.9514770250654454
+2022,Boise St,Memphis,0,historical_logistic,0.4669759724636246
+2022,Colorado St,Michigan,0,historical_logistic,0.5354668799454882
+2022,Murray St,San Francisco,1,historical_logistic,0.5185592298712491
+2022,Connecticut,New Mexico St,0,historical_logistic,0.7688540967728005
+2022,Marquette,North Carolina,0,historical_logistic,0.42716422762688544
+2022,Providence,S Dakota St,1,historical_logistic,0.5717621134414691
+2022,Iowa,Richmond,0,historical_logistic,0.8369767411497853
+2022,Indiana,St Mary's CA,0,historical_logistic,0.32489316521060563
+2022,Kentucky,St Peter's,0,historical_logistic,0.9260756152563383
+2022,Longwood,Tennessee,0,historical_logistic,0.08234349215353075
+2022,Akron,UCLA,0,historical_logistic,0.09730970453055963
+2022,Arizona,Wright St,1,historical_logistic,0.9645101408192369
+2022,Auburn,Jacksonville St,1,historical_logistic,0.9274006236968358
+2022,CS Fullerton,Duke,0,historical_logistic,0.07100253827198577
+2022,Houston,UAB,1,historical_logistic,0.8007272388994779
+2022,Chattanooga,Illinois,0,historical_logistic,0.25750184683649785
+2022,Iowa St,LSU,1,historical_logistic,0.24417455168725533
+2022,Miami FL,USC,1,historical_logistic,0.40137611912796134
+2022,Davidson,Michigan St,0,historical_logistic,0.4677241163572658
+2022,Alabama,Notre Dame,0,historical_logistic,0.6862851217073768
+2022,Loyola-Chicago,Ohio St,0,historical_logistic,0.5615289971410895
+2022,Purdue,Yale,1,historical_logistic,0.9014383883108936
+2022,Seton Hall,TCU,0,historical_logistic,0.5458624909248584
+2022,Texas,Virginia Tech,1,historical_logistic,0.5921671301696543
+2022,Montana St,Texas Tech,0,historical_logistic,0.10374399382047833
+2022,Delaware,Villanova,0,historical_logistic,0.08509373789860851
+2022,Colgate,Wisconsin,0,historical_logistic,0.24379756269718333
+2022,Arkansas,New Mexico St,1,historical_logistic,0.7488628504690467
+2022,Gonzaga,Memphis,1,historical_logistic,0.8737997557259773
+2022,Creighton,Kansas,0,historical_logistic,0.15477065163775694
+2022,Michigan,Tennessee,1,historical_logistic,0.21244073364567226
+2022,Baylor,North Carolina,0,historical_logistic,0.784585737617642
+2022,Providence,Richmond,1,historical_logistic,0.6417828448302315
+2022,Murray St,St Peter's,0,historical_logistic,0.8116203425470584
+2022,St Mary's CA,UCLA,0,historical_logistic,0.3687131905120126
+2022,Arizona,TCU,1,historical_logistic,0.8749685512113489
+2022,Duke,Michigan St,1,historical_logistic,0.7550082932171156
+2022,Houston,Illinois,1,historical_logistic,0.6662795120879026
+2022,Iowa St,Wisconsin,1,historical_logistic,0.35822290836000287
+2022,Auburn,Miami FL,0,historical_logistic,0.827370784235906
+2022,Purdue,Texas,1,historical_logistic,0.6211402773296831
+2022,Notre Dame,Texas Tech,0,historical_logistic,0.18981706709472862
+2022,Ohio St,Villanova,0,historical_logistic,0.2611260968524904
+2022,Arkansas,Gonzaga,1,historical_logistic,0.17185446798625553
+2022,Duke,Texas Tech,1,historical_logistic,0.5250712893904022
+2022,Arizona,Houston,0,historical_logistic,0.6003207260935809
+2022,Michigan,Villanova,0,historical_logistic,0.23336509149772336
+2022,Kansas,Providence,1,historical_logistic,0.8000352042420972
+2022,Iowa St,Miami FL,0,historical_logistic,0.5027985928135551
+2022,North Carolina,UCLA,1,historical_logistic,0.2695376624379175
+2022,Purdue,St Peter's,0,historical_logistic,0.887780824179036
+2022,Arkansas,Duke,0,historical_logistic,0.3454717219365589
+2022,Houston,Villanova,0,historical_logistic,0.5624023361555559
+2022,Kansas,Miami FL,1,historical_logistic,0.8547229112854844
+2022,North Carolina,St Peter's,1,historical_logistic,0.758281501781758
+2022,Kansas,Villanova,1,historical_logistic,0.5702725408243621
+2022,Duke,North Carolina,0,historical_logistic,0.753751212032383
+2022,Kansas,North Carolina,1,historical_logistic,0.7893746555261488
+2023,Mississippi St,Pittsburgh,0,seed_only,0.5
+2023,SE Missouri St,TAM C. Christi,0,seed_only,0.5
+2023,Arizona St,Nevada,1,seed_only,0.5
+2023,F Dickinson,TX Southern,1,seed_only,0.5
+2023,Alabama,TAM C. Christi,1,seed_only,0.9142753870543857
+2023,Arkansas,Illinois,1,seed_only,0.5393682066870154
+2023,Auburn,Iowa,1,seed_only,0.4606317933129846
+2023,Duke,Oral Roberts,1,seed_only,0.7511203027215193
+2023,Furman,Virginia,1,seed_only,0.19463099911586823
+2023,Houston,N Kentucky,1,seed_only,0.9142753870543857
+2023,Howard,Kansas,0,seed_only,0.08572461294561436
+2023,Maryland,West Virginia,1,seed_only,0.5393682066870154
+2023,Missouri,Utah St,1,seed_only,0.6161877885457807
+2023,Boise St,Northwestern,0,seed_only,0.3838122114542193
+2023,Penn St,Texas A&M,1,seed_only,0.3838122114542193
+2023,Arizona,Princeton,0,seed_only,0.8860882908318479
+2023,Col Charleston,San Diego St,0,seed_only,0.2488796972784807
+2023,Tennessee,Louisiana,1,seed_only,0.8053690008841318
+2023,Colgate,Texas,0,seed_only,0.1139117091681521
+2023,UCLA,UNC Asheville,1,seed_only,0.8860882908318479
+2023,Baylor,UC Santa Barbara,1,seed_only,0.8501520391230766
+2023,Connecticut,Iona,1,seed_only,0.8053690008841318
+2023,Creighton,NC State,1,seed_only,0.6876159867255556
+2023,F Dickinson,Purdue,1,seed_only,0.08572461294561436
+2023,FL Atlantic,Memphis,1,seed_only,0.4606317933129846
+2023,Gonzaga,Grand Canyon,1,seed_only,0.8501520391230766
+2023,Indiana,Kent,1,seed_only,0.8053690008841318
+2023,Kansas St,Montana St,1,seed_only,0.8501520391230766
+2023,Kentucky,Providence,1,seed_only,0.6876159867255556
+2023,Marquette,Vermont,1,seed_only,0.8860882908318479
+2023,Drake,Miami FL,0,seed_only,0.2488796972784807
+2023,Michigan St,USC,1,seed_only,0.6161877885457807
+2023,Iowa St,Pittsburgh,0,seed_only,0.6876159867255556
+2023,St Mary's CA,VCU,1,seed_only,0.7511203027215193
+2023,Arizona St,TCU,0,seed_only,0.3123840132744445
+2023,Kennesaw,Xavier,0,seed_only,0.14984796087692337
+2023,Alabama,Maryland,1,seed_only,0.7511203027215193
+2023,Arkansas,Kansas,1,seed_only,0.2488796972784807
+2023,Auburn,Houston,0,seed_only,0.22056177029496776
+2023,Missouri,Princeton,0,seed_only,0.7794382297050323
+2023,Furman,San Diego St,0,seed_only,0.22056177029496776
+2023,Duke,Tennessee,0,seed_only,0.4606317933129846
+2023,Penn St,Texas,0,seed_only,0.22056177029496776
+2023,Northwestern,UCLA,0,seed_only,0.3123840132744445
+2023,Connecticut,St Mary's CA,1,seed_only,0.5393682066870154
+2023,Baylor,Creighton,0,seed_only,0.6161877885457807
+2023,F Dickinson,FL Atlantic,0,seed_only,0.2488796972784807
+2023,Gonzaga,TCU,1,seed_only,0.6161877885457807
+2023,Kansas St,Kentucky,1,seed_only,0.6161877885457807
+2023,Indiana,Miami FL,0,seed_only,0.5393682066870154
+2023,Marquette,Michigan St,0,seed_only,0.6876159867255556
+2023,Pittsburgh,Xavier,0,seed_only,0.22056177029496776
+2023,Arkansas,Connecticut,0,seed_only,0.34723898439140016
+2023,FL Atlantic,Tennessee,1,seed_only,0.3123840132744445
+2023,Gonzaga,UCLA,1,seed_only,0.4606317933129846
+2023,Kansas St,Michigan St,1,seed_only,0.6527610156085999
+2023,Creighton,Princeton,1,seed_only,0.8053690008841318
+2023,Houston,Miami FL,0,seed_only,0.6527610156085999
+2023,Alabama,San Diego St,0,seed_only,0.6527610156085999
+2023,Texas,Xavier,1,seed_only,0.5393682066870154
+2023,Connecticut,Gonzaga,1,seed_only,0.4606317933129846
+2023,FL Atlantic,Kansas St,1,seed_only,0.2795294801727333
+2023,Miami FL,Texas,1,seed_only,0.3838122114542193
+2023,Creighton,San Diego St,0,seed_only,0.4606317933129846
+2023,Connecticut,Miami FL,1,seed_only,0.5393682066870154
+2023,FL Atlantic,San Diego St,0,seed_only,0.34723898439140016
+2023,Connecticut,San Diego St,1,seed_only,0.5393682066870154
+2023,Mississippi St,Pittsburgh,0,historical_logistic,0.555748225973219
+2023,SE Missouri St,TAM C. Christi,0,historical_logistic,0.4087761615266075
+2023,Arizona St,Nevada,1,historical_logistic,0.4587788645002529
+2023,F Dickinson,TX Southern,1,historical_logistic,0.5136508898965294
+2023,Alabama,TAM C. Christi,1,historical_logistic,0.9661876342918915
+2023,Arkansas,Illinois,1,historical_logistic,0.572638911706549
+2023,Auburn,Iowa,1,historical_logistic,0.5293968132398219
+2023,Duke,Oral Roberts,1,historical_logistic,0.6040376932159374
+2023,Furman,Virginia,1,historical_logistic,0.3088009987600818
+2023,Houston,N Kentucky,1,historical_logistic,0.9532435945878464
+2023,Howard,Kansas,0,historical_logistic,0.05420526638511996
+2023,Maryland,West Virginia,1,historical_logistic,0.4567898570091982
+2023,Missouri,Utah St,1,historical_logistic,0.42978290386146784
+2023,Boise St,Northwestern,0,historical_logistic,0.4955233483052
+2023,Penn St,Texas A&M,1,historical_logistic,0.41294470973461145
+2023,Arizona,Princeton,0,historical_logistic,0.8674703378121998
+2023,Col Charleston,San Diego St,0,historical_logistic,0.3423177050328658
+2023,Tennessee,Louisiana,1,historical_logistic,0.85793528043737
+2023,Colgate,Texas,0,historical_logistic,0.12085135205374702
+2023,UCLA,UNC Asheville,1,historical_logistic,0.9227001613940369
+2023,Baylor,UC Santa Barbara,1,historical_logistic,0.843976711521268
+2023,Connecticut,Iona,1,historical_logistic,0.7702458557973542
+2023,Creighton,NC State,1,historical_logistic,0.6868892205465862
+2023,F Dickinson,Purdue,1,historical_logistic,0.0359642568748132
+2023,FL Atlantic,Memphis,1,historical_logistic,0.5034673267677671
+2023,Gonzaga,Grand Canyon,1,historical_logistic,0.8956578503790219
+2023,Indiana,Kent,1,historical_logistic,0.661250417537713
+2023,Kansas St,Montana St,1,historical_logistic,0.8132014327073517
+2023,Kentucky,Providence,1,historical_logistic,0.5942874896228256
+2023,Marquette,Vermont,1,historical_logistic,0.8308119774073693
+2023,Drake,Miami FL,0,historical_logistic,0.4086645457530004
+2023,Michigan St,USC,1,historical_logistic,0.5659322589911385
+2023,Iowa St,Pittsburgh,0,historical_logistic,0.7058980243632892
+2023,St Mary's CA,VCU,1,historical_logistic,0.7151203978517502
+2023,Arizona St,TCU,0,historical_logistic,0.3128576585808663
+2023,Kennesaw,Xavier,0,historical_logistic,0.15618879380172837
+2023,Alabama,Maryland,1,historical_logistic,0.8422163220950784
+2023,Arkansas,Kansas,1,historical_logistic,0.3326514516189889
+2023,Auburn,Houston,0,historical_logistic,0.20239200139580912
+2023,Missouri,Princeton,0,historical_logistic,0.6743952715196667
+2023,Furman,San Diego St,0,historical_logistic,0.2531319327388861
+2023,Duke,Tennessee,0,historical_logistic,0.3251041144659739
+2023,Penn St,Texas,0,historical_logistic,0.21464631977691534
+2023,Northwestern,UCLA,0,historical_logistic,0.21545755677291317
+2023,Connecticut,St Mary's CA,1,historical_logistic,0.6052112483383877
+2023,Baylor,Creighton,0,historical_logistic,0.5365520129423906
+2023,F Dickinson,FL Atlantic,0,historical_logistic,0.06068227404509314
+2023,Gonzaga,TCU,1,historical_logistic,0.6769788953891727
+2023,Kansas St,Kentucky,1,historical_logistic,0.5663856962054038
+2023,Indiana,Miami FL,0,historical_logistic,0.5949645094268443
+2023,Marquette,Michigan St,0,historical_logistic,0.6656996151114419
+2023,Pittsburgh,Xavier,0,historical_logistic,0.24411006096688406
+2023,Arkansas,Connecticut,0,historical_logistic,0.3351513800670024
+2023,FL Atlantic,Tennessee,1,historical_logistic,0.32845436764709834
+2023,Gonzaga,UCLA,1,historical_logistic,0.4528850000841379
+2023,Kansas St,Michigan St,1,historical_logistic,0.6004561742452527
+2023,Creighton,Princeton,1,historical_logistic,0.8011864678992309
+2023,Houston,Miami FL,0,historical_logistic,0.8112401083939896
+2023,Alabama,San Diego St,0,historical_logistic,0.7901955004135429
+2023,Texas,Xavier,1,historical_logistic,0.6322652403892429
+2023,Connecticut,Gonzaga,1,historical_logistic,0.4893272623509503
+2023,FL Atlantic,Kansas St,1,historical_logistic,0.4813408833083924
+2023,Miami FL,Texas,1,historical_logistic,0.25429491434562795
+2023,Creighton,San Diego St,0,historical_logistic,0.5248794207137109
+2023,Connecticut,Miami FL,1,historical_logistic,0.7255909082480481
+2023,FL Atlantic,San Diego St,0,historical_logistic,0.48767267617353866
+2023,Connecticut,San Diego St,1,historical_logistic,0.6435004054043308
+2024,Colorado St,Virginia,1,seed_only,0.5
+2024,Howard,Wagner,0,seed_only,0.5
+2024,Boise St,Colorado,0,seed_only,0.5
+2024,Grambling,Montana St,1,seed_only,0.5
+2024,Arizona,Long Beach St,1,seed_only,0.8843748796639505
+2024,Akron,Creighton,0,seed_only,0.15167502743925174
+2024,Dayton,Nevada,1,seed_only,0.6152669253281133
+2024,BYU,Duquesne,0,seed_only,0.6862209738666172
+2024,Gonzaga,McNeese St,1,seed_only,0.7494188038597505
+2024,Illinois,Morehead St,1,seed_only,0.8483249725607483
+2024,Iowa St,S Dakota St,1,seed_only,0.8843748796639505
+2024,Kansas,Samford,1,seed_only,0.8035322857177544
+2024,Michigan St,Mississippi St,1,seed_only,0.46095412832927557
+2024,NC State,Texas Tech,1,seed_only,0.31377902613338277
+2024,North Carolina,Wagner,1,seed_only,0.9127378646348207
+2024,Kentucky,Oakland,0,seed_only,0.8483249725607483
+2024,Oregon,South Carolina,1,seed_only,0.31377902613338277
+2024,St Peter's,Tennessee,0,seed_only,0.11562512033604956
+2024,Colorado St,Texas,0,seed_only,0.38473307467188655
+2024,Drake,Washington St,0,seed_only,0.38473307467188655
+2024,Alabama,Col Charleston,1,seed_only,0.8035322857177544
+2024,Baylor,Colgate,1,seed_only,0.8483249725607483
+2024,Clemson,New Mexico,1,seed_only,0.6862209738666172
+2024,Colorado,Florida,1,seed_only,0.38473307467188655
+2024,Connecticut,Stetson,1,seed_only,0.9127378646348207
+2024,Duke,Vermont,1,seed_only,0.8035322857177544
+2024,Grand Canyon,St Mary's CA,1,seed_only,0.25058119614024954
+2024,Houston,Longwood,1,seed_only,0.9127378646348207
+2024,James Madison,Wisconsin,1,seed_only,0.25058119614024954
+2024,Marquette,WKU,1,seed_only,0.8843748796639505
+2024,FL Atlantic,Northwestern,0,seed_only,0.5390458716707245
+2024,Grambling,Purdue,0,seed_only,0.08726213536517939
+2024,San Diego St,UAB,1,seed_only,0.7494188038597505
+2024,Nebraska,Texas A&M,0,seed_only,0.5390458716707245
+2024,TCU,Utah St,0,seed_only,0.46095412832927557
+2024,Auburn,Yale,0,seed_only,0.8035322857177544
+2024,Arizona,Dayton,1,seed_only,0.6862209738666172
+2024,Creighton,Oregon,1,seed_only,0.7776488377275207
+2024,Gonzaga,Kansas,1,seed_only,0.46095412832927557
+2024,Duquesne,Illinois,0,seed_only,0.2223511622724794
+2024,Iowa St,Washington St,1,seed_only,0.6862209738666172
+2024,NC State,Oakland,1,seed_only,0.6152669253281133
+2024,Michigan St,North Carolina,0,seed_only,0.2223511622724794
+2024,Tennessee,Texas,1,seed_only,0.6862209738666172
+2024,Alabama,Grand Canyon,1,seed_only,0.7776488377275207
+2024,Baylor,Clemson,0,seed_only,0.6152669253281133
+2024,Connecticut,Northwestern,1,seed_only,0.7776488377275207
+2024,Duke,James Madison,1,seed_only,0.7776488377275207
+2024,Houston,Texas A&M,1,seed_only,0.7776488377275207
+2024,Colorado,Marquette,0,seed_only,0.2223511622724794
+2024,Purdue,Utah St,1,seed_only,0.7494188038597505
+2024,San Diego St,Yale,1,seed_only,0.7776488377275207
+2024,Alabama,North Carolina,1,seed_only,0.38473307467188655
+2024,Arizona,Clemson,0,seed_only,0.6515838644743038
+2024,Connecticut,San Diego St,1,seed_only,0.6515838644743038
+2024,Illinois,Iowa St,1,seed_only,0.46095412832927557
+2024,Duke,Houston,1,seed_only,0.38473307467188655
+2024,Marquette,NC State,0,seed_only,0.8035322857177544
+2024,Gonzaga,Purdue,0,seed_only,0.34841613552569617
+2024,Creighton,Tennessee,0,seed_only,0.46095412832927557
+2024,Alabama,Clemson,1,seed_only,0.5776184014620965
+2024,Connecticut,Illinois,1,seed_only,0.5776184014620965
+2024,Duke,NC State,0,seed_only,0.7494188038597505
+2024,Purdue,Tennessee,1,seed_only,0.5390458716707245
+2024,Alabama,Connecticut,0,seed_only,0.38473307467188655
+2024,NC State,Purdue,0,seed_only,0.17292729047278035
+2024,Connecticut,Purdue,1,seed_only,0.5
+2024,Colorado St,Virginia,1,historical_logistic,0.6259951536786977
+2024,Howard,Wagner,0,historical_logistic,0.4986891620330078
+2024,Boise St,Colorado,0,historical_logistic,0.4672617294245397
+2024,Grambling,Montana St,1,historical_logistic,0.39475903589603994
+2024,Arizona,Long Beach St,1,historical_logistic,0.9574039415202495
+2024,Akron,Creighton,0,historical_logistic,0.13701012568938475
+2024,Dayton,Nevada,1,historical_logistic,0.5739432467709327
+2024,BYU,Duquesne,0,historical_logistic,0.7986484487124863
+2024,Gonzaga,McNeese St,1,historical_logistic,0.7421083063335319
+2024,Illinois,Morehead St,1,historical_logistic,0.8756806939931828
+2024,Iowa St,S Dakota St,1,historical_logistic,0.930202307352208
+2024,Kansas,Samford,1,historical_logistic,0.7544987393483792
+2024,Michigan St,Mississippi St,1,historical_logistic,0.5431926631858024
+2024,NC State,Texas Tech,1,historical_logistic,0.318113026408881
+2024,North Carolina,Wagner,1,historical_logistic,0.9645367173684254
+2024,Kentucky,Oakland,0,historical_logistic,0.8467024326502495
+2024,Oregon,South Carolina,1,historical_logistic,0.4496210976524033
+2024,St Peter's,Tennessee,0,historical_logistic,0.06407176667610866
+2024,Colorado St,Texas,0,historical_logistic,0.4365732874120855
+2024,Drake,Washington St,0,historical_logistic,0.49210220897496404
+2024,Alabama,Col Charleston,1,historical_logistic,0.8636256090526329
+2024,Baylor,Colgate,1,historical_logistic,0.884803137712524
+2024,Clemson,New Mexico,1,historical_logistic,0.4695865638447306
+2024,Colorado,Florida,1,historical_logistic,0.4531259846441983
+2024,Connecticut,Stetson,1,historical_logistic,0.9665111004242439
+2024,Duke,Vermont,1,historical_logistic,0.8364825878722432
+2024,Grand Canyon,St Mary's CA,1,historical_logistic,0.3013067198559525
+2024,Houston,Longwood,1,historical_logistic,0.9580928129229619
+2024,James Madison,Wisconsin,1,historical_logistic,0.33403266311200736
+2024,Marquette,WKU,1,historical_logistic,0.8902569864116708
+2024,FL Atlantic,Northwestern,0,historical_logistic,0.6190751338854413
+2024,Grambling,Purdue,0,historical_logistic,0.020519266244045445
+2024,San Diego St,UAB,1,historical_logistic,0.8154395138102446
+2024,Nebraska,Texas A&M,0,historical_logistic,0.5512708734455869
+2024,TCU,Utah St,0,historical_logistic,0.5415474584528503
+2024,Auburn,Yale,0,historical_logistic,0.8653811168858055
+2024,Arizona,Dayton,1,historical_logistic,0.8042421866799108
+2024,Creighton,Oregon,1,historical_logistic,0.7880801182096292
+2024,Gonzaga,Kansas,1,historical_logistic,0.5314897214123406
+2024,Duquesne,Illinois,0,historical_logistic,0.1783206478790464
+2024,Iowa St,Washington St,1,historical_logistic,0.7939840023871803
+2024,NC State,Oakland,1,historical_logistic,0.6436837844897113
+2024,Michigan St,North Carolina,0,historical_logistic,0.30003521980891
+2024,Tennessee,Texas,1,historical_logistic,0.7220407934765811
+2024,Alabama,Grand Canyon,1,historical_logistic,0.7928814669307107
+2024,Baylor,Clemson,0,historical_logistic,0.6766235364119243
+2024,Connecticut,Northwestern,1,historical_logistic,0.8545906981770955
+2024,Duke,James Madison,1,historical_logistic,0.743024320597199
+2024,Houston,Texas A&M,1,historical_logistic,0.872214282463108
+2024,Colorado,Marquette,0,historical_logistic,0.30791813377880284
+2024,Purdue,Utah St,1,historical_logistic,0.8227030170099862
+2024,San Diego St,Yale,1,historical_logistic,0.7485177502471054
+2024,Alabama,North Carolina,1,historical_logistic,0.4760483207148279
+2024,Arizona,Clemson,0,historical_logistic,0.8076133629480129
+2024,Connecticut,San Diego St,1,historical_logistic,0.7196470536252155
+2024,Illinois,Iowa St,1,historical_logistic,0.3989038070063869
+2024,Duke,Houston,1,historical_logistic,0.28290434087069266
+2024,Marquette,NC State,0,historical_logistic,0.7946348700668184
+2024,Gonzaga,Purdue,0,historical_logistic,0.300658508145957
+2024,Creighton,Tennessee,0,historical_logistic,0.4245371460572335
+2024,Alabama,Clemson,1,historical_logistic,0.7069075952817918
+2024,Connecticut,Illinois,1,historical_logistic,0.6327881840238837
+2024,Duke,NC State,0,historical_logistic,0.7855479568500315
+2024,Purdue,Tennessee,1,historical_logistic,0.5902832121562939
+2024,Alabama,Connecticut,0,historical_logistic,0.39617726311957396
+2024,NC State,Purdue,0,historical_logistic,0.1172665181163611
+2024,Connecticut,Purdue,1,historical_logistic,0.48449640204995104
+2025,Alabama St,St Francis PA,1,seed_only,0.5
+2025,North Carolina,San Diego St,1,seed_only,0.5
+2025,American Univ,Mt St Mary's,0,seed_only,0.5
+2025,Texas,Xavier,0,seed_only,0.5
+2025,Arkansas,Kansas,1,seed_only,0.3847362076510376
+2025,Alabama St,Auburn,0,seed_only,0.08726740629846849
+2025,BYU,VCU,1,seed_only,0.6862162241009752
+2025,Creighton,Louisville,1,seed_only,0.4609552245449377
+2025,Drake,Missouri,1,seed_only,0.3137837758990249
+2025,Georgia,Gonzaga,0,seed_only,0.4609552245449377
+2025,SIUE,Houston,0,seed_only,0.08726740629846849
+2025,Clemson,McNeese St,0,seed_only,0.7494130044079436
+2025,Michigan,UC San Diego,1,seed_only,0.7494130044079436
+2025,High Point,Purdue,0,seed_only,0.1964739826542474
+2025,NE Omaha,St John's,0,seed_only,0.11563098514699366
+2025,Tennessee,Wofford,1,seed_only,0.8843690148530063
+2025,Texas A&M,Yale,1,seed_only,0.8035260173457527
+2025,Texas Tech,UNC Wilmington,1,seed_only,0.8483187281874911
+2025,UCLA,Utah St,1,seed_only,0.6152637923489624
+2025,Montana,Wisconsin,0,seed_only,0.15168127181250898
+2025,Alabama,Robert Morris,1,seed_only,0.8843690148530063
+2025,Akron,Arizona,0,seed_only,0.1964739826542474
+2025,Baylor,Mississippi St,1,seed_only,0.4609552245449377
+2025,Colorado St,Memphis,1,seed_only,0.2505869955920565
+2025,Connecticut,Oklahoma,1,seed_only,0.5390447754550624
+2025,Duke,Mt St Mary's,1,seed_only,0.9127325937015315
+2025,Florida,Norfolk St,1,seed_only,0.9127325937015315
+2025,Illinois,Xavier,1,seed_only,0.6862162241009752
+2025,Iowa St,Lipscomb,1,seed_only,0.8483187281874911
+2025,Kentucky,Troy,1,seed_only,0.8483187281874911
+2025,Grand Canyon,Maryland,0,seed_only,0.1964739826542474
+2025,Bryant,Michigan St,0,seed_only,0.11563098514699366
+2025,Mississippi,North Carolina,1,seed_only,0.6862162241009752
+2025,Marquette,New Mexico,0,seed_only,0.6152637923489624
+2025,Liberty,Oregon,0,seed_only,0.2505869955920565
+2025,St Mary's CA,Vanderbilt,1,seed_only,0.6152637923489624
+2025,Arkansas,St John's,1,seed_only,0.22235726507994297
+2025,Auburn,Creighton,1,seed_only,0.777642734920057
+2025,BYU,Wisconsin,1,seed_only,0.3847362076510376
+2025,Gonzaga,Houston,0,seed_only,0.2505869955920565
+2025,Michigan,Texas A&M,1,seed_only,0.4609552245449377
+2025,McNeese St,Purdue,0,seed_only,0.22235726507994297
+2025,Tennessee,UCLA,1,seed_only,0.6862162241009752
+2025,Drake,Texas Tech,0,seed_only,0.22235726507994297
+2025,Alabama,St Mary's CA,1,seed_only,0.6862162241009752
+2025,Arizona,Oregon,1,seed_only,0.5390447754550624
+2025,Baylor,Duke,0,seed_only,0.22235726507994297
+2025,Connecticut,Florida,0,seed_only,0.2505869955920565
+2025,Illinois,Kentucky,0,seed_only,0.3847362076510376
+2025,Colorado St,Maryland,0,seed_only,0.22235726507994297
+2025,Michigan St,New Mexico,1,seed_only,0.777642734920057
+2025,Iowa St,Mississippi,0,seed_only,0.6152637923489624
+2025,Alabama,BYU,1,seed_only,0.6515798581857306
+2025,Arizona,Duke,0,seed_only,0.3847362076510376
+2025,Florida,Maryland,1,seed_only,0.6152637923489624
+2025,Arkansas,Texas Tech,0,seed_only,0.2505869955920565
+2025,Auburn,Michigan,1,seed_only,0.6515798581857306
+2025,Houston,Purdue,1,seed_only,0.6152637923489624
+2025,Michigan St,Mississippi,1,seed_only,0.6515798581857306
+2025,Kentucky,Tennessee,0,seed_only,0.4609552245449377
+2025,Alabama,Duke,0,seed_only,0.4609552245449377
+2025,Florida,Texas Tech,1,seed_only,0.5776162487358908
+2025,Auburn,Michigan St,1,seed_only,0.5390447754550624
+2025,Houston,Tennessee,1,seed_only,0.5390447754550624
+2025,Auburn,Florida,0,seed_only,0.5
+2025,Duke,Houston,0,seed_only,0.5
+2025,Florida,Houston,1,seed_only,0.5
+2025,Alabama St,St Francis PA,1,historical_logistic,0.5207689238484721
+2025,North Carolina,San Diego St,1,historical_logistic,0.6237308178133673
+2025,American Univ,Mt St Mary's,0,historical_logistic,0.48066649125387584
+2025,Texas,Xavier,0,historical_logistic,0.5013849445692959
+2025,Arkansas,Kansas,1,historical_logistic,0.35655309076996666
+2025,Alabama St,Auburn,0,historical_logistic,0.013162043380235924
+2025,BYU,VCU,1,historical_logistic,0.6045761780320921
+2025,Creighton,Louisville,1,historical_logistic,0.3969345025691597
+2025,Drake,Missouri,1,historical_logistic,0.22870645239955278
+2025,Georgia,Gonzaga,0,historical_logistic,0.2901436741981373
+2025,SIUE,Houston,0,historical_logistic,0.029847363488414158
+2025,Clemson,McNeese St,0,historical_logistic,0.7156473559879409
+2025,Michigan,UC San Diego,1,historical_logistic,0.6371180695651406
+2025,High Point,Purdue,0,historical_logistic,0.18530374618996998
+2025,NE Omaha,St John's,0,historical_logistic,0.07417372882241631
+2025,Tennessee,Wofford,1,historical_logistic,0.9273425494583402
+2025,Texas A&M,Yale,1,historical_logistic,0.7445040399547023
+2025,Texas Tech,UNC Wilmington,1,historical_logistic,0.8937719720102925
+2025,UCLA,Utah St,1,historical_logistic,0.6141615480559095
+2025,Montana,Wisconsin,0,historical_logistic,0.08421074136450721
+2025,Alabama,Robert Morris,1,historical_logistic,0.952663628746122
+2025,Akron,Arizona,0,historical_logistic,0.1274080602197698
+2025,Baylor,Mississippi St,1,historical_logistic,0.5098298938445449
+2025,Colorado St,Memphis,1,historical_logistic,0.37568884124092294
+2025,Connecticut,Oklahoma,1,historical_logistic,0.6047705293153829
+2025,Duke,Mt St Mary's,1,historical_logistic,0.9815980924295238
+2025,Florida,Norfolk St,1,historical_logistic,0.9667633713237402
+2025,Illinois,Xavier,1,historical_logistic,0.716239779285199
+2025,Iowa St,Lipscomb,1,historical_logistic,0.8618428153257249
+2025,Kentucky,Troy,1,historical_logistic,0.8796295931379322
+2025,Grand Canyon,Maryland,0,historical_logistic,0.11684567098302082
+2025,Bryant,Michigan St,0,historical_logistic,0.09459099931157164
+2025,Mississippi,North Carolina,1,historical_logistic,0.5862807556428572
+2025,Marquette,New Mexico,0,historical_logistic,0.6330911911401985
+2025,Liberty,Oregon,0,historical_logistic,0.28648138862064937
+2025,St Mary's CA,Vanderbilt,1,historical_logistic,0.6379939090878111
+2025,Arkansas,St John's,1,historical_logistic,0.25893750493566814
+2025,Auburn,Creighton,1,historical_logistic,0.8781809304023851
+2025,BYU,Wisconsin,1,historical_logistic,0.4151671262801514
+2025,Gonzaga,Houston,0,historical_logistic,0.35351601142789385
+2025,Michigan,Texas A&M,1,historical_logistic,0.4920942487897117
+2025,McNeese St,Purdue,0,historical_logistic,0.24610727574293295
+2025,Tennessee,UCLA,1,historical_logistic,0.7293771823972649
+2025,Drake,Texas Tech,0,historical_logistic,0.1648505203161643
+2025,Alabama,St Mary's CA,1,historical_logistic,0.7677573251522418
+2025,Arizona,Oregon,1,historical_logistic,0.6734658818986364
+2025,Baylor,Duke,0,historical_logistic,0.1548677292467796
+2025,Connecticut,Florida,0,historical_logistic,0.18216488503312167
+2025,Illinois,Kentucky,0,historical_logistic,0.44912664050056983
+2025,Colorado St,Maryland,0,historical_logistic,0.19588752176474578
+2025,Michigan St,New Mexico,1,historical_logistic,0.7464486032409611
+2025,Iowa St,Mississippi,0,historical_logistic,0.6350476155154556
+2025,Alabama,BYU,1,historical_logistic,0.7441226727256934
+2025,Arizona,Duke,0,historical_logistic,0.2777463204388714
+2025,Florida,Maryland,1,historical_logistic,0.6725806573109943
+2025,Arkansas,Texas Tech,0,historical_logistic,0.2589821816658534
+2025,Auburn,Michigan,1,historical_logistic,0.7978519518587517
+2025,Houston,Purdue,1,historical_logistic,0.7130779810072746
+2025,Michigan St,Mississippi,1,historical_logistic,0.6314329264896974
+2025,Kentucky,Tennessee,0,historical_logistic,0.4177347337442338
+2025,Alabama,Duke,0,historical_logistic,0.3934427924174307
+2025,Florida,Texas Tech,1,historical_logistic,0.6789940983365776
+2025,Auburn,Michigan St,1,historical_logistic,0.7177303929294547
+2025,Houston,Tennessee,1,historical_logistic,0.5738280518464467
+2025,Auburn,Florida,0,historical_logistic,0.5426530158859896
+2025,Duke,Houston,0,historical_logistic,0.5924561549069959
+2025,Florida,Houston,1,historical_logistic,0.5361425378846884

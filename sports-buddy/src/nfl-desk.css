@@ -1,0 +1,81 @@
+.nfl-desk{max-width:1360px;margin:0 auto;padding:28px 4% 52px;color:#132a3b;--nfl-blue:#075985;--nfl-sky:#e7f4fb;--nfl-line:#c9dbe5;--nfl-muted:#526b7b}
+.nfl-desk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin:10px 0 24px}
+.nfl-desk-head h2{font:400 clamp(32px,4vw,44px) Georgia,serif;margin:0 0 8px;color:#102d42}
+.nfl-desk-head p:not(.eyebrow){color:var(--nfl-muted);margin:0;line-height:1.6;font-size:14px}
+.nfl-desk-status{display:grid;justify-items:end;gap:8px;font-size:11px;color:var(--nfl-muted);text-align:right}
+.nfl-desk-status .tag{background:#e1f1f8;color:#075985}
+.nfl-desk-tabs{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--nfl-line);margin-bottom:22px}
+.nfl-desk-tabs>button{background:transparent;color:#526b7b;padding:12px 16px;border-bottom:3px solid transparent;font-weight:700}
+.nfl-desk-tabs>button.active{color:#075985;border-color:#0284c7}
+.nfl-slate-current{padding:12px 16px;color:#075985;font-size:12px;font-weight:800}
+.nfl-search{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--nfl-muted);font-size:11px;padding:7px 0}
+.nfl-search input{min-width:190px;background:white;border-color:var(--nfl-line);color:#132a3b}
+.nfl-slate-title{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:12px 0 18px}
+.nfl-slate-title h3{font:400 23px Georgia,serif;margin:0;color:#102d42}
+.nfl-slate-title .button{background:#0879aa;color:white;border-color:#0879aa}
+.nfl-odds-action{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.nfl-odds-action span{color:var(--nfl-muted);font-size:11px}.nfl-odds-action a{color:#075985}
+.nfl-game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.nfl-game-grid>.nfl-game-card:only-child{grid-column:1/-1;justify-self:center;width:100%;max-width:680px;box-sizing:border-box}
+.nfl-game-card{background:#fff;border:1px solid var(--nfl-line);border-top:3px solid #0879aa;border-radius:8px;padding:20px;box-shadow:0 8px 24px rgba(14,59,83,.06);min-width:0}
+.nfl-game-kickoff{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--nfl-muted);font-size:11px;margin-bottom:18px}
+.nfl-game-kickoff .tag{background:#e9f3f7;color:#28536b}
+.nfl-matchup{display:grid;gap:12px}
+.nfl-team{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:54px}
+.nfl-team img,.nfl-team-logo{width:38px;height:38px;object-fit:contain;display:inline-grid;place-items:center}
+.nfl-team-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#e8f2f7;color:#075985;font:700 10px monospace}
+.nfl-team strong{display:block;font-size:14px;color:#102d42}
+.nfl-team small{display:block;color:var(--nfl-muted);font-size:10px;margin-top:4px}
+.nfl-team-prob{font:400 26px Georgia,serif;color:#075985;white-space:nowrap}
+.nfl-at{text-align:center;color:#8196a3;font:10px monospace;letter-spacing:2px}
+.nfl-projection{margin:16px 0;padding:12px 14px;background:#f1f8fb;border-radius:5px;display:grid;gap:6px}
+.nfl-projection span,.nfl-market-pair span{font-size:9px;color:var(--nfl-muted);text-transform:uppercase;letter-spacing:.7px}
+.nfl-projection strong{font-size:12px;color:#19415a}
+.nfl-prob-note{font-size:10px;line-height:1.6;color:var(--nfl-muted);margin:8px 0 0}
+.nfl-market-pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.nfl-market-pair>div{display:grid;gap:6px;padding:11px;border:1px solid #d7e7ef;border-radius:5px;min-width:0}
+.nfl-market-pair strong{font-size:13px;color:#102d42;overflow-wrap:anywhere}
+.nfl-market-pair small{font-size:10px;line-height:1.5;color:var(--nfl-muted)}
+.nfl-market-note,.nfl-no-price{font-size:11px;line-height:1.7;color:var(--nfl-muted)}
+.nfl-no-price{padding:12px;background:#f7f9fa;border-radius:4px}
+.nfl-why{font-size:11px;color:var(--nfl-muted);line-height:1.7;margin:16px 0}
+.nfl-why summary,.nfl-performance summary{color:#075985;font-weight:700;cursor:pointer}
+.nfl-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.nfl-card-actions .button{font-size:10px;padding:10px 12px}
+.nfl-card-actions .primary{background:#0879aa;color:white}
+.nfl-card-actions .secondary{color:#14506d;border-color:#b8d1df}
+.nfl-empty{text-align:center;padding:44px 20px;background:#f4f9fb;border:1px dashed #b7d2df;border-radius:8px;color:var(--nfl-muted)}
+.nfl-empty>span{font-size:34px}.nfl-empty h3{font:400 25px Georgia,serif;color:#102d42;margin:10px 0}
+.nfl-performance{margin:28px 0 0;padding:16px 18px;background:#f2f8fb;border:1px solid var(--nfl-line);border-radius:6px}
+.nfl-perf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.nfl-perf-grid article{padding:14px;background:white;border:1px solid #dce9ef;border-radius:5px}
+.nfl-perf-grid h3{font:400 18px Georgia,serif;color:#102d42;margin:0 0 10px}
+.nfl-perf-grid p,.nfl-track-list p,.nfl-explainer{font-size:11px;line-height:1.7;color:var(--nfl-muted)}
+.nfl-evaluation,.nfl-calibration{margin-top:18px}.nfl-evaluation h3,.nfl-calibration h3{font:400 19px Georgia,serif;color:#102d42}.nfl-evaluation p,.nfl-calibration p{font-size:11px;line-height:1.7;color:var(--nfl-muted)}.nfl-evaluation .table-wrap,.nfl-calibration .table-wrap{margin:12px 0}.nfl-evaluation details{margin:12px 0;padding:10px;background:white;border:1px solid #dce9ef}.nfl-evaluation summary{cursor:pointer;color:#075985;font-size:11px;font-weight:700}
+.nfl-track-list{max-height:220px;overflow:auto;border-top:1px solid var(--nfl-line);margin-top:12px;padding-top:6px}
+.nfl-explainer{margin:18px 0 0}
+@media(max-width:760px){.nfl-desk{padding:22px 5% 38px}.nfl-desk-head{flex-direction:column}.nfl-desk-status{justify-items:start;text-align:left}.nfl-game-grid{grid-template-columns:1fr}.nfl-desk-tabs{flex-wrap:wrap}.nfl-search{width:100%;margin-left:0}.nfl-search input{flex:1}.nfl-slate-title{align-items:flex-start;flex-direction:column}.nfl-perf-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.nfl-market-pair{grid-template-columns:1fr}.nfl-team-prob{font-size:22px}.nfl-game-card{padding:16px}}
+.nfl-team .team-logo-badge{vertical-align:middle;margin-right:.6rem}.nfl-team .team-logo-fallback:not([hidden]){display:inline-flex}
+
+/* NFL's four primary destinations and secondary tools wrap with the available space. */
+.nfl-primary{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--nfl-line,#c9dbe5);margin:16px 0 22px;min-width:0}
+.nfl-primary>button{padding:12px 16px;background:transparent;color:inherit;border:0;border-bottom:3px solid transparent;font:700 13px inherit;cursor:pointer}
+.nfl-primary>button.active{color:#075985;border-bottom-color:#0284c7}
+.nfl-primary>button:focus-visible,.nfl-desk button:focus-visible,.nfl-tools-label select:focus-visible{outline:3px solid #0284c7;outline-offset:3px}
+.nfl-tools-label{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;max-width:100%;font-size:12px;margin:8px 0 16px}
+.nfl-tools-label select{max-width:100%;min-width:0;padding:9px;border:1px solid #a8c4d5;border-radius:5px;font:inherit}
+#original-nav:has([data-nfl-tools]){flex-wrap:wrap;overflow:visible}
+.nfl-desk,.nfl-desk *{box-sizing:border-box}
+.nfl-desk{min-width:0;overflow-wrap:anywhere}
+.nfl-desk .table-wrap{max-width:100%;overflow-x:auto}
+.nfl-desk .notice{color:#284859;background:#edf6fa;padding:12px;border-radius:5px}
+.nfl-value-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nfl-value-grid>div{padding:12px;background:#eff7fa;border-radius:5px;min-width:0}
+.nfl-value-grid dt{font-size:11px;color:var(--nfl-muted)}
+.nfl-value-grid dd{font:400 25px Georgia,serif;color:#075985;margin:8px 0 0}
+.nfl-agent-status{padding:10px;border-left:3px solid #b3cbd9;background:#f1f6f8}
+.nfl-agent-analysis a{color:#075985}.nfl-agent-analysis li{margin-bottom:8px}
+.nfl-saved{display:grid;gap:14px}.nfl-saved .nfl-game-card{box-shadow:none}
+@media(max-width:540px){.nfl-primary>button{flex:1 1 42%;padding:12px 8px}.nfl-value-grid{grid-template-columns:1fr}.nfl-search input{width:100%;min-width:0}.nfl-desk .nfl-primary{width:100%}}
+
+@media(max-width:520px){#original-nav:has([data-nfl-tools]),nav.tabs.nfl-primary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible}#original-nav:has([data-nfl-tools])>button,nav.tabs.nfl-primary>button{min-width:0;width:100%;margin:0;white-space:normal}#original-nav>.nfl-tools-label{grid-column:1/-1}nav.tabs.nfl-primary>button{flex:none}}
