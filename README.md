@@ -2,7 +2,7 @@
 
 A separate SI 212 final project extending Problem Set 3. This base preserves Bracket Buddy and Sports Buddy: basketball brackets, Google authentication and protected backend endpoints, saved-pick workflows, sport-specific scoring, NFL guided navigation, team logos and the tournament lab.
 
-This repository starts with a fresh history. Existing features belong to the base; new final-project rounds will have separately committed specs, plans and implementations. No new AI agent connection or deployment is configured yet.
+This repository starts with a fresh history. Existing features belong to the base; new final-project rounds will have separately committed specs, plans and implementations. The separate frontend and API are deployed; Google-provider credentials and live-odds configuration are pending. No new AI agent is connected yet. See DEPLOY.md for current verification.
 
 ## Local setup
 

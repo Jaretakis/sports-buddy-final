@@ -1,6 +1,14 @@
-App: https://bracket-buddy-theta.vercel.app
-API: https://ltujdakuxolzmprkltjq.supabase.co/functions/v1/bracket-api
+App: https://sports-buddy-final.vercel.app
+API: https://uwnqxryyeieposgznlcc.supabase.co/functions/v1/bracket-api
 Protected: /api/brackets
+
+## Final-project setup — December 5, 2026
+
+The separate Vercel frontend and Supabase database are deployed. All eight application tables have RLS enabled. The deployed API version is `ac330606819a83ef7056ebb590865b26eba5a2b0`. Anonymous and invalid-token private requests return 401; production-origin preflight succeeds and an untrusted origin is refused. James explicitly approved application-level session verification with gateway `verify_jwt = false`. The handler verifies users through Supabase Auth before private access.
+
+Google-provider credentials and the new backend’s `ODDS_API_KEY` still need configuration. Authenticated save/reopen and live odds have not been verified on this new deployment. No owner has been assigned in the new database. The base is not ready to name in ROUNDS.md yet.
+
+The retained PS3 notes below describe the source application’s historical setup, not verification of this new project. The old PS3 site and backend were not modified.
 
 ## Hosts
 

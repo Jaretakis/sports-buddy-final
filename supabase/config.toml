@@ -1,4 +1,8 @@
-project_id = "bracket-buddy-ps3"
+project_id = "sports-buddy-final"
 
 [functions.bracket-api]
 verify_jwt = false
+
+[auth]
+site_url = "https://sports-buddy-final.vercel.app"
+additional_redirect_urls = ["https://sports-buddy-final.vercel.app/auth/callback", "http://localhost:5173/auth/callback"]
