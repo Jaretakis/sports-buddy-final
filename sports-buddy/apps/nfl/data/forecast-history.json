@@ -40846,6 +40846,4143 @@
           }
         }
       ]
+    },
+    {
+      "schemaVersion": 1,
+      "snapshotId": "8c0d75dc6d983ee04e9712295d428bb1257864f24dba0dcb8ba4a4e0deaa9ab4",
+      "archivedAt": "2026-12-06T20:04:35.671661Z",
+      "forecastKnownAt": "2026-12-06T20:04:35.671661Z",
+      "forecastKnownAtEvidence": {
+        "type": "local-refresh",
+        "qualification": "Recorded by the local refresh when this exact forecast snapshot was generated."
+      },
+      "sourceMeta": {
+        "sourceUrl": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+        "fetchedAt": "2026-12-06T19:59:54.767757Z",
+        "sourceSha256": "c4c4be366717ba20013ca9db43036e6393c6d4112bfb14458fbdc9cd662e2c75",
+        "dataThrough": "2026-12-03",
+        "latestSeason": 2026,
+        "defaultWeek": 13,
+        "modelVersion": "results-v4-rolling8-ridge-lambda10-tiecal-neutral",
+        "notice": "Offline nflverse regular-season snapshot through 2026-12-03; 2026 has 180 of 272 games completed. Only lagged last-8-game points-for/against and margin results are used; league scoring uses the last 256 completed games. Weather, odds, injuries, style inputs and current-game actuals are excluded. Score ranges and normal-derived outcome probabilities use a modest training-only tie-rate correction and remain experimental, not calibrated. Neutral venues remove the baseline home edge and average ridge estimates across both team designations. Source SHA-256: c4c4be366717ba20013ca9db43036e6393c6d4112bfb14458fbdc9cd662e2c75.",
+        "generatedAt": "2026-12-06T20:04:35.671661Z"
+      },
+      "models": [
+        {
+          "id": "baseline",
+          "label": "Results baseline",
+          "description": "Eight-game rolling points-for/against averages with fixed shrinkage, estimated home advantage except at neutral venues, and training-only tie-rate correction.",
+          "metrics": {
+            "games": 544,
+            "scoreMAE": 7.5293,
+            "marginMAE": 10.4167,
+            "totalMAE": 10.3086,
+            "brier": 0.459,
+            "logLoss": 0.6616
+          },
+          "trainingRange": "2015-2023",
+          "testRange": "2024-2025",
+          "version": "results-v4-rolling8-ridge-lambda10-tiecal-neutral"
+        },
+        {
+          "id": "ridge",
+          "label": "Ridge score model",
+          "description": "Regularized eight-game lagged team offense/defense/form score model (fixed lambda 10) with neutral-site team-designation averaging and training-only tie-rate correction.",
+          "metrics": {
+            "games": 544,
+            "scoreMAE": 7.4758,
+            "marginMAE": 10.3744,
+            "totalMAE": 10.2494,
+            "brier": 0.4519,
+            "logLoss": 0.6536
+          },
+          "trainingRange": "2015-2023",
+          "testRange": "2024-2025",
+          "version": "results-v4-rolling8-ridge-lambda10-tiecal-neutral"
+        }
+      ],
+      "games": [
+        {
+          "id": "2026_13_BUF_NE",
+          "season": 2026,
+          "week": 13,
+          "home": "NE",
+          "away": "BUF",
+          "kickoff": "2026-12-06T21:25:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Gillette Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.6,
+              "awayScore": 24.4,
+              "homeWin": 0.474420030404,
+              "awayWin": 0.521829477075,
+              "tie": 0.003750492521,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                36
+              ],
+              "awayRange": [
+                12,
+                37
+              ]
+            },
+            "ridge": {
+              "homeScore": 23.4,
+              "awayScore": 25.1,
+              "homeWin": 0.444312575985,
+              "awayWin": 0.551813915666,
+              "tie": 0.003873508349,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                11,
+                36
+              ],
+              "awayRange": [
+                13,
+                37
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_13_CAR_MIN",
+          "season": 2026,
+          "week": 13,
+          "home": "MIN",
+          "away": "CAR",
+          "kickoff": "2026-12-06T21:25:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "U.S. Bank Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 22.6,
+              "awayScore": 20.9,
+              "homeWin": 0.549624372456,
+              "awayWin": 0.446648591752,
+              "tie": 0.003727035792,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                10,
+                35
+              ],
+              "awayRange": [
+                9,
+                33
+              ]
+            },
+            "ridge": {
+              "homeScore": 22.6,
+              "awayScore": 21.0,
+              "homeWin": 0.547717482299,
+              "awayWin": 0.448404059849,
+              "tie": 0.003878457852,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                10,
+                35
+              ],
+              "awayRange": [
+                9,
+                33
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_13_HOU_PIT",
+          "season": 2026,
+          "week": 13,
+          "home": "PIT",
+          "away": "HOU",
+          "kickoff": "2026-12-07T01:20:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Acrisure Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.3,
+              "awayScore": 22.6,
+              "homeWin": 0.518564560063,
+              "awayWin": 0.477683331862,
+              "tie": 0.003752108076,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                36
+              ],
+              "awayRange": [
+                10,
+                35
+              ]
+            },
+            "ridge": {
+              "homeScore": 23.4,
+              "awayScore": 23.2,
+              "homeWin": 0.506632208918,
+              "awayWin": 0.489461418374,
+              "tie": 0.003906372709,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                11,
+                36
+              ],
+              "awayRange": [
+                11,
+                35
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_13_MIA_DEN",
+          "season": 2026,
+          "week": 13,
+          "home": "DEN",
+          "away": "MIA",
+          "kickoff": "2026-12-06T21:05:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Empower Field at Mile High",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.6,
+              "awayScore": 18.9,
+              "homeWin": 0.638422781823,
+              "awayWin": 0.358043553594,
+              "tie": 0.003533664583,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                36
+              ],
+              "awayRange": [
+                7,
+                31
+              ]
+            },
+            "ridge": {
+              "homeScore": 25.0,
+              "awayScore": 18.3,
+              "homeWin": 0.696103019875,
+              "awayWin": 0.300458103214,
+              "tie": 0.003438876911,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                6,
+                30
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_13_PHI_ARI",
+          "season": 2026,
+          "week": 13,
+          "home": "ARI",
+          "away": "PHI",
+          "kickoff": "2026-12-06T21:05:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "State Farm Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 21.6,
+              "awayScore": 22.2,
+              "homeWin": 0.478358967979,
+              "awayWin": 0.517888619353,
+              "tie": 0.003752412668,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                9,
+                34
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            },
+            "ridge": {
+              "homeScore": 19.9,
+              "awayScore": 21.9,
+              "homeWin": 0.435193981158,
+              "awayWin": 0.560944964673,
+              "tie": 0.003861054169,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                8,
+                32
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_13_DAL_SEA",
+          "season": 2026,
+          "week": 13,
+          "home": "SEA",
+          "away": "DAL",
+          "kickoff": "2026-12-08T01:15:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Lumen Field",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 24.8,
+              "awayScore": 23.6,
+              "homeWin": 0.535706017516,
+              "awayWin": 0.460553027039,
+              "tie": 0.003740955446,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                11,
+                36
+              ]
+            },
+            "ridge": {
+              "homeScore": 23.9,
+              "awayScore": 23.6,
+              "homeWin": 0.506770768666,
+              "awayWin": 0.489322886567,
+              "tie": 0.003906344767,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                12,
+                36
+              ],
+              "awayRange": [
+                11,
+                36
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_14_MIN_NE",
+          "season": 2026,
+          "week": 14,
+          "home": "NE",
+          "away": "MIN",
+          "kickoff": "2026-12-11T01:15:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Gillette Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.4,
+              "awayScore": 20.7,
+              "homeWin": 0.581745168932,
+              "awayWin": 0.41457668092,
+              "tie": 0.003678150148,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                36
+              ],
+              "awayRange": [
+                8,
+                33
+              ]
+            },
+            "ridge": {
+              "homeScore": 24.8,
+              "awayScore": 20.6,
+              "homeWin": 0.624466178871,
+              "awayWin": 0.371814500569,
+              "tie": 0.00371932056,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                8,
+                33
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_14_ATL_CLE",
+          "season": 2026,
+          "week": 14,
+          "home": "CLE",
+          "away": "ATL",
+          "kickoff": "2026-12-13T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Huntington Bank Field",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.2,
+              "awayScore": 20.3,
+              "homeWin": 0.587464560923,
+              "awayWin": 0.40886846731,
+              "tie": 0.003666971767,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                35
+              ],
+              "awayRange": [
+                8,
+                33
+              ]
+            },
+            "ridge": {
+              "homeScore": 23.3,
+              "awayScore": 19.8,
+              "homeWin": 0.605457289227,
+              "awayWin": 0.390770752534,
+              "tie": 0.003771958239,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                11,
+                35
+              ],
+              "awayRange": [
+                8,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_14_BUF_GB",
+          "season": 2026,
+          "week": 14,
+          "home": "GB",
+          "away": "BUF",
+          "kickoff": "2026-12-14T01:20:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Lambeau Field",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 21.9,
+              "awayScore": 22.7,
+              "homeWin": 0.474165988674,
+              "awayWin": 0.522083654612,
+              "tie": 0.003750356714,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                10,
+                34
+              ],
+              "awayRange": [
+                10,
+                35
+              ]
+            },
+            "ridge": {
+              "homeScore": 22.0,
+              "awayScore": 23.6,
+              "homeWin": 0.447517061618,
+              "awayWin": 0.548605520018,
+              "tie": 0.003877418364,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                10,
+                34
+              ],
+              "awayRange": [
+                11,
+                36
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_14_CHI_MIA",
+          "season": 2026,
+          "week": 14,
+          "home": "MIA",
+          "away": "CHI",
+          "kickoff": "2026-12-13T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Hard Rock Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 21.1,
+              "awayScore": 23.3,
+              "homeWin": 0.431847207719,
+              "awayWin": 0.564445394543,
+              "tie": 0.003707397738,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                9,
+                33
+              ],
+              "awayRange": [
+                11,
+                36
+              ]
+            },
+            "ridge": {
+              "homeScore": 19.6,
+              "awayScore": 23.9,
+              "homeWin": 0.368748045129,
+              "awayWin": 0.627541987658,
+              "tie": 0.003709967213,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                7,
+                32
+              ],
+              "awayRange": [
+                12,
+                36
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_14_DEN_NYJ",
+          "season": 2026,
+          "week": 14,
+          "home": "NYJ",
+          "away": "DEN",
+          "kickoff": "2026-12-13T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "MetLife Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 22.3,
+              "awayScore": 22.6,
+              "homeWin": 0.488405725133,
+              "awayWin": 0.507838541922,
+              "tie": 0.003755732945,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                10,
+                35
+              ],
+              "awayRange": [
+                10,
+                35
+              ]
+            },
+            "ridge": {
+              "homeScore": 21.6,
+              "awayScore": 22.8,
+              "homeWin": 0.462353050513,
+              "awayWin": 0.533754579169,
+              "tie": 0.003892370318,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                9,
+                34
+              ],
+              "awayRange": [
+                11,
+                35
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_14_HOU_WAS",
+          "season": 2026,
+          "week": 14,
+          "home": "WAS",
+          "away": "HOU",
+          "kickoff": "2026-12-13T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Northwest Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 22.5,
+              "awayScore": 23.5,
+              "homeWin": 0.468199318937,
+              "awayWin": 0.5280539314,
+              "tie": 0.003746749664,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                10,
+                35
+              ],
+              "awayRange": [
+                11,
+                36
+              ]
+            },
+            "ridge": {
+              "homeScore": 21.8,
+              "awayScore": 24.1,
+              "homeWin": 0.426235240435,
+              "awayWin": 0.569917862104,
+              "tie": 0.003846897461,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                10,
+                34
+              ],
+              "awayRange": [
+                12,
+                36
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_14_IND_PHI",
+          "season": 2026,
+          "week": 14,
+          "home": "PHI",
+          "away": "IND",
+          "kickoff": "2026-12-13T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Lincoln Financial Field",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.7,
+              "awayScore": 20.7,
+              "homeWin": 0.591308294431,
+              "awayWin": 0.405032669968,
+              "tie": 0.003659035601,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                12,
+                36
+              ],
+              "awayRange": [
+                8,
+                33
+              ]
+            },
+            "ridge": {
+              "homeScore": 23.4,
+              "awayScore": 19.8,
+              "homeWin": 0.6084905404,
+              "awayWin": 0.387745307868,
+              "tie": 0.003764151731,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                11,
+                36
+              ],
+              "awayRange": [
+                8,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_14_KC_CIN",
+          "season": 2026,
+          "week": 14,
+          "home": "CIN",
+          "away": "KC",
+          "kickoff": "2026-12-13T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Paycor Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.3,
+              "awayScore": 20.9,
+              "homeWin": 0.571130808999,
+              "awayWin": 0.425172285144,
+              "tie": 0.003696905857,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                35
+              ],
+              "awayRange": [
+                9,
+                33
+              ]
+            },
+            "ridge": {
+              "homeScore": 25.2,
+              "awayScore": 21.4,
+              "homeWin": 0.614841090415,
+              "awayWin": 0.381411828895,
+              "tie": 0.00374708069,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                9,
+                34
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_14_LAC_LV",
+          "season": 2026,
+          "week": 14,
+          "home": "LV",
+          "away": "LAC",
+          "kickoff": "2026-12-13T21:05:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Allegiant Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 24.8,
+              "awayScore": 22.3,
+              "homeWin": 0.574133517084,
+              "awayWin": 0.422174621289,
+              "tie": 0.003691861626,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                10,
+                35
+              ]
+            },
+            "ridge": {
+              "homeScore": 24.0,
+              "awayScore": 21.3,
+              "homeWin": 0.579145222444,
+              "awayWin": 0.417024430515,
+              "tie": 0.003830347041,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                12,
+                36
+              ],
+              "awayRange": [
+                9,
+                33
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_14_LA_SF",
+          "season": 2026,
+          "week": 14,
+          "home": "SF",
+          "away": "LA",
+          "kickoff": "2026-12-13T21:25:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Levi's Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 24.2,
+              "awayScore": 22.2,
+              "homeWin": 0.560966443192,
+              "awayWin": 0.435321101803,
+              "tie": 0.003712455005,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                12,
+                36
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            },
+            "ridge": {
+              "homeScore": 25.5,
+              "awayScore": 22.6,
+              "homeWin": 0.587410424915,
+              "awayWin": 0.408775776582,
+              "tie": 0.003813798504,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                13,
+                38
+              ],
+              "awayRange": [
+                10,
+                35
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_14_NO_CAR",
+          "season": 2026,
+          "week": 14,
+          "home": "CAR",
+          "away": "NO",
+          "kickoff": "2026-12-13T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Bank of America Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 24.8,
+              "awayScore": 20.8,
+              "homeWin": 0.618550279122,
+              "awayWin": 0.377856783527,
+              "tie": 0.003592937351,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                9,
+                33
+              ]
+            },
+            "ridge": {
+              "homeScore": 25.6,
+              "awayScore": 20.2,
+              "homeWin": 0.660718214841,
+              "awayWin": 0.335687801198,
+              "tie": 0.00359398396,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                13,
+                38
+              ],
+              "awayRange": [
+                8,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_14_NYG_SEA",
+          "season": 2026,
+          "week": 14,
+          "home": "SEA",
+          "away": "NYG",
+          "kickoff": "2026-12-13T21:25:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Lumen Field",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.0,
+              "awayScore": 21.8,
+              "homeWin": 0.533043214169,
+              "awayWin": 0.463213664718,
+              "tie": 0.003743121113,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                35
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            },
+            "ridge": {
+              "homeScore": 23.0,
+              "awayScore": 22.1,
+              "homeWin": 0.525176501657,
+              "awayWin": 0.47092484336,
+              "tie": 0.003898654983,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                11,
+                35
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_14_TB_BAL",
+          "season": 2026,
+          "week": 14,
+          "home": "BAL",
+          "away": "TB",
+          "kickoff": "2026-12-13T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "M&T Bank Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 21.4,
+              "awayScore": 23.3,
+              "homeWin": 0.442529298514,
+              "awayWin": 0.55374863047,
+              "tie": 0.003722071016,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                9,
+                34
+              ],
+              "awayRange": [
+                11,
+                36
+              ]
+            },
+            "ridge": {
+              "homeScore": 20.0,
+              "awayScore": 23.6,
+              "homeWin": 0.389704047398,
+              "awayWin": 0.60652672114,
+              "tie": 0.003769231461,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                8,
+                32
+              ],
+              "awayRange": [
+                11,
+                36
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_14_TEN_DET",
+          "season": 2026,
+          "week": 14,
+          "home": "DET",
+          "away": "TEN",
+          "kickoff": "2026-12-13T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Ford Field",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 28.9,
+              "awayScore": 21.0,
+              "homeWin": 0.726331747856,
+              "awayWin": 0.270514954433,
+              "tie": 0.003153297712,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                17,
+                41
+              ],
+              "awayRange": [
+                9,
+                33
+              ]
+            },
+            "ridge": {
+              "homeScore": 30.2,
+              "awayScore": 19.5,
+              "homeWin": 0.792525613074,
+              "awayWin": 0.204639648934,
+              "tie": 0.002834737992,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                18,
+                42
+              ],
+              "awayRange": [
+                7,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_14_PIT_JAX",
+          "season": 2026,
+          "week": 14,
+          "home": "JAX",
+          "away": "PIT",
+          "kickoff": "2026-12-15T01:15:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "EverBank Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 24.9,
+              "awayScore": 20.8,
+              "homeWin": 0.619278931552,
+              "awayWin": 0.377130138253,
+              "tie": 0.003590930195,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                9,
+                33
+              ]
+            },
+            "ridge": {
+              "homeScore": 26.9,
+              "awayScore": 20.9,
+              "homeWin": 0.675079897204,
+              "awayWin": 0.321385076295,
+              "tie": 0.003535026501,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                15,
+                39
+              ],
+              "awayRange": [
+                9,
+                33
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_15_SF_LAC",
+          "season": 2026,
+          "week": 15,
+          "home": "LAC",
+          "away": "SF",
+          "kickoff": "2026-12-18T01:15:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "SoFi Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 20.9,
+              "awayScore": 25.9,
+              "homeWin": 0.349906314469,
+              "awayWin": 0.646587125747,
+              "tie": 0.003506559784,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                9,
+                33
+              ],
+              "awayRange": [
+                14,
+                38
+              ]
+            },
+            "ridge": {
+              "homeScore": 18.1,
+              "awayScore": 26.8,
+              "homeWin": 0.247862611431,
+              "awayWin": 0.748994916066,
+              "tie": 0.003142472503,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                6,
+                30
+              ],
+              "awayRange": [
+                15,
+                39
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_15_CHI_BUF",
+          "season": 2026,
+          "week": 15,
+          "home": "BUF",
+          "away": "CHI",
+          "kickoff": "2026-12-20T01:20:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Highmark Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 25.3,
+              "awayScore": 21.5,
+              "homeWin": 0.61258370674,
+              "awayWin": 0.383807392097,
+              "tie": 0.003608901162,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                13,
+                38
+              ],
+              "awayRange": [
+                9,
+                34
+              ]
+            },
+            "ridge": {
+              "homeScore": 26.7,
+              "awayScore": 21.6,
+              "homeWin": 0.652474655056,
+              "awayWin": 0.343899933462,
+              "tie": 0.003625411482,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                15,
+                39
+              ],
+              "awayRange": [
+                9,
+                34
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_15_SEA_PHI",
+          "season": 2026,
+          "week": 15,
+          "home": "PHI",
+          "away": "SEA",
+          "kickoff": "2026-12-19T22:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Lincoln Financial Field",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 20.7,
+              "awayScore": 21.9,
+              "homeWin": 0.461859823763,
+              "awayWin": 0.534398137153,
+              "tie": 0.003742039084,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                8,
+                33
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            },
+            "ridge": {
+              "homeScore": 20.1,
+              "awayScore": 22.3,
+              "homeWin": 0.430724971195,
+              "awayWin": 0.565420798046,
+              "tie": 0.003854230759,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                8,
+                32
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_15_ATL_WAS",
+          "season": 2026,
+          "week": 15,
+          "home": "WAS",
+          "away": "ATL",
+          "kickoff": "2026-12-20T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Northwest Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 24.3,
+              "awayScore": 20.4,
+              "homeWin": 0.615266045412,
+              "awayWin": 0.381132126222,
+              "tie": 0.003601828366,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                12,
+                37
+              ],
+              "awayRange": [
+                8,
+                33
+              ]
+            },
+            "ridge": {
+              "homeScore": 24.8,
+              "awayScore": 19.8,
+              "homeWin": 0.647961580186,
+              "awayWin": 0.348396539517,
+              "tie": 0.003641880297,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                8,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_15_BAL_PIT",
+          "season": 2026,
+          "week": 15,
+          "home": "PIT",
+          "away": "BAL",
+          "kickoff": "2026-12-20T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Acrisure Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 25.3,
+              "awayScore": 18.9,
+              "homeWin": 0.687544388185,
+              "awayWin": 0.309109926961,
+              "tie": 0.003345684854,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                13,
+                38
+              ],
+              "awayRange": [
+                7,
+                31
+              ]
+            },
+            "ridge": {
+              "homeScore": 26.9,
+              "awayScore": 17.9,
+              "homeWin": 0.755149568371,
+              "awayWin": 0.241747800716,
+              "tie": 0.003102630913,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                15,
+                39
+              ],
+              "awayRange": [
+                6,
+                30
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_15_CIN_CAR",
+          "season": 2026,
+          "week": 15,
+          "home": "CAR",
+          "away": "CIN",
+          "kickoff": "2026-12-20T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Bank of America Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.6,
+              "awayScore": 25.2,
+              "homeWin": 0.452243257594,
+              "awayWin": 0.54402357993,
+              "tie": 0.003733162476,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                36
+              ],
+              "awayRange": [
+                13,
+                37
+              ]
+            },
+            "ridge": {
+              "homeScore": 22.6,
+              "awayScore": 25.8,
+              "homeWin": 0.400945740627,
+              "awayWin": 0.59525768846,
+              "tie": 0.003796570912,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                10,
+                35
+              ],
+              "awayRange": [
+                14,
+                38
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_15_CLE_NYG",
+          "season": 2026,
+          "week": 15,
+          "home": "NYG",
+          "away": "CLE",
+          "kickoff": "2026-12-20T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "MetLife Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 24.3,
+              "awayScore": 20.4,
+              "homeWin": 0.615874885015,
+              "awayWin": 0.380524915625,
+              "tie": 0.00360019936,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                12,
+                37
+              ],
+              "awayRange": [
+                8,
+                33
+              ]
+            },
+            "ridge": {
+              "homeScore": 25.7,
+              "awayScore": 20.0,
+              "homeWin": 0.666322167107,
+              "awayWin": 0.330106214393,
+              "tie": 0.0035716185,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                13,
+                38
+              ],
+              "awayRange": [
+                8,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_15_DAL_LA",
+          "season": 2026,
+          "week": 15,
+          "home": "LA",
+          "away": "DAL",
+          "kickoff": "2026-12-20T21:25:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "SoFi Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 26.4,
+              "awayScore": 23.2,
+              "homeWin": 0.595019481272,
+              "awayWin": 0.40132946981,
+              "tie": 0.003651048917,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                14,
+                39
+              ],
+              "awayRange": [
+                11,
+                35
+              ]
+            },
+            "ridge": {
+              "homeScore": 26.4,
+              "awayScore": 23.0,
+              "homeWin": 0.600950522723,
+              "awayWin": 0.395266333126,
+              "tie": 0.00378314415,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                14,
+                39
+              ],
+              "awayRange": [
+                11,
+                35
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_15_DEN_LV",
+          "season": 2026,
+          "week": 15,
+          "home": "LV",
+          "away": "DEN",
+          "kickoff": "2026-12-20T21:25:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Allegiant Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 22.6,
+              "awayScore": 24.5,
+              "homeWin": 0.442529298514,
+              "awayWin": 0.55374863047,
+              "tie": 0.003722071016,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                10,
+                35
+              ],
+              "awayRange": [
+                12,
+                37
+              ]
+            },
+            "ridge": {
+              "homeScore": 21.0,
+              "awayScore": 24.7,
+              "homeWin": 0.387555968484,
+              "awayWin": 0.608680375804,
+              "tie": 0.003763655712,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                9,
+                33
+              ],
+              "awayRange": [
+                13,
+                37
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_15_DET_MIN",
+          "season": 2026,
+          "week": 15,
+          "home": "MIN",
+          "away": "DET",
+          "kickoff": "2026-12-21T01:20:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "U.S. Bank Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 21.0,
+              "awayScore": 22.1,
+              "homeWin": 0.46388746551,
+              "awayWin": 0.532368890256,
+              "tie": 0.003743644234,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                9,
+                33
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            },
+            "ridge": {
+              "homeScore": 20.6,
+              "awayScore": 23.0,
+              "homeWin": 0.424440919112,
+              "awayWin": 0.571715248532,
+              "tie": 0.003843832356,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                8,
+                33
+              ],
+              "awayRange": [
+                11,
+                35
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_15_IND_TEN",
+          "season": 2026,
+          "week": 15,
+          "home": "TEN",
+          "away": "IND",
+          "kickoff": "2026-12-20T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Nissan Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 25.1,
+              "awayScore": 23.0,
+              "homeWin": 0.561469416085,
+              "awayWin": 0.434818843059,
+              "tie": 0.003711740856,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                11,
+                35
+              ]
+            },
+            "ridge": {
+              "homeScore": 23.9,
+              "awayScore": 22.0,
+              "homeWin": 0.556983134394,
+              "awayWin": 0.439150166392,
+              "tie": 0.003866699214,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                12,
+                36
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_15_JAX_HOU",
+          "season": 2026,
+          "week": 15,
+          "home": "HOU",
+          "away": "JAX",
+          "kickoff": "2026-12-20T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Reliant Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 24.6,
+              "awayScore": 24.0,
+              "homeWin": 0.514113367027,
+              "awayWin": 0.482132707529,
+              "tie": 0.003753925444,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                12,
+                37
+              ],
+              "awayRange": [
+                12,
+                36
+              ]
+            },
+            "ridge": {
+              "homeScore": 24.8,
+              "awayScore": 24.7,
+              "homeWin": 0.502798480348,
+              "awayWin": 0.493294551255,
+              "tie": 0.003906968397,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                13,
+                37
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_15_MIA_GB",
+          "season": 2026,
+          "week": 15,
+          "home": "GB",
+          "away": "MIA",
+          "kickoff": "2026-12-20T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Lambeau Field",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.7,
+              "awayScore": 18.5,
+              "homeWin": 0.652760061184,
+              "awayWin": 0.343754951182,
+              "tie": 0.003484987634,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                36
+              ],
+              "awayRange": [
+                6,
+                31
+              ]
+            },
+            "ridge": {
+              "homeScore": 25.4,
+              "awayScore": 17.9,
+              "homeWin": 0.717614765815,
+              "awayWin": 0.2790572391,
+              "tie": 0.003327995085,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                13,
+                38
+              ],
+              "awayRange": [
+                6,
+                30
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_15_NO_TB",
+          "season": 2026,
+          "week": 15,
+          "home": "TB",
+          "away": "NO",
+          "kickoff": "2026-12-20T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Raymond James Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.8,
+              "awayScore": 19.4,
+              "homeWin": 0.63063634283,
+              "awayWin": 0.365805642959,
+              "tie": 0.003558014211,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                12,
+                36
+              ],
+              "awayRange": [
+                7,
+                32
+              ]
+            },
+            "ridge": {
+              "homeScore": 25.0,
+              "awayScore": 18.8,
+              "homeWin": 0.68154062519,
+              "awayWin": 0.314952637878,
+              "tie": 0.003506736932,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                7,
+                31
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_15_NYJ_ARI",
+          "season": 2026,
+          "week": 15,
+          "home": "ARI",
+          "away": "NYJ",
+          "kickoff": "2026-12-20T21:05:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "State Farm Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 21.6,
+              "awayScore": 23.0,
+              "homeWin": 0.454644945303,
+              "awayWin": 0.541619479556,
+              "tie": 0.003735575141,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                9,
+                34
+              ],
+              "awayRange": [
+                11,
+                35
+              ]
+            },
+            "ridge": {
+              "homeScore": 19.6,
+              "awayScore": 22.9,
+              "homeWin": 0.396478753492,
+              "awayWin": 0.599735170119,
+              "tie": 0.003786076389,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                7,
+                32
+              ],
+              "awayRange": [
+                11,
+                35
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_15_NE_KC",
+          "season": 2026,
+          "week": 15,
+          "home": "KC",
+          "away": "NE",
+          "kickoff": "2026-12-22T01:15:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "GEHA Field at Arrowhead Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 24.1,
+              "awayScore": 20.7,
+              "homeWin": 0.599584532252,
+              "awayWin": 0.39677468123,
+              "tie": 0.003640786518,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                12,
+                36
+              ],
+              "awayRange": [
+                8,
+                33
+              ]
+            },
+            "ridge": {
+              "homeScore": 25.1,
+              "awayScore": 20.8,
+              "homeWin": 0.626853523809,
+              "awayWin": 0.369434395029,
+              "tie": 0.003712081162,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                9,
+                33
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_16_HOU_PHI",
+          "season": 2026,
+          "week": 16,
+          "home": "PHI",
+          "away": "HOU",
+          "kickoff": "2026-12-25T01:15:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Lincoln Financial Field",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 21.6,
+              "awayScore": 24.9,
+              "homeWin": 0.399150781012,
+              "awayWin": 0.597203018345,
+              "tie": 0.003646200643,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                9,
+                34
+              ],
+              "awayRange": [
+                13,
+                37
+              ]
+            },
+            "ridge": {
+              "homeScore": 19.6,
+              "awayScore": 25.7,
+              "homeWin": 0.319527389986,
+              "awayWin": 0.676945639508,
+              "tie": 0.003526970506,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                7,
+                32
+              ],
+              "awayRange": [
+                13,
+                38
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_16_BUF_DEN",
+          "season": 2026,
+          "week": 16,
+          "home": "DEN",
+          "away": "BUF",
+          "kickoff": "2026-12-25T21:30:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Empower Field at Mile High",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 21.9,
+              "awayScore": 23.1,
+              "homeWin": 0.458820275187,
+              "awayWin": 0.53744026564,
+              "tie": 0.003739459173,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                10,
+                34
+              ],
+              "awayRange": [
+                11,
+                35
+              ]
+            },
+            "ridge": {
+              "homeScore": 21.6,
+              "awayScore": 24.0,
+              "homeWin": 0.422815847822,
+              "awayWin": 0.573343162127,
+              "tie": 0.003840990051,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                9,
+                34
+              ],
+              "awayRange": [
+                12,
+                36
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_16_GB_CHI",
+          "season": 2026,
+          "week": 16,
+          "home": "CHI",
+          "away": "GB",
+          "kickoff": "2026-12-25T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Soldier Field",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.9,
+              "awayScore": 21.7,
+              "homeWin": 0.56523840695,
+              "awayWin": 0.431055386617,
+              "tie": 0.003706206433,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                12,
+                36
+              ],
+              "awayRange": [
+                9,
+                34
+              ]
+            },
+            "ridge": {
+              "homeScore": 24.7,
+              "awayScore": 21.8,
+              "homeWin": 0.58823957573,
+              "awayWin": 0.407948376144,
+              "tie": 0.003812048126,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_16_LA_SEA",
+          "season": 2026,
+          "week": 16,
+          "home": "SEA",
+          "away": "LA",
+          "kickoff": "2026-12-26T01:15:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Lumen Field",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 20.9,
+              "awayScore": 21.1,
+              "homeWin": 0.491077906096,
+              "awayWin": 0.50516585905,
+              "tie": 0.003756234854,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                9,
+                33
+              ],
+              "awayRange": [
+                9,
+                33
+              ]
+            },
+            "ridge": {
+              "homeScore": 21.3,
+              "awayScore": 21.9,
+              "homeWin": 0.480415325483,
+              "awayWin": 0.515681066042,
+              "tie": 0.003903608475,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                9,
+                34
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_16_ARI_NO",
+          "season": 2026,
+          "week": 16,
+          "home": "NO",
+          "away": "ARI",
+          "kickoff": "2026-12-27T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Caesars Superdome",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.6,
+              "awayScore": 19.4,
+              "homeWin": 0.625696259462,
+              "awayWin": 0.370731031488,
+              "tie": 0.00357270905,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                36
+              ],
+              "awayRange": [
+                7,
+                32
+              ]
+            },
+            "ridge": {
+              "homeScore": 23.8,
+              "awayScore": 18.3,
+              "homeWin": 0.662504288036,
+              "awayWin": 0.333908767878,
+              "tie": 0.003586944086,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                12,
+                36
+              ],
+              "awayRange": [
+                6,
+                30
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_16_CAR_PIT",
+          "season": 2026,
+          "week": 16,
+          "home": "PIT",
+          "away": "CAR",
+          "kickoff": "2026-12-27T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Acrisure Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 24.6,
+              "awayScore": 21.3,
+              "homeWin": 0.597982149512,
+              "awayWin": 0.398373406608,
+              "tie": 0.00364444388,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                12,
+                37
+              ],
+              "awayRange": [
+                9,
+                34
+              ]
+            },
+            "ridge": {
+              "homeScore": 25.2,
+              "awayScore": 21.2,
+              "homeWin": 0.622096178322,
+              "awayWin": 0.374177453809,
+              "tie": 0.003726367869,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                9,
+                33
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_16_CIN_IND",
+          "season": 2026,
+          "week": 16,
+          "home": "IND",
+          "away": "CIN",
+          "kickoff": "2026-12-27T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Lucas Oil Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 20.7,
+              "awayScore": 25.9,
+              "homeWin": 0.342854971416,
+              "awayWin": 0.653663275738,
+              "tie": 0.003481752846,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                8,
+                33
+              ],
+              "awayRange": [
+                14,
+                38
+              ]
+            },
+            "ridge": {
+              "homeScore": 17.9,
+              "awayScore": 27.0,
+              "homeWin": 0.241715040682,
+              "awayWin": 0.755182545021,
+              "tie": 0.003102414297,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                6,
+                30
+              ],
+              "awayRange": [
+                15,
+                39
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_16_CLE_BAL",
+          "season": 2026,
+          "week": 16,
+          "home": "BAL",
+          "away": "CLE",
+          "kickoff": "2026-12-27T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "M&T Bank Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 21.3,
+              "awayScore": 21.7,
+              "homeWin": 0.486497339964,
+              "awayWin": 0.509747383548,
+              "tie": 0.003755276488,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                9,
+                34
+              ],
+              "awayRange": [
+                9,
+                34
+              ]
+            },
+            "ridge": {
+              "homeScore": 20.6,
+              "awayScore": 21.7,
+              "homeWin": 0.463206194995,
+              "awayWin": 0.53290073205,
+              "tie": 0.003893072955,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                8,
+                33
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_16_JAX_DAL",
+          "season": 2026,
+          "week": 16,
+          "home": "DAL",
+          "away": "JAX",
+          "kickoff": "2026-12-28T01:20:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "AT&T Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 25.6,
+              "awayScore": 26.6,
+              "homeWin": 0.465916065489,
+              "awayWin": 0.530338777099,
+              "tie": 0.003745157412,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                13,
+                38
+              ],
+              "awayRange": [
+                14,
+                39
+              ]
+            },
+            "ridge": {
+              "homeScore": 24.7,
+              "awayScore": 27.2,
+              "homeWin": 0.422077727713,
+              "awayWin": 0.574082594069,
+              "tie": 0.003839678218,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                15,
+                39
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_16_LAC_MIA",
+          "season": 2026,
+          "week": 16,
+          "home": "MIA",
+          "away": "LAC",
+          "kickoff": "2026-12-27T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Hard Rock Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 22.8,
+              "awayScore": 19.7,
+              "homeWin": 0.592546308316,
+              "awayWin": 0.403797284913,
+              "tie": 0.003656406771,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                35
+              ],
+              "awayRange": [
+                7,
+                32
+              ]
+            },
+            "ridge": {
+              "homeScore": 22.7,
+              "awayScore": 18.9,
+              "homeWin": 0.613196915993,
+              "awayWin": 0.383051488962,
+              "tie": 0.003751595045,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                11,
+                35
+              ],
+              "awayRange": [
+                7,
+                31
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_16_NE_NYJ",
+          "season": 2026,
+          "week": 16,
+          "home": "NYJ",
+          "away": "NE",
+          "kickoff": "2026-12-27T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "MetLife Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.5,
+              "awayScore": 24.4,
+              "homeWin": 0.472768953435,
+              "awayWin": 0.523481462616,
+              "tie": 0.003749583949,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                36
+              ],
+              "awayRange": [
+                12,
+                37
+              ]
+            },
+            "ridge": {
+              "homeScore": 22.1,
+              "awayScore": 24.6,
+              "homeWin": 0.421200062342,
+              "awayWin": 0.574961836233,
+              "tie": 0.003838101425,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                10,
+                34
+              ],
+              "awayRange": [
+                12,
+                37
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_16_SF_KC",
+          "season": 2026,
+          "week": 16,
+          "home": "KC",
+          "away": "SF",
+          "kickoff": "2026-12-27T21:25:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "GEHA Field at Arrowhead Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.0,
+              "awayScore": 21.6,
+              "homeWin": 0.543304551737,
+              "awayWin": 0.452961550535,
+              "tie": 0.003733897729,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                35
+              ],
+              "awayRange": [
+                9,
+                34
+              ]
+            },
+            "ridge": {
+              "homeScore": 23.7,
+              "awayScore": 22.2,
+              "homeWin": 0.546450649757,
+              "awayWin": 0.449669441565,
+              "tie": 0.003879908679,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                12,
+                36
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_16_TB_ATL",
+          "season": 2026,
+          "week": 16,
+          "home": "ATL",
+          "away": "TB",
+          "kickoff": "2026-12-27T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Mercedes-Benz Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 22.1,
+              "awayScore": 23.0,
+              "homeWin": 0.470229776632,
+              "awayWin": 0.52602215633,
+              "tie": 0.003748067038,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                10,
+                34
+              ],
+              "awayRange": [
+                11,
+                35
+              ]
+            },
+            "ridge": {
+              "homeScore": 21.1,
+              "awayScore": 23.3,
+              "homeWin": 0.432760837661,
+              "awayWin": 0.563381764337,
+              "tie": 0.003857398003,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                9,
+                33
+              ],
+              "awayRange": [
+                11,
+                35
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_16_TEN_LV",
+          "season": 2026,
+          "week": 16,
+          "home": "LV",
+          "away": "TEN",
+          "kickoff": "2026-12-27T21:05:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Allegiant Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 26.4,
+              "awayScore": 24.4,
+              "homeWin": 0.559205247063,
+              "awayWin": 0.437079842564,
+              "tie": 0.003714910373,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                14,
+                39
+              ],
+              "awayRange": [
+                12,
+                37
+              ]
+            },
+            "ridge": {
+              "homeScore": 24.5,
+              "awayScore": 23.4,
+              "homeWin": 0.534746799082,
+              "awayWin": 0.461361668525,
+              "tie": 0.003891532392,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                12,
+                37
+              ],
+              "awayRange": [
+                11,
+                36
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_16_WAS_MIN",
+          "season": 2026,
+          "week": 16,
+          "home": "MIN",
+          "away": "WAS",
+          "kickoff": "2026-12-27T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "U.S. Bank Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 21.2,
+              "awayScore": 19.4,
+              "homeWin": 0.552274941893,
+              "awayWin": 0.444001168878,
+              "tie": 0.003723889229,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                9,
+                33
+              ],
+              "awayRange": [
+                7,
+                32
+              ]
+            },
+            "ridge": {
+              "homeScore": 21.9,
+              "awayScore": 19.6,
+              "homeWin": 0.569307795394,
+              "awayWin": 0.426844284216,
+              "tie": 0.003847920391,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                10,
+                34
+              ],
+              "awayRange": [
+                7,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_16_NYG_DET",
+          "season": 2026,
+          "week": 16,
+          "home": "DET",
+          "away": "NYG",
+          "kickoff": "2026-12-29T01:15:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Ford Field",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 25.9,
+              "awayScore": 22.5,
+              "homeWin": 0.601185197665,
+              "awayWin": 0.395177728913,
+              "tie": 0.003637073422,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                14,
+                38
+              ],
+              "awayRange": [
+                10,
+                35
+              ]
+            },
+            "ridge": {
+              "homeScore": 26.8,
+              "awayScore": 22.4,
+              "homeWin": 0.62981149012,
+              "awayWin": 0.366485594605,
+              "tie": 0.003702915275,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                15,
+                39
+              ],
+              "awayRange": [
+                10,
+                35
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_17_BAL_CIN",
+          "season": 2026,
+          "week": 17,
+          "home": "CIN",
+          "away": "BAL",
+          "kickoff": "2027-01-01T01:15:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Paycor Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 27.6,
+              "awayScore": 19.4,
+              "homeWin": 0.731488390097,
+              "awayWin": 0.265386973835,
+              "tie": 0.003124636068,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                15,
+                40
+              ],
+              "awayRange": [
+                7,
+                32
+              ]
+            },
+            "ridge": {
+              "homeScore": 29.8,
+              "awayScore": 18.2,
+              "homeWin": 0.812867155713,
+              "awayWin": 0.184463860713,
+              "tie": 0.002668983574,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                18,
+                42
+              ],
+              "awayRange": [
+                6,
+                30
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_17_BUF_MIA",
+          "season": 2026,
+          "week": 17,
+          "home": "MIA",
+          "away": "BUF",
+          "kickoff": "2027-01-03T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Hard Rock Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 19.7,
+              "awayScore": 23.9,
+              "homeWin": 0.371009919961,
+              "awayWin": 0.625416556403,
+              "tie": 0.003573523636,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                7,
+                32
+              ],
+              "awayRange": [
+                12,
+                36
+              ]
+            },
+            "ridge": {
+              "homeScore": 18.0,
+              "awayScore": 25.1,
+              "homeWin": 0.290327854287,
+              "awayWin": 0.706284142076,
+              "tie": 0.003388003637,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                6,
+                30
+              ],
+              "awayRange": [
+                13,
+                37
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_17_DEN_NE",
+          "season": 2026,
+          "week": 17,
+          "home": "NE",
+          "away": "DEN",
+          "kickoff": "2027-01-03T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Gillette Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 24.7,
+              "awayScore": 22.4,
+              "homeWin": 0.566618865504,
+              "awayWin": 0.429677036009,
+              "tie": 0.003704098487,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                12,
+                37
+              ],
+              "awayRange": [
+                10,
+                35
+              ]
+            },
+            "ridge": {
+              "homeScore": 25.2,
+              "awayScore": 22.3,
+              "homeWin": 0.585194794078,
+              "awayWin": 0.410986810969,
+              "tie": 0.003818394952,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_17_DET_CHI",
+          "season": 2026,
+          "week": 17,
+          "home": "CHI",
+          "away": "DET",
+          "kickoff": "2027-01-03T21:25:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Soldier Field",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 24.2,
+              "awayScore": 23.8,
+              "homeWin": 0.508896837632,
+              "awayWin": 0.487347672405,
+              "tie": 0.003755489964,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                12,
+                36
+              ],
+              "awayRange": [
+                12,
+                36
+              ]
+            },
+            "ridge": {
+              "homeScore": 24.1,
+              "awayScore": 24.3,
+              "homeWin": 0.491010867547,
+              "awayWin": 0.505082477711,
+              "tie": 0.003906654742,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                12,
+                36
+              ],
+              "awayRange": [
+                12,
+                36
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_17_IND_CLE",
+          "season": 2026,
+          "week": 17,
+          "home": "CLE",
+          "away": "IND",
+          "kickoff": "2027-01-03T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Huntington Bank Field",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.6,
+              "awayScore": 19.1,
+              "homeWin": 0.630996957518,
+              "awayWin": 0.365446123815,
+              "tie": 0.003556918667,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                36
+              ],
+              "awayRange": [
+                7,
+                31
+              ]
+            },
+            "ridge": {
+              "homeScore": 24.1,
+              "awayScore": 18.3,
+              "homeWin": 0.672208458903,
+              "awayWin": 0.324244295423,
+              "tie": 0.003547245673,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                12,
+                36
+              ],
+              "awayRange": [
+                6,
+                30
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_17_KC_LAC",
+          "season": 2026,
+          "week": 17,
+          "home": "LAC",
+          "away": "KC",
+          "kickoff": "2027-01-03T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "SoFi Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 18.5,
+              "awayScore": 23.3,
+              "homeWin": 0.357248706921,
+              "awayWin": 0.639220204651,
+              "tie": 0.003531088428,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                6,
+                31
+              ],
+              "awayRange": [
+                11,
+                35
+              ]
+            },
+            "ridge": {
+              "homeScore": 17.0,
+              "awayScore": 24.4,
+              "homeWin": 0.282524226612,
+              "awayWin": 0.714128931977,
+              "tie": 0.003346841411,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                5,
+                29
+              ],
+              "awayRange": [
+                12,
+                37
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_17_LA_TB",
+          "season": 2026,
+          "week": 17,
+          "home": "TB",
+          "away": "LA",
+          "kickoff": "2027-01-03T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Raymond James Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 21.6,
+              "awayScore": 22.0,
+              "homeWin": 0.487133435712,
+              "awayWin": 0.50911112658,
+              "tie": 0.003755437708,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                9,
+                34
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            },
+            "ridge": {
+              "homeScore": 21.9,
+              "awayScore": 22.7,
+              "homeWin": 0.472383702057,
+              "awayWin": 0.523716744601,
+              "tie": 0.003899553341,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                10,
+                34
+              ],
+              "awayRange": [
+                11,
+                35
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_17_LV_ARI",
+          "season": 2026,
+          "week": 17,
+          "home": "ARI",
+          "away": "LV",
+          "kickoff": "2027-01-03T21:05:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "State Farm Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.5,
+              "awayScore": 23.4,
+              "homeWin": 0.500623848334,
+              "awayWin": 0.495619431006,
+              "tie": 0.00375672066,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                36
+              ],
+              "awayRange": [
+                11,
+                36
+              ]
+            },
+            "ridge": {
+              "homeScore": 21.1,
+              "awayScore": 22.7,
+              "homeWin": 0.44926041674,
+              "awayWin": 0.546860139423,
+              "tie": 0.003879443837,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                9,
+                33
+              ],
+              "awayRange": [
+                11,
+                35
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_17_MIN_NYJ",
+          "season": 2026,
+          "week": 17,
+          "home": "NYJ",
+          "away": "MIN",
+          "kickoff": "2027-01-03T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "MetLife Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 21.0,
+              "awayScore": 20.8,
+              "homeWin": 0.503806006317,
+              "awayWin": 0.4924375649,
+              "tie": 0.003756428783,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                9,
+                33
+              ],
+              "awayRange": [
+                9,
+                33
+              ]
+            },
+            "ridge": {
+              "homeScore": 21.3,
+              "awayScore": 21.1,
+              "homeWin": 0.503040698794,
+              "awayWin": 0.493052360311,
+              "tie": 0.003906940895,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                9,
+                33
+              ],
+              "awayRange": [
+                9,
+                33
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_17_NO_ATL",
+          "season": 2026,
+          "week": 17,
+          "home": "ATL",
+          "away": "NO",
+          "kickoff": "2027-01-03T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Mercedes-Benz Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.1,
+              "awayScore": 21.3,
+              "homeWin": 0.551896433048,
+              "awayWin": 0.444379218659,
+              "tie": 0.003724348294,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                35
+              ],
+              "awayRange": [
+                9,
+                34
+              ]
+            },
+            "ridge": {
+              "homeScore": 22.8,
+              "awayScore": 20.8,
+              "homeWin": 0.557086173182,
+              "awayWin": 0.43904726973,
+              "tie": 0.003866557088,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                11,
+                35
+              ],
+              "awayRange": [
+                9,
+                33
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_17_NYG_DAL",
+          "season": 2026,
+          "week": 17,
+          "home": "DAL",
+          "away": "NYG",
+          "kickoff": "2027-01-03T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "AT&T Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 27.0,
+              "awayScore": 25.3,
+              "homeWin": 0.548487710183,
+              "awayWin": 0.447783953328,
+              "tie": 0.003728336488,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                15,
+                39
+              ],
+              "awayRange": [
+                13,
+                38
+              ]
+            },
+            "ridge": {
+              "homeScore": 26.6,
+              "awayScore": 25.1,
+              "homeWin": 0.541877805084,
+              "awayWin": 0.454237362587,
+              "tie": 0.003884832329,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                14,
+                39
+              ],
+              "awayRange": [
+                13,
+                37
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_17_PHI_SF",
+          "season": 2026,
+          "week": 17,
+          "home": "SF",
+          "away": "PHI",
+          "kickoff": "2027-01-04T01:20:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Levi's Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 26.9,
+              "awayScore": 20.0,
+              "homeWin": 0.701257544733,
+              "awayWin": 0.295460199381,
+              "tie": 0.003282255886,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                15,
+                39
+              ],
+              "awayRange": [
+                8,
+                32
+              ]
+            },
+            "ridge": {
+              "homeScore": 28.9,
+              "awayScore": 19.0,
+              "homeWin": 0.776787813696,
+              "awayWin": 0.220259075089,
+              "tie": 0.002953111214,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                17,
+                41
+              ],
+              "awayRange": [
+                7,
+                31
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_17_PIT_TEN",
+          "season": 2026,
+          "week": 17,
+          "home": "TEN",
+          "away": "PIT",
+          "kickoff": "2027-01-03T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Nissan Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 22.0,
+              "awayScore": 25.2,
+              "homeWin": 0.40136843795,
+              "awayWin": 0.594980427425,
+              "tie": 0.003651134625,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                10,
+                34
+              ],
+              "awayRange": [
+                13,
+                37
+              ]
+            },
+            "ridge": {
+              "homeScore": 20.1,
+              "awayScore": 25.7,
+              "homeWin": 0.330993279555,
+              "awayWin": 0.665431492771,
+              "tie": 0.003575227674,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                8,
+                32
+              ],
+              "awayRange": [
+                14,
+                38
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_17_SEA_CAR",
+          "season": 2026,
+          "week": 17,
+          "home": "CAR",
+          "away": "SEA",
+          "kickoff": "2027-01-03T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Bank of America Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.0,
+              "awayScore": 21.9,
+              "homeWin": 0.534565010377,
+              "awayWin": 0.461693086659,
+              "tie": 0.003741902964,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                35
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            },
+            "ridge": {
+              "homeScore": 23.5,
+              "awayScore": 22.0,
+              "homeWin": 0.544460219509,
+              "awayWin": 0.451657668394,
+              "tie": 0.003882112098,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                11,
+                36
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_17_WAS_JAX",
+          "season": 2026,
+          "week": 17,
+          "home": "JAX",
+          "away": "WAS",
+          "kickoff": "2027-01-03T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "EverBank Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 25.7,
+              "awayScore": 20.0,
+              "homeWin": 0.666298137514,
+              "awayWin": 0.330267476238,
+              "tie": 0.003434386248,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                13,
+                38
+              ],
+              "awayRange": [
+                8,
+                32
+              ]
+            },
+            "ridge": {
+              "homeScore": 28.0,
+              "awayScore": 19.7,
+              "homeWin": 0.738416079374,
+              "awayWin": 0.258375657183,
+              "tie": 0.003208263443,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                16,
+                40
+              ],
+              "awayRange": [
+                8,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_17_HOU_GB",
+          "season": 2026,
+          "week": 17,
+          "home": "GB",
+          "away": "HOU",
+          "kickoff": "2027-01-05T01:15:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Lambeau Field",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 23.1,
+              "awayScore": 23.0,
+              "homeWin": 0.500114693047,
+              "awayWin": 0.496128560648,
+              "tie": 0.003756746305,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                35
+              ],
+              "awayRange": [
+                11,
+                35
+              ]
+            },
+            "ridge": {
+              "homeScore": 22.9,
+              "awayScore": 23.6,
+              "homeWin": 0.476891353957,
+              "awayWin": 0.519206631266,
+              "tie": 0.003902014776,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                11,
+                35
+              ],
+              "awayRange": [
+                11,
+                36
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_18_ATL_CAR",
+          "season": 2026,
+          "week": 18,
+          "home": "CAR",
+          "away": "ATL",
+          "kickoff": "2027-01-10T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Bank of America Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 25.8,
+              "awayScore": 21.8,
+              "homeWin": 0.617821195711,
+              "awayWin": 0.378583871167,
+              "tie": 0.003594933122,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                14,
+                38
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            },
+            "ridge": {
+              "homeScore": 26.0,
+              "awayScore": 21.0,
+              "homeWin": 0.649004307839,
+              "awayWin": 0.347357570843,
+              "tie": 0.003638121318,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                14,
+                38
+              ],
+              "awayRange": [
+                9,
+                33
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_18_CHI_MIN",
+          "season": 2026,
+          "week": 18,
+          "home": "MIN",
+          "away": "CHI",
+          "kickoff": "2027-01-10T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "U.S. Bank Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 21.6,
+              "awayScore": 21.3,
+              "homeWin": 0.506224285418,
+              "awayWin": 0.490019659349,
+              "tie": 0.003756055233,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                9,
+                34
+              ],
+              "awayRange": [
+                9,
+                34
+              ]
+            },
+            "ridge": {
+              "homeScore": 21.5,
+              "awayScore": 21.8,
+              "homeWin": 0.487698151489,
+              "awayWin": 0.508395864847,
+              "tie": 0.003905983664,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                9,
+                34
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_18_CLE_CIN",
+          "season": 2026,
+          "week": 18,
+          "home": "CIN",
+          "away": "CLE",
+          "kickoff": "2027-01-10T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Paycor Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 25.4,
+              "awayScore": 19.3,
+              "homeWin": 0.675623026207,
+              "awayWin": 0.320980105261,
+              "tie": 0.003396868532,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                13,
+                38
+              ],
+              "awayRange": [
+                7,
+                32
+              ]
+            },
+            "ridge": {
+              "homeScore": 27.8,
+              "awayScore": 18.8,
+              "homeWin": 0.754005862967,
+              "awayWin": 0.242884014222,
+              "tie": 0.003110122811,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                16,
+                40
+              ],
+              "awayRange": [
+                7,
+                31
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_18_DAL_WAS",
+          "season": 2026,
+          "week": 18,
+          "home": "WAS",
+          "away": "DAL",
+          "kickoff": "2027-01-10T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Northwest Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 25.1,
+              "awayScore": 24.5,
+              "homeWin": 0.516402815278,
+              "awayWin": 0.47984413854,
+              "tie": 0.003753046182,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                12,
+                37
+              ]
+            },
+            "ridge": {
+              "homeScore": 23.7,
+              "awayScore": 24.5,
+              "homeWin": 0.474586985027,
+              "awayWin": 0.521512199186,
+              "tie": 0.003900815787,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                12,
+                36
+              ],
+              "awayRange": [
+                12,
+                37
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_18_DET_GB",
+          "season": 2026,
+          "week": 18,
+          "home": "GB",
+          "away": "DET",
+          "kickoff": "2027-01-10T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Lambeau Field",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 22.8,
+              "awayScore": 23.0,
+              "homeWin": 0.494641421479,
+              "awayWin": 0.50160192342,
+              "tie": 0.003756655101,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                35
+              ],
+              "awayRange": [
+                11,
+                35
+              ]
+            },
+            "ridge": {
+              "homeScore": 22.7,
+              "awayScore": 23.6,
+              "homeWin": 0.470535899908,
+              "awayWin": 0.525565693023,
+              "tie": 0.003898407069,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                11,
+                35
+              ],
+              "awayRange": [
+                11,
+                36
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_18_JAX_IND",
+          "season": 2026,
+          "week": 18,
+          "home": "IND",
+          "away": "JAX",
+          "kickoff": "2027-01-10T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Lucas Oil Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 20.3,
+              "awayScore": 26.2,
+              "homeWin": 0.326047636993,
+              "awayWin": 0.670534750684,
+              "tie": 0.003417612323,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                8,
+                33
+              ],
+              "awayRange": [
+                14,
+                38
+              ]
+            },
+            "ridge": {
+              "homeScore": 17.5,
+              "awayScore": 27.4,
+              "homeWin": 0.221840192045,
+              "awayWin": 0.775195178104,
+              "tie": 0.00296462985,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                5,
+                30
+              ],
+              "awayRange": [
+                15,
+                40
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_18_LAC_DEN",
+          "season": 2026,
+          "week": 18,
+          "home": "DEN",
+          "away": "LAC",
+          "kickoff": "2027-01-10T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Empower Field at Mile High",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 25.0,
+              "awayScore": 19.0,
+              "homeWin": 0.677109369909,
+              "awayWin": 0.319499944862,
+              "tie": 0.003390685229,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                7,
+                31
+              ]
+            },
+            "ridge": {
+              "homeScore": 26.3,
+              "awayScore": 17.9,
+              "homeWin": 0.740527028887,
+              "awayWin": 0.256277567445,
+              "tie": 0.003195403668,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                14,
+                38
+              ],
+              "awayRange": [
+                6,
+                30
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_18_LV_KC",
+          "season": 2026,
+          "week": 18,
+          "home": "KC",
+          "away": "LV",
+          "kickoff": "2027-01-10T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "GEHA Field at Arrowhead Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 26.2,
+              "awayScore": 18.7,
+              "homeWin": 0.713603673377,
+              "awayWin": 0.283175435806,
+              "tie": 0.003220890816,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                14,
+                38
+              ],
+              "awayRange": [
+                6,
+                31
+              ]
+            },
+            "ridge": {
+              "homeScore": 27.8,
+              "awayScore": 17.7,
+              "homeWin": 0.781964532368,
+              "awayWin": 0.215120375081,
+              "tie": 0.002915092551,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                16,
+                40
+              ],
+              "awayRange": [
+                6,
+                30
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_18_MIA_NE",
+          "season": 2026,
+          "week": 18,
+          "home": "NE",
+          "away": "MIA",
+          "kickoff": "2027-01-10T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Gillette Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 25.4,
+              "awayScore": 20.2,
+              "homeWin": 0.652995238573,
+              "awayWin": 0.343520614129,
+              "tie": 0.003484147298,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                13,
+                38
+              ],
+              "awayRange": [
+                8,
+                32
+              ]
+            },
+            "ridge": {
+              "homeScore": 26.8,
+              "awayScore": 19.4,
+              "homeWin": 0.714878665961,
+              "awayWin": 0.281778517066,
+              "tie": 0.003342816973,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                15,
+                39
+              ],
+              "awayRange": [
+                7,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_18_NYJ_BUF",
+          "season": 2026,
+          "week": 18,
+          "home": "BUF",
+          "away": "NYJ",
+          "kickoff": "2027-01-10T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Highmark Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 26.3,
+              "awayScore": 19.5,
+              "homeWin": 0.697605902516,
+              "awayWin": 0.29909446954,
+              "tie": 0.003299627945,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                14,
+                39
+              ],
+              "awayRange": [
+                7,
+                32
+              ]
+            },
+            "ridge": {
+              "homeScore": 28.5,
+              "awayScore": 18.8,
+              "homeWin": 0.772129275128,
+              "awayWin": 0.224884154526,
+              "tie": 0.002986570347,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                16,
+                41
+              ],
+              "awayRange": [
+                7,
+                31
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_18_PHI_NYG",
+          "season": 2026,
+          "week": 18,
+          "home": "NYG",
+          "away": "PHI",
+          "kickoff": "2027-01-10T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "MetLife Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 25.8,
+              "awayScore": 20.6,
+              "homeWin": 0.654757140202,
+              "awayWin": 0.341765051421,
+              "tie": 0.003477808376,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                14,
+                38
+              ],
+              "awayRange": [
+                8,
+                33
+              ]
+            },
+            "ridge": {
+              "homeScore": 27.0,
+              "awayScore": 19.7,
+              "homeWin": 0.710571786051,
+              "awayWin": 0.286062494242,
+              "tie": 0.003365719706,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                15,
+                39
+              ],
+              "awayRange": [
+                8,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_18_PIT_BAL",
+          "season": 2026,
+          "week": 18,
+          "home": "BAL",
+          "away": "PIT",
+          "kickoff": "2027-01-10T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "M&T Bank Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 20.6,
+              "awayScore": 23.6,
+              "homeWin": 0.408164482242,
+              "awayWin": 0.588169976909,
+              "tie": 0.003665540849,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                8,
+                33
+              ],
+              "awayRange": [
+                11,
+                36
+              ]
+            },
+            "ridge": {
+              "homeScore": 19.1,
+              "awayScore": 24.2,
+              "homeWin": 0.344278179238,
+              "awayWin": 0.652095003875,
+              "tie": 0.003626816887,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                7,
+                31
+              ],
+              "awayRange": [
+                12,
+                36
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_18_SEA_LA",
+          "season": 2026,
+          "week": 18,
+          "home": "LA",
+          "away": "SEA",
+          "kickoff": "2027-01-10T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "SoFi Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 22.9,
+              "awayScore": 19.2,
+              "homeWin": 0.610018139799,
+              "awayWin": 0.386366352544,
+              "tie": 0.003615507658,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                11,
+                35
+              ],
+              "awayRange": [
+                7,
+                31
+              ]
+            },
+            "ridge": {
+              "homeScore": 24.9,
+              "awayScore": 19.3,
+              "homeWin": 0.665728515715,
+              "awayWin": 0.330697457908,
+              "tie": 0.003574026377,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                13,
+                37
+              ],
+              "awayRange": [
+                7,
+                31
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_18_SF_ARI",
+          "season": 2026,
+          "week": 18,
+          "home": "ARI",
+          "away": "SF",
+          "kickoff": "2027-01-10T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "State Farm Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 20.3,
+              "awayScore": 26.2,
+              "homeWin": 0.324901222692,
+              "awayWin": 0.671685800304,
+              "tie": 0.003412977004,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                8,
+                33
+              ],
+              "awayRange": [
+                14,
+                38
+              ]
+            },
+            "ridge": {
+              "homeScore": 17.0,
+              "awayScore": 27.2,
+              "homeWin": 0.214820325643,
+              "awayWin": 0.782266829456,
+              "tie": 0.002912844901,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                5,
+                29
+              ],
+              "awayRange": [
+                15,
+                39
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_18_TB_NO",
+          "season": 2026,
+          "week": 18,
+          "home": "NO",
+          "away": "TB",
+          "kickoff": "2027-01-10T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Caesars Superdome",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 21.2,
+              "awayScore": 22.1,
+              "homeWin": 0.469468259516,
+              "awayWin": 0.52678415665,
+              "tie": 0.003747583834,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                9,
+                33
+              ],
+              "awayRange": [
+                10,
+                34
+              ]
+            },
+            "ridge": {
+              "homeScore": 20.3,
+              "awayScore": 22.4,
+              "homeWin": 0.433570211449,
+              "awayWin": 0.562571158743,
+              "tie": 0.003858629808,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                8,
+                33
+              ],
+              "awayRange": [
+                10,
+                35
+              ]
+            }
+          }
+        },
+        {
+          "id": "2026_18_TEN_HOU",
+          "season": 2026,
+          "week": 18,
+          "home": "HOU",
+          "away": "TEN",
+          "kickoff": "2027-01-10T18:00:00Z",
+          "homeScore": null,
+          "awayScore": null,
+          "venue": "Reliant Stadium",
+          "neutralSite": false,
+          "predictions": {
+            "baseline": {
+              "homeScore": 28.9,
+              "awayScore": 21.2,
+              "homeWin": 0.721765661684,
+              "awayWin": 0.275056279628,
+              "tie": 0.003178058688,
+              "marginStd": 13.4,
+              "totalStd": 13.64,
+              "homeRange": [
+                17,
+                41
+              ],
+              "awayRange": [
+                9,
+                33
+              ]
+            },
+            "ridge": {
+              "homeScore": 30.1,
+              "awayScore": 19.8,
+              "homeWin": 0.786008611384,
+              "awayWin": 0.21110661865,
+              "tie": 0.002884769966,
+              "marginStd": 13.28,
+              "totalStd": 13.6,
+              "homeRange": [
+                18,
+                42
+              ],
+              "awayRange": [
+                8,
+                32
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

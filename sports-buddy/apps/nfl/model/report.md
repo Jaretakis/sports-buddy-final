@@ -1,10 +1,10 @@
 # NFL offline model report
 
 - Source: https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
-- Source SHA-256: `40c32a21631811e3f304d9b58966e37183fcaa531765f9803b487b12b57fa2e1`
-- Snapshot through: 2026-11-09 (retrieved at: 2026-11-11T21:41:40.577063Z)
+- Source SHA-256: `c4c4be366717ba20013ca9db43036e6393c6d4112bfb14458fbdc9cd662e2c75`
+- Snapshot through: 2026-12-03 (retrieved at: 2026-12-06T19:59:54.767757Z)
 - Schedule clocks: nflverse documents `gametime` as Eastern time; kickoff values are converted with the DST-aware America/New_York zone to UTC, and missing clocks remain null.
-- Coverage: regular-season 2024 (272 games), 2025 (272), 2026 (136 completed of 272 scheduled)
+- Coverage: regular-season 2024 (272 games), 2025 (272), 2026 (180 completed of 272 scheduled)
 
 ## Held-out validation
 
@@ -25,8 +25,8 @@ Tie scales are fitted from training rows only using `(observed ties + 0.5) / (ga
 | 2024 | ridge | 272 | 0 | 1.10 | 0.4537 | 0.65 |
 | 2025 | baseline | 272 | 1 | 1.10 | 0.4569 | 0.666 |
 | 2025 | ridge | 272 | 1 | 1.09 | 0.45 | 0.6572 |
-| 2026 | baseline | 136 | 1 | 0.49 | 0.4649 | 0.688 |
-| 2026 | ridge | 136 | 1 | 0.49 | 0.4561 | 0.6762 |
+| 2026 | baseline | 180 | 1 | 0.65 | 0.4575 | 0.6735 |
+| 2026 | ridge | 180 | 1 | 0.65 | 0.446 | 0.6589 |
 
 ## Method and limits
 

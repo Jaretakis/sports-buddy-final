@@ -1,5 +1,1 @@
-{
-  "sourceUrl": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-  "fetchedAt": "2026-11-11T21:41:40.577063Z",
-  "sha256": "40c32a21631811e3f304d9b58966e37183fcaa531765f9803b487b12b57fa2e1"
-}
+{"sourceUrl": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv", "fetchedAt": "2026-12-06T19:59:54.767757Z", "sha256": "c4c4be366717ba20013ca9db43036e6393c6d4112bfb14458fbdc9cd662e2c75"}

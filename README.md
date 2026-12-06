@@ -2,7 +2,7 @@
 
 A separate SI 212 final project extending Problem Set 3. This base preserves Bracket Buddy and Sports Buddy: basketball brackets, Google authentication and protected backend endpoints, saved-pick workflows, sport-specific scoring, NFL guided navigation, team logos and the tournament lab.
 
-This repository starts with a fresh history. Existing features belong to the base; new final-project rounds will have separately committed specs, plans and implementations. The separate frontend and API are deployed; Google-provider credentials and live-odds configuration are pending. No new AI agent is connected yet. See DEPLOY.md for current verification.
+This repository starts with a fresh history. Existing features belong to the base; new final-project rounds will have separately committed specs, plans and implementations. The separate frontend and API are deployed. Google sign-in and protected live odds were verified on December 6. The NFL recommender is built and tested on a separate local feature branch; its optional OpenAI connection and release remain pending. See DEPLOY.md for verification boundaries.
 
 ## Local setup
 
@@ -16,6 +16,18 @@ Use Node.js 24. Run `npm ci --ignore-scripts`, then `npm start`. The root is the
 - Production build: `npm run build`
 
 Copied-base preparation passed 103 root tests, 264 sports tests, source/data checks and the production build. These checks do not establish a working deployment or live provider connection for this new repository. New work uses test-driven development; the retained code was not retroactively developed with TDD.
+
+## NFL recommender — local feature branch
+
+The approved NFL-first design makes Recommendations the entry point at `/sports/#nfl?view=recommendations`. It ranks qualifying pregame moneylines by unconditional model-estimated expected return above 2%. Analyze evaluates the selected side and price without asking for a user probability. Direct sidebar destinations retain games, all markets, saved picks, performance and advanced tools. Other sports and the original basketball workspace are retained.
+
+The shared engine separates model probability, paired-book no-vig context, expected value, simulation sampling error and evidence quality. Theoretical quarter-Kelly is capped at 5% of bankroll; recommended sizing is unavailable without reviewed validation. The current active ridge model is experimental and uncalibrated. News does not invent numerical probability adjustments. Unsupported markets, started games, stale data, mismatched events and unverified settlement rules cannot produce recommendations. An empty shortlist is a valid result.
+
+Offline research uses lagged EWMA, Elo and fitted Pythagorean strength with chronological logistic evaluation. It does not promote a candidate automatically. See [research commands and limitations](sports-buddy/docs/nfl-quant-research.md) and [optional agent setup](docs/nfl-analysis-backend.md). The existing NFL source refresh script preserves prior forecasts and the pinned active recipe.
+
+For a packaged local preview, configure only the public frontend values, run `npm run build`, then `npx vite preview --host localhost --port 5173`. Open `/sports/`. The new backend route and quota migration must be released together before live optional analysis can be tested. No production migration or feature deployment has occurred during this build.
+
+For the completed local checks, release boundaries and next-chat starting point, see [the NFL handoff](docs/nfl-recommender-handoff.md).
 
 ## Final-project record
 

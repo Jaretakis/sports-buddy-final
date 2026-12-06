@@ -2,6 +2,14 @@ App: https://sports-buddy-final.vercel.app
 API: https://uwnqxryyeieposgznlcc.supabase.co/functions/v1/bracket-api
 Protected: /api/brackets
 
+## Verified setup and local feature work — December 6, 2026
+
+Google sign-in was observed on the separate Sports Buddy Final site. Its protected live odds request returned 13 NFL events across nine books, including DraftKings and FanDuel, with provider timestamps. The key was checked by secret name only; its value was not read or committed. Authenticated cloud bracket save/reopen has not yet been manually verified on this new database.
+
+The new NFL recommender is local feature work, not the deployed site. The source refresh now has a December 3 results cutoff and preserves the pinned active model and all prior forecast records. Its shared calculation and authenticated `/api/nfl/analysis` implementation are tested locally. The optional OpenAI connection is explicitly deferred. Before releasing, apply the additive agent-budget migration, package the current public data/shared scripts with `npm run version:write`, test the function and frontend, then deploy both artifacts. See [agent configuration and limits](docs/nfl-analysis-backend.md). Do not use a frontend variable for an OpenAI or odds provider secret.
+
+The existing production API still reflects the deployed base. In particular, older cached odds may lack the source metadata required by the new recommender and are intentionally ineligible until a reviewed backend release and refresh. Local UI tests use clearly identified fixtures for positive-edge cases; production code contains no demo recommendations.
+
 ## Final-project setup — December 5, 2026
 
 The separate Vercel frontend and Supabase database are deployed. All eight application tables have RLS enabled. The deployed API version is `ac330606819a83ef7056ebb590865b26eba5a2b0`. Anonymous and invalid-token private requests return 401; production-origin preflight succeeds and an untrusted origin is refused. James explicitly approved application-level session verification with gateway `verify_jwt = false`. The handler verifies users through Supabase Auth before private access.
