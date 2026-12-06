@@ -15,6 +15,8 @@
 - Work only in the existing linked final-project worktree on feature/nfl-recommender. Do not touch PS3.
 - Keep five sport tabs and existing saved-pick storage. Never reset or migrate private records destructively.
 - All keys remain backend-only. OpenAI key/model already configured; live agent passed after user added $10. Automatic recharge observed OFF. Budget paid tests sparingly.
+- UI target: user-supplied Figma Home1:49, header1:1140, compact list1:666, right chat rail1:1247 in file HH5DRovPVaDuCfnQHhZV41. Use native CSS and Sports Buddy content; no casino deposits/shop.
+- User reports only14% weeklycredits: keep focused tests, minimize delegation/review duplication and preserve a truthful checkpoint if needed.
 - Every quantitative probability must come from a sport-appropriate model with explicit history/cutoff/version and settlement scope. No NFL constants copied into other sports. No fabricated missing data or news weights.
 - Keep stake recommendations unavailable until held-out validation supports them. No guaranteed wins, unsupported prefilled slips or wagers.
 - Commit each independently tested task with explicit paths; never stage the untracked node_modules symlink or environment files.
