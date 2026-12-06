@@ -50,7 +50,12 @@ test('Market Board analyzes the clicked spread and restores focus, navigation an
  const panel=doc.querySelector('#nfl-analysis');assert.match(panel.textContent,/Unable to assess/);assert.match(panel.textContent,/Green Bay Packers/);assert.match(panel.textContent,/-3/);assert.match(panel.textContent,/-105/);assert.match(panel.textContent,/moneylines only/);
  assert.equal(panel.querySelector('input'),null);doc.dispatchEvent(new window.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));assert.equal(doc.activeElement,trigger);
  trigger.click();doc.querySelector('.sports-nav [data-sport="nhl"]').click();assert.equal(panel.hidden,true);
- window.history.back();await new Promise(resolve=>setTimeout(resolve,20));assert.equal(api.active,'nfl');assert.equal(doc.querySelector('#betting-panel').hidden,false);assert.equal(paid(),0);
+ await new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>{window.removeEventListener('hashchange',changed);reject(Error('History navigation did not complete'));},2000);
+   function changed(){clearTimeout(timer);resolve();}
+   window.addEventListener('hashchange',changed,{once:true});window.history.back();
+ });
+ assert.equal(api.active,'nfl');assert.equal(doc.querySelector('#betting-panel').hidden,false);assert.equal(paid(),0);
 });
 test('direct NFL route and explicit home work with unavailable forecast files',async t=>{
  const {window,api,paid}=await setup(t,{url:'https://example.test/sports/#nfl?view=recommendations',offline:true});
