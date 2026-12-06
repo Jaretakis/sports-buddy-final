@@ -2,6 +2,16 @@ App: https://sports-buddy-final.vercel.app
 API: https://uwnqxryyeieposgznlcc.supabase.co/functions/v1/bracket-api
 Protected: /api/brackets
 
+## Release verified — December 6, 2026
+
+Commit `40957564f4a6e680415169c17248b3ac9b00e9d0` is deployed to the separate Sports Buddy Final frontend and backend. Production: https://sports-buddy-final.vercel.app/sports/#nfl?view=recommendations. Vercel deployment: `dpl_E3sj8UznSXPdPv8GjbUduQdULPY2`. The additive `202612060001_nfl_agent_budget.sql` migration was applied successfully; no other pending migrations were applied.
+
+The live backend version matched the commit; anonymous analysis and bracket access returned 401 and production-origin preflight succeeded. Browser verification completed Google sign-in, an explicit protected odds refresh (464 market sides), a five-selection shortlist, and an authenticated exact-selection analysis response. The response correctly reported `Agent unconfigured`; no OpenAI connection or paid OpenAI request was made. Cloud bracket save/reopen still needs its separate manual check. PS3 was not changed.
+
+Large model/market disagreements were observed, including a model-estimated return above 200% on one underdog. These are unvalidated model estimates, not demonstrated betting edges. Calibration and out-of-sample evaluation remain necessary before staking recommendations or expansion to other sports. Recommended stakes remain unavailable. The previously documented expiry and freshness gates still apply.
+
+The earlier local-only notes below describe the pre-release state and are superseded by this release record. Source changes remain on `feature/nfl-recommender`; deployment did not merge or push the Git branch.
+
 ## Verified setup and local feature work — December 6, 2026
 
 Google sign-in was observed on the separate Sports Buddy Final site. Its protected live odds request returned 13 NFL events across nine books, including DraftKings and FanDuel, with provider timestamps. The key was checked by secret name only; its value was not read or committed. Authenticated cloud bracket save/reopen has not yet been manually verified on this new database.
