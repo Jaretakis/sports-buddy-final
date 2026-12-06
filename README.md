@@ -4,6 +4,10 @@ A separate SI 212 final project extending Problem Set 3. This base preserves Bra
 
 This repository starts with a fresh history. Existing features belong to the base; new final-project rounds will have separately committed specs, plans and implementations. The separate frontend and API are deployed. Google sign-in and protected live odds were verified on December 6. The NFL recommender was deployed from the tested feature branch on December 6; its optional OpenAI connection remains deferred. See DEPLOY.md for verification boundaries.
 
+## Unified all-sports release
+
+The final project now builds one Sports Buddy root dashboard, five sport tabs, integrated basketball saves, sport-specific quantitative analysis and a bounded question panel. See [verification and release boundaries](docs/unified-sports-buddy-verification.md). The original PS3 site is untouched.
+
 ## Local setup
 
 Use Node.js 24. Run `npm ci --ignore-scripts`, then `npm start`. The root is the Vite frontend and `sports-buddy/` holds the multi-sport workspace. Backend code and migrations are in `supabase/`. Authentication and live odds need project configuration; keep credentials out of Git and browser code.

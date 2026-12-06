@@ -1,3 +1,7 @@
+# Current all-sports implementation checkpoint
+
+See [unified verification](unified-sports-buddy-verification.md) for the newer all-sports work. The OpenAI key/model are now connected and a live explanation passed after API billing was enabled. Auto-recharge was observed OFF. Earlier local-only and disconnected-agent notes below are historical.
+
 # NFL recommender handoff — December 6, 2026
 
 ## Release verified — December 6, 2026
