@@ -78,12 +78,17 @@ class QuantTests(unittest.TestCase):
 
     def test_market_pair_and_price_movement(self):
         base=dict(eventId="e",bookKey="b",market="spreads",updated="2024-10-01T12:00:00Z",
-                  home="GB",away="CAR",participant="",marketOutcomeCount=2)
+                  home="GB",away="CAR",participant="",marketOutcomeCount=2, start="2024-10-01T17:00:00Z",
+                  state="pre",sport="nfl",timestampKind="provider")
         first=dict(base,selection="GB",odds=100,line=-3.5)
         second=dict(base,selection="CAR",odds=-120,line=3.5)
         self.assertAlmostEqual(market_baseline([first,second])[0],11/23)
         for change in [dict(line=4),dict(bookKey="c"),dict(updated="2024-10-02T12:00:00Z"),dict(selection="GB")]:
             self.assertIsNone(market_baseline([first,dict(second,**change)]))
+        for change in [dict(sport=None), dict(sport="nba"), dict(start=None), dict(start=first["updated"]),
+                       dict(state="in"), dict(awayScore=0), dict(timestampKind="retrieved")]:
+            with self.subTest(invalid_baseline=change):
+                self.assertIsNone(market_baseline([dict(first,**change),dict(second,**change)]))
         taken=dict(first,odds=120,updated="2024-10-01T13:00:00Z")
         close=dict(first,odds=-125,updated="2024-10-01T14:00:00Z")
         values=price_changes(first,taken,close)
@@ -92,6 +97,33 @@ class QuantTests(unittest.TestCase):
         moved=price_changes(first,taken,dict(close,line=-4))
         self.assertIsNone(moved["betCLV"]); self.assertEqual(moved["openingLineMovement"],-.5)
         self.assertIsNone(price_changes(first,taken,None)["betCLV"])
+        for change in [dict(state="in",homeScore=3),dict(updated=first["start"])]:
+            invalid=price_changes(first,taken,dict(close,line=-4,**change))
+            self.assertTrue(all(value is None for value in invalid.values()))
+
+    def test_closing_price_requires_pregame_identity_and_chronology(self):
+        opening = dict(eventId="e",bookKey="b",market="h2h",sport="nfl",selection="GB",line=None,
+                       home="GB",away="CAR",participant="",state="pre",timestampKind="provider",
+                       start="2024-10-01T17:00:00Z",updated="2024-10-01T11:00:00Z",odds=100)
+        taken = dict(opening, updated="2024-10-01T12:00:00Z", odds=120)
+        closing = dict(opening, updated="2024-10-01T16:59:59Z", odds=-150)
+        for change in [dict(state="in"),dict(homeScore=0),dict(state="cancelled"),
+                       dict(updated=opening["start"]),dict(updated="2024-10-01T17:00:30Z"),
+                       dict(sport=None),dict(start=None),dict(updated=None),dict(state=None),
+                       dict(retrievedAt="2024-10-01T17:00:30Z"),dict(timestampKind="retrieved")]:
+            with self.subTest(change=change):
+                result=price_changes(opening,taken,dict(closing,**change))
+                self.assertIsNone(result["betCLV"])
+                self.assertIsNone(result["openingToClosing"])
+        for field in ["home","away","start","sport","eventId","bookKey","selection","market","state","updated"]:
+            with self.subTest(missing=field):
+                trio=[{k:v for k,v in row.items() if k!=field} for row in [opening,taken,closing]]
+                self.assertIsNone(price_changes(*trio)["betCLV"])
+        self.assertIsNone(price_changes(dict(opening,updated="2024-10-01T13:00:00Z"),taken,closing)["betCLV"])
+        self.assertIsNone(price_changes(opening,dict(taken,updated="2024-10-01T17:00:01Z"),closing)["betCLV"])
+        self.assertIsNone(price_changes(opening,taken,closing,now="2024-10-01T12:30:00Z")["betCLV"])
+        self.assertAlmostEqual(price_changes(opening,None,closing)["openingToClosing"], .20)
+        self.assertAlmostEqual(price_changes(None,taken,closing)["betCLV"], .32)
 
     def test_baseline_only_matches_archived_pregame_ridge_identity(self):
         r=dict(id="g",kickoff="2024-09-01T18:00:00Z",home="GB",away="CAR",homeScore=None,awayScore=None,

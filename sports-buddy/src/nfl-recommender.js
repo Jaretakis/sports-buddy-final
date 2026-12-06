@@ -71,6 +71,7 @@
   }
   function indexInput({quotes,games,meta,now=Date.now(),teamName,news}={}) {
     const teams=new Map(), known=new Set(), ids=new Map(), matchups=new Map(), events=new Map(), byEvent=new Map();
+    const nonPregameEvents=new Set();
     for (const code of codes) {
       const name=typeof teamName==='function' ? teamName(code) : '';
       if (!text(name) || norm(name)===norm(code)) continue;
@@ -82,11 +83,15 @@
     const forecasts=list(games).filter(g=>g && typeof g==='object');
     for (const game of forecasts) { add(ids,game.id,game); add(matchups,keyFor(game.home,game.away,game.kickoff),game); }
     for (const quote of list(quotes)) {
-      if (quote?.sport!=='nfl' || quote.market!=='h2h' || !text(quote.eventId)) continue;
+      if (quote?.sport!=='nfl' || !text(quote.eventId)) continue;
       const key=keyFor(quote.home,quote.away,quote.start);
+      if (scored(quote) || (text(quote.state) && quote.state!=='pre')) {
+        nonPregameEvents.add(JSON.stringify([quote.eventId,key]));
+      }
+      if (quote.market!=='h2h') continue;
       add(events,key,quote); add(byEvent,quote.eventId,key);
     }
-    return {now:clock(now), teams, known, ids, matchups, events, byEvent, keyFor, forecasts, meta, news:list(news)};
+    return {now:clock(now), teams, known, ids, matchups, events, byEvent, nonPregameEvents, keyFor, forecasts, meta, news:list(news)};
   }
   function relevantNews(records,game,now) {
     const affected=new Set([canonical(game.home),canonical(game.away)]);
@@ -162,6 +167,7 @@
     const rows=index.events.get(key)??[];
     if (!text(row.eventId) || !rows.some(q=>q.eventId===row.eventId)) return reject('The selected provider event is unavailable.');
     if (new Set(rows.map(q=>q.eventId)).size!==1 || new Set(index.byEvent.get(row.eventId)).size!==1) return reject('The provider event identity is ambiguous.');
+    if (index.nonPregameEvents.has(JSON.stringify([row.eventId,key]))) return reject('A provider observation marks this event as scored or no longer pregame.');
     const {pair,reason}=resolvePair(rows,game,index,row);
     if (reason) return reject(reason);
     const own=pair[side], other=pair[side==='home'?'away':'home'];

@@ -47,68 +47,83 @@ def _line(row):
     return isinstance(value, (int, float)) and not isinstance(value,bool) and np.isfinite(value)
 
 
-def market_baseline(rows):
-    """Proportional break-even normalization for a complete simultaneous price pair."""
-    if len(rows) != 2 or not all(isinstance(row, dict) for row in rows):
-        return None
-    a, b = rows
-    group = ("eventId", "bookKey", "market", "home", "away", "participant", "start", "sport")
-    if not _same(a, b, group) or any(not a.get(field) for field in group[:5]):
-        return None
-    if a.get("home")==a.get("away") or any(row.get("marketOutcomeCount")!=2 for row in rows):
-        return None
-    if pd.isna(_instant(a.get("updated"))) or _instant(a["updated"])!=_instant(b.get("updated")):
-        return None
-    market = a["market"]
-    if market in ("h2h","spreads"):
-        if {a.get("selection"), b.get("selection")} != {a["home"],a["away"]}:
-            return None
-        if market == "h2h" and any(row.get("line") is not None for row in rows):
-            return None
-        if market == "spreads" and not (_line(a) and _line(b) and a["line"] == -b["line"]):
-            return None
-    elif market == "totals":
-        if {str(row.get("selection")).lower() for row in rows} != {"over","under"}:
-            return None
-        if not (_line(a) and _line(b) and a["line"] == b["line"]):
-            return None
-    else:
-        return None
+def _observation_time(row, now):
+    """Return the provider timestamp only for a fully identified, observed pregame NFL price."""
+    if not isinstance(row, dict) or row.get("sport")!="nfl" or row.get("state")!="pre":
+        return pd.NaT
+    fields = ("eventId","bookKey","market","home","away","selection")
+    if not all(isinstance(row.get(k),str) and row[k].strip() for k in fields):
+        return pd.NaT
+    if (row["home"]==row["away"] or row.get("timestampKind")!="provider" or row.get("bundled") or
+            row.get("homeScore") is not None or row.get("awayScore") is not None):
+        return pd.NaT
+    market, selection = row["market"], row["selection"]
+    if market not in ("h2h","spreads","totals") or row.get("participant"):
+        return pd.NaT
+    if market=="totals" and selection.lower() not in ("over","under"):
+        return pd.NaT
+    if market!="totals" and selection not in (row["home"],row["away"]):
+        return pd.NaT
+    if (market=="h2h" and row.get("line") is not None) or (market!="h2h" and not _line(row)):
+        return pd.NaT
+    updated, kickoff = _instant(row.get("updated")), _instant(row.get("start"))
+    if not (updated<kickoff and updated<=now):
+        return pd.NaT
+    if "retrievedAt" in row:
+        retrieved = _instant(row["retrievedAt"])
+        if not (updated<=retrieved<kickoff and retrieved<=now):
+            return pd.NaT
     try:
-        implied = np.array([1/decimal(row.get("odds")) for row in rows])
-    except (ValueError, TypeError, OverflowError):
+        decimal(row.get("odds"))
+    except (TypeError,ValueError,OverflowError):
+        return pd.NaT
+    return updated
+
+
+def _same_market(a, b):
+    return (_same(a,b,("eventId","bookKey","market","home","away","participant","sport")) and
+            _instant(a["start"])==_instant(b["start"]))
+
+
+def market_baseline(rows, *, now=None):
+    """Proportional break-even normalization for a complete simultaneous pregame pair."""
+    if not isinstance(rows,(list,tuple)) or len(rows)!=2:
         return None
+    as_of = pd.Timestamp.now(tz="UTC") if now is None else _instant(now)
+    a, b = rows
+    times = [_observation_time(row,as_of) for row in rows]
+    if any(pd.isna(t) for t in times) or times[0]!=times[1] or not _same_market(a,b):
+        return None
+    if any(row.get("marketOutcomeCount")!=2 for row in rows):
+        return None
+    if a["selection"].casefold()==b["selection"].casefold():
+        return None
+    if a["market"]=="spreads" and a["line"]!=-b["line"]:
+        return None
+    if a["market"]=="totals" and a["line"]!=b["line"]:
+        return None
+    implied = np.array([1/decimal(row["odds"]) for row in rows])
     return (implied / implied.sum()).tolist()
 
 
-def price_changes(opening, taken, closing):
-    """Each comparison independently requires the same selection, line, book and event."""
+def price_changes(opening, taken, closing, *, now=None):
+    """Compare observed prices on an exact pregame market through an identified close."""
     result = dict(openingToClosing=None, betCLV=None, openingLineMovement=None)
-    identity = ("eventId", "bookKey", "market", "selection", "participant", "home", "away", "start", "sport")
-    if not closing or not all(closing.get(key) for key in identity[:4]):
+    as_of = pd.Timestamp.now(tz="UTC") if now is None else _instant(now)
+    close_time = _observation_time(closing,as_of)
+    if pd.isna(close_time):
         return result
-    for key, row in (("openingToClosing", opening), ("betCLV", taken)):
-        if not row or not _same(row, closing, identity):
+    open_time = _observation_time(opening,as_of)
+    for key, row, updated in (("openingToClosing",opening,open_time),("betCLV",taken,_observation_time(taken,as_of))):
+        if not updated<=close_time or not _same_market(row,closing) or row["selection"]!=closing["selection"]:
             continue
-        if not _instant(row.get("updated")) <= _instant(closing.get("updated")):
-            continue
-        market = closing["market"]
-        if market == "h2h":
-            if row.get("line") is not None or closing.get("line") is not None:
+        if key=="betCLV" and opening is not None:
+            if not (open_time<=updated and _same_market(opening,closing) and opening["selection"]==closing["selection"]):
                 continue
-        elif market in ("spreads", "totals"):
-            if not (_line(row) and _line(closing)):
-                continue
-            if key == "openingToClosing" and market == "spreads":
-                result["openingLineMovement"] = closing["line"] - row["line"]
-            if row["line"] != closing["line"]:
-                continue
-        else:
-            continue
-        try:
-            result[key] = decimal(row.get("odds")) / decimal(closing.get("odds")) - 1
-        except (ValueError, TypeError, OverflowError):
-            continue
+        if key=="openingToClosing" and closing["market"]=="spreads":
+            result["openingLineMovement"] = closing["line"]-row["line"]
+        if row.get("line")==closing.get("line"):
+            result[key] = decimal(row["odds"])/decimal(closing["odds"])-1
     return result
 
 

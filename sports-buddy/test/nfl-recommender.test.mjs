@@ -104,6 +104,29 @@ test('team sample sizes and current news retain their own provenance',()=>{
   assert.equal(a.evidence.sampleSize,null);
   near(a.metrics.expectedReturn,.22);
 });
+for(const [label, change] of [
+  ['in-play at another book',{state:'in'}], ['zero score at another book',{awayScore:0}],
+  ['cancelled totals market',{market:'totals',state:'cancelled'}],
+]) {
+  test(label+' invalidates the exact event across every book',()=>{
+    const f=fixture();
+    f.quotes.push({...f.row,book:'FanDuel',bookKey:'fanduel',updated:'2026-11-17T11:56:00Z',...change});
+    const result=core.analyzeSelection(f);
+    assert.equal(result.verdict,'unavailable'); assert.equal(result.metrics,null); assert.equal(result.simulation,null);
+    assert.deepEqual(core.rankSelections(f).picks,[]);
+  });
+}
+test('a decisive-only edge over 2% does not qualify if unconditional EV is below it',()=>{
+  const f=fixture(); Object.assign(f.games[0],{homeWin:.48475,awayWin:.46525,tie:.05});
+  const result=core.analyzeSelection(f);
+  assert.ok(result.metrics.conditionalExpectedReturn>.02); near(result.metrics.expectedReturn,.0195);
+  assert.equal(result.verdict,'no-edge');
+});
+test('another event status cannot invalidate an exact pregame matchup',()=>{
+  const f=fixture();
+  f.quotes.push({...f.row,eventId:'other-game',market:'totals',state:'in',start:'2026-11-20T01:15:00Z'});
+  assert.equal(core.analyzeSelection(f).eligible,true);
+});
 test('unknown explicit state cannot qualify',()=>{
   const f=fixture();
   f.games[0].state=null;
