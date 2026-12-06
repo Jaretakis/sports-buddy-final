@@ -1,6 +1,6 @@
 const keys=new Set(['eventId','market','selection','line','participant','bookKey','expectedOdds','expectedUpdated','question']);
 const boundedString=(value,max)=>typeof value==='string' && value.length<=max && !/[\u0000-\u001f\u007f]/.test(value);
-function selectionRequest(body){
+export function selectionRequest(body){
   if(!body || typeof body!=='object' || Array.isArray(body) || Object.keys(body).some(k=>!keys.has(k)) ||
     !['eventId','market','selection'].every(k=>boundedString(body[k],k==='selection'?200:128) && body[k].trim()) ||
     !(body.line===null || Number.isFinite(body.line)) ||

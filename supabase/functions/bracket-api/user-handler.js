@@ -8,8 +8,9 @@ async function jsonBody(request,limit=262144){
   const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length;}
   try{return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{throw {status:400,message:'Invalid JSON.'};}
 }
-/** @param {{authenticate: (token:string)=>Promise<{id:string}|null>,repositoryFor:(token:string)=>any,commit:string,origins?:string[],logger?:(entry:any)=>void,analysisService?:{analyze:(userId:string,body:any)=>Promise<any>},oddsService?:{query:(userId:string,params:URLSearchParams)=>Promise<any>}}} options */
-export function createUserHandler({authenticate,repositoryFor,commit,origins=[],logger=()=>{},oddsService,analysisService}){
+/** @typedef {{analyze:(userId:string,body:any)=>Promise<any>}} AnalysisService */
+/** @param {{authenticate: (token:string)=>Promise<{id:string}|null>,repositoryFor:(token:string)=>any,commit:string,origins?:string[],logger?:(entry:any)=>void,analysisService?:AnalysisService,sportsAnalysisService?:AnalysisService,oddsService?:{query:(userId:string,params:URLSearchParams)=>Promise<any>}}} options */
+export function createUserHandler({authenticate,repositoryFor,commit,origins=[],logger=()=>{},oddsService,analysisService,sportsAnalysisService}){
   return async request=>{
     const requestId=crypto.randomUUID(),origin=request.headers.get('origin');
     const headers={'Content-Type':'application/json','Cache-Control':'no-store','X-Request-ID':requestId,'Vary':'Origin'};
@@ -35,12 +36,14 @@ export function createUserHandler({authenticate,repositoryFor,commit,origins=[],
         if(!oddsService)return error('The odds service is unavailable. Try again later.',503);
         return reply(await oddsService.query(user.id,new URL(request.url).searchParams));
       }
-      if(route==='/api/nfl/analysis'){
+      if(route==='/api/nfl/analysis'||route==='/api/sports/analysis'){
         if(request.method!=='POST')return error('Method is not allowed.',405);
-        if(!analysisService)return error('NFL analysis is unavailable.',503);
+        const label=route==='/api/nfl/analysis'?'NFL':'Sports';
+        const service=label==='NFL'?analysisService:sportsAnalysisService;
+        if(!service)return error(label+' analysis is unavailable.',503);
         const body=await jsonBody(request,4096);
-        try{return reply(await analysisService.analyze(user.id,body));}
-        catch(e){return error(e.status===400?'The NFL selection request is invalid.':'NFL analysis is unavailable.',e.status===400?400:503);}
+        try{return reply(await service.analyze(user.id,body));}
+        catch(e){return error(e.status===400?`The ${label} selection request is invalid.`:label+' analysis is unavailable.',e.status===400?400:503);}
       }
       const repo=repositoryFor(token);
       if(route==='/api/me')return request.method==='GET'?reply({id:user.id,is_owner:await repo.isOwner()}):error('Method is not allowed.',405);

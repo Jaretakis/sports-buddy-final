@@ -1,0 +1,136 @@
+/* Shared advisor surfaces and navigation. */
+body:has(#sports-workspace) {
+  --advisor-base:#151516;
+  --advisor-surface:#212123;
+  --advisor-raised:#2b2b2e;
+  --advisor-line:#424246;
+  --advisor-text:#f8f7f9;
+  --advisor-muted:#c4c0c8;
+  --advisor-red:#c32335;
+}
+body:has(#sports-workspace) .top,
+body:has(#sports-workspace) .sports-nav {
+  background:var(--advisor-base);
+  color:var(--advisor-text);
+  border-color:var(--advisor-line);
+  padding-block:9px;
+}
+body:has(#sports-workspace) .sports-nav {
+  display:flex;
+  gap:6px;
+  overflow:auto;
+}
+body:has(#sports-workspace) .sports-nav :is(button,a) {
+  border-radius:999px;
+  white-space:nowrap;
+  min-height:40px;
+  padding:9px 13px;
+  color:var(--advisor-text);
+}
+body:has(#sports-workspace) .sports-nav .active {
+  background:var(--advisor-raised);
+  color:var(--advisor-text);
+  border-color:var(--advisor-line);
+}
+body:has(#sports-workspace) .team-search-shell {background:var(--advisor-surface);color:var(--advisor-text);padding-block:12px}
+.nfl-workspace:has(#sports-workspace) .team-search-shell {display:block}
+#sports-workspace>[hidden] {display:none!important}
+.with-sport-sidebar #sports-workspace {
+  display:grid;
+  grid-template-columns:clamp(145px,15vw,205px) minmax(0,1fr);
+  gap:18px;
+  align-items:start;
+  max-width:1520px;
+  margin:auto;
+  padding:20px clamp(12px,2.3vw,32px) 36px;
+}
+.with-sports-analysis.with-sport-sidebar #sports-workspace {grid-template-columns:clamp(145px,15vw,200px) minmax(0,1fr) clamp(270px,26vw,350px)}
+.with-sport-sidebar #sports-workspace>:is(#originals,#league,#sports-recommendations) {
+  grid-column:2;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+}
+#sport-workspace-nav,#sports-analysis,.advisor-card,.advisor-empty,.advisor-filter,.advisor-quality {
+  background:var(--advisor-surface);
+  border:1px solid var(--advisor-line);
+  border-radius:13px;
+  color:var(--advisor-text);
+}
+#sport-workspace-nav {grid-column:1;grid-row:1;position:sticky;top:12px;display:grid;gap:4px;padding:10px}
+#sport-workspace-nav strong {padding:8px 9px 10px}
+#sport-workspace-nav a {padding:9px;border-radius:8px;color:var(--advisor-muted);font-weight:600;text-decoration:none}
+#sport-workspace-nav a:hover,#sport-workspace-nav a[aria-current] {background:var(--advisor-raised);color:var(--advisor-text)}
+#sports-recommendations {color:var(--advisor-text);background:var(--advisor-base);border-radius:18px;padding:16px!important}
+#sports-recommendations h1 {font:700 clamp(1.35rem,3vw,2.25rem)/1.15 Inter,system-ui,sans-serif;margin:0}
+#sports-recommendations h2 {font-size:1.15rem;margin:16px 0 10px}
+#sports-recommendations p,#sports-analysis p {color:var(--advisor-muted);line-height:1.5}
+.advisor-filter {display:flex;align-items:end;flex-wrap:wrap;gap:9px;padding:12px}
+.advisor-filter label {display:grid;flex:1 1 125px;min-width:0;gap:5px;font-size:.85rem;font-weight:650}
+.advisor-filter select,.advisor-conversation textarea,.advisor-handoff textarea {
+  width:100%;
+  min-height:40px;
+  border:1px solid var(--advisor-line);
+  border-radius:8px;
+  background:var(--advisor-base);
+  color:var(--advisor-text);
+  padding:8px;
+  font:inherit;
+  color-scheme:dark;
+}
+#advisor-status,#sports-analysis p,.advisor-card p {font-size:.82rem}
+.advisor-cards {display:grid;gap:8px}
+.advisor-card,.advisor-empty,.advisor-quality {padding:12px}
+.advisor-card h3,#sports-analysis h3 {margin:0;font-size:1rem}
+.advisor-card p {margin:4px 0 8px}
+.advisor-card-heading {display:flex;gap:9px;align-items:center}
+.advisor-card-heading div {flex:1;min-width:0}
+.advisor-card-heading>strong {font-variant-numeric:tabular-nums}
+.advisor-quality,.advisor-available {margin-top:12px}
+.advisor-quality summary,.advisor-available summary {cursor:pointer;font-weight:650}
+.advisor-available summary {margin-bottom:9px}
+.advisor-quality table {width:100%;font-size:.8rem;text-align:left}
+.advisor-quality :is(th,td) {padding:6px;border-bottom:1px solid var(--advisor-line)}
+#sports-analysis {grid-column:3;grid-row:1;position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto;overflow-wrap:anywhere;padding:13px}
+.advisor-conversation {border-top:1px solid var(--advisor-line);padding-top:12px;margin-top:10px}
+.advisor-conversation form {display:flex;gap:7px;align-items:end}
+.advisor-conversation form label {display:grid;gap:5px;flex:1;min-width:0;font-size:.8rem}
+.advisor-conversation textarea {resize:vertical}
+.advisor-suggestions {display:flex;flex-wrap:wrap;gap:5px}
+.advisor-suggestions button,#advisor-close {padding:7px 9px;background:var(--advisor-raised);color:var(--advisor-text);border:1px solid var(--advisor-line);border-radius:999px;font-size:.76rem}
+.advisor-transcript {margin:12px 0;padding:0;list-style:none;max-height:190px;overflow:auto;overflow-wrap:anywhere}
+.advisor-transcript li {border-left:2px solid #bb5563;background:var(--advisor-raised);padding:8px;margin-bottom:5px;font-size:.8rem}
+.advisor-transcript :is(strong,p) {margin:0}
+.advisor-handoff {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.advisor-handoff p {margin:0}
+.advisor-handoff label {flex-basis:100%}
+.advisor-handoff a {color:inherit;text-underline-offset:4px}
+#sports-workspace :is(#rec-load,[data-rec-analyze],[data-advisor-quote],#advisor-load,.advisor-conversation .primary) {
+  background:var(--advisor-red);
+  border-color:var(--advisor-red);
+  color:#fff;
+  box-shadow:none;
+}
+#sports-workspace :is(#sports-recommendations,#sports-analysis,#nfl-recommendations,#nfl-analysis) .rec-metrics div {background:var(--advisor-raised);color:var(--advisor-text)}
+#sports-workspace :is(#sports-recommendations,#sports-analysis,#nfl-recommendations,#nfl-analysis) .rec-metrics dt {color:var(--advisor-muted)}
+.nfl-workspace:has(#sports-workspace) {background:var(--advisor-base);--rec-line:var(--advisor-line)}
+.nfl-workspace #sports-workspace :is(#nfl-recommendations,#nfl-sidebar,#nfl-analysis,.nfl-sidebar-title,.rec-price,.rec-section-heading span) {color:var(--advisor-text)}
+.nfl-workspace #sports-workspace :is(#nfl-sidebar,#nfl-analysis,.rec-card,.rec-coverage,.rec-empty,.rec-controls,.rec-verdict,.rec-agent) {background:var(--advisor-surface);border-color:var(--advisor-line)}
+.nfl-workspace #sports-workspace :is(#nfl-recommendations,#nfl-analysis) p,.nfl-workspace .nfl-nav-links a {color:var(--advisor-muted)}
+.nfl-workspace .nfl-nav-links a:hover,.nfl-workspace .nfl-nav-links a[aria-current] {background:var(--advisor-raised);color:var(--advisor-text)}
+.nfl-workspace #sports-workspace #nfl-analysis a {color:#fed2d8}
+.nfl-workspace #sports-workspace .rec-controls :is(select,input) {background:var(--advisor-base);color:var(--advisor-text);color-scheme:dark;border-color:var(--advisor-line)}
+#sports-workspace :focus-visible {outline:3px solid #ef7886;outline-offset:3px}
+@media(max-width:980px) {
+  .with-sports-analysis.with-sport-sidebar #sports-workspace {grid-template-columns:minmax(0,1fr) minmax(260px,36%)}
+  .with-sports-analysis #sport-workspace-nav {grid-column:1/-1;position:static;display:flex;overflow:auto;white-space:nowrap}
+  .with-sports-analysis.with-sport-sidebar #sports-workspace>:is(#originals,#league,#sports-recommendations) {grid-column:1;grid-row:2}
+  #sports-analysis {grid-column:2;grid-row:2}
+}
+@media(max-width:760px) {
+  .with-sport-sidebar #sports-workspace,.with-sports-analysis.with-sport-sidebar #sports-workspace {display:block}
+  #sport-workspace-nav {position:static;display:flex;overflow:auto;white-space:nowrap;margin-bottom:12px}
+  #sport-workspace-nav strong {display:none}
+  #sports-analysis {position:fixed;inset:0;max-height:100dvh;z-index:23;border-radius:0;padding-bottom:max(13px,env(safe-area-inset-bottom))}
+}

@@ -16,7 +16,7 @@
   const get=id=>document.getElementById(id);
   const board=()=>get('nfl-recommendations'),panel=()=>get('nfl-analysis');
   const state={view:null,data:null,news:[],error:'',loading:false,gameId:'',search:'',picks:[],row:null};
-  let pending=null,timer=null,trigger=null,agentStatus='',agentText='',remote=null,sourceAtRequest=null,sequence=0,activated=false,panelMarkup='';
+  let pending=null,timer=null,trigger=null,agentStatus='',agentText='',remote=null,sourceAtRequest=null,sequence=0,activated=false,panelMarkup='',conversation=null,checking=false;
   const fields=row=>({eventId:row.eventId,selection:row.selection,market:row.market,line:row.line??null,bookKey:row.bookKey,participant:row.participant||'',expectedOdds:row.odds,expectedUpdated:row.updated});
   const same=(a,b)=>a&&b&&['sport','start','home','away'].every(k=>a[k]===b[k])&&Object.entries(fields(a)).every(([key,val])=>fields(b)[key]===val);
   function upcoming(g,now){return Date.parse(g.kickoff)>now&&g.homeScore==null&&g.awayScore==null&&(!g.state||g.state==='pre');}
@@ -83,6 +83,7 @@
       if(marketTabs.has(state.view)){getBetting('nfl').tab=marketTabs.get(state.view);renderBetting();}
       else renderBoard();
       if(!state.data&&!pending)void fetchData();
+      if(state.view==='recommendations')void root.SportsAdvisorUI?.loadModels();
     }else{
       requestOriginalView('nfl',state.view==='games'?'week':state.view,true,true);
     }
@@ -101,13 +102,13 @@
   function stats(items){return '<dl class="rec-metrics">'+items.map(([label,val])=>`<div><dt>${esc(label)}</dt><dd>${esc(val)}</dd></div>`).join('')+'</dl>';}
   function card(a,i){
     const q=a.quote,m=a.metrics;
-    return `<article class="rec-card"><div class="rec-card-heading">${TeamLogos.markup('nfl',{code:a.game[a.side]})}<div><h3>${esc(q.selection)}</h3><p>${esc(q.eventName)} · ${esc(quoteDate(q.start))}</p></div><strong class="rec-price">${priceLabel(q.odds)}</strong></div><p>Moneyline · ${esc(q.book)} · Updated ${esc(quoteDate(q.updated))}</p>
+    return `<article class="rec-card"><div class="rec-card-heading">${TeamLogos.markup('nfl',{code:a.game[a.side]})}<div><h3>${esc(q.selection)}</h3><p>${esc(q.eventName)} · ${esc(quoteDate(q.start))}</p></div><strong class="rec-price">${priceLabel(q.odds)}</strong></div><p>Moneyline · ${esc(q.book)} · Updated ${esc(quoteDate(q.updated))}</p><p><strong>Experimental model estimate</strong>${Math.abs(a.marketEdge)>=.15?' · Large model–market disagreement':''}</p>
       ${stats([['Model win · no tie',percent(m.probability)],['Break-even',percent(m.breakEven)],['Edge',points(m.edge)],['Expected return',percent(m.expectedReturn)]])}
       <button class="button primary" data-rec-analyze="${i}">Analyze <span class="sr-only">${esc(q.selection)} at ${esc(q.book)}</span>↗</button></article>`;
   }
   function renderBoard(){
     const container=board();if(!activated||state.view!=='recommendations')return;
-    if(!container.hasChildNodes())container.innerHTML=`<header class="rec-heading"><h1 id="recommendations-title">Recommendations</h1><p>Pregame NFL moneylines ranked by model-estimated return.</p></header><div class="rec-controls"><label>Game<select id="rec-game"></select></label><label>Search teams<input type="search" id="rec-search" placeholder="Team or matchup"></label><button class="button primary" id="rec-load">Load live prices</button></div><p id="rec-status" role="status"></p><div id="rec-body"></div>`;
+    if(!container.hasChildNodes())container.innerHTML=`<header class="rec-heading"><h1 id="recommendations-title">Recommendations</h1><p>Pregame NFL moneylines ranked by model-estimated return.</p></header><div class="rec-controls"><label>Game<select id="rec-game"></select></label><label>Search teams<input type="search" id="rec-search" placeholder="Team or matchup"></label><button class="button primary" id="rec-load">Load live prices</button></div><p id="rec-status" role="status"></p><div id="rec-body"></div><div id="nfl-model-quality"></div>`;
     const options=input(),b=getBetting('nfl');
     const upcomingGames=options.games.filter(g=>upcoming(g,options.now)).sort((a,c)=>Date.parse(a.kickoff)-Date.parse(c.kickoff));
     if(state.data&&state.gameId&&!upcomingGames.some(g=>g.id===state.gameId))state.gameId='';
@@ -130,6 +131,8 @@
       <p class="rec-note">Experimental winner model. Probability edge compares the non-tie win chance with break-even. Expected return includes ties. Recommended stake unavailable without reviewed staking validation.</p>
       ${state.error?'<button class="button secondary" id="rec-retry">Retry forecasts</button>':''}`;
     if(focusedQuote)(rankedButton(focusedQuote)??selector).focus({preventScroll:true});
+    const quality=get('nfl-model-quality'),markup=root.SportsAdvisorUI?.quality('nfl');
+    if(markup&&quality.dataset.content!==markup){const open=quality.querySelector('details')?.open;quality.innerHTML=markup;quality.dataset.content=markup;if(open)quality.querySelector('details').open=true;}
   }
   function rankedButton(row){
     const index=state.picks.findIndex(p=>same(p.quote,row));
@@ -144,7 +147,7 @@
     return JSON.stringify([analysis.verdict,analysis.game,analysis.meta,analysis.quote,analysis.pairedQuote,analysis.evidence]);
   }
   function currentAssessment(local){
-    if(sourceAtRequest!==null&&sourceSnapshot(local)!==sourceAtRequest)sourceAtRequest=null;
+    if(sourceAtRequest!==null&&sourceSnapshot(local)!==sourceAtRequest){sourceAtRequest=null;conversation?.clear();}
     if(!remote)return {analysis:local,explanation:false};
     if(remote.verdict==='unavailable')return {analysis:{...local,eligible:false,verdict:'unavailable',
       metrics:null,simulation:null,noVig:null,marketEdge:null,reasons:remote.reasons},explanation:true};
@@ -197,8 +200,23 @@
     sourceAtRequest=sourceSnapshot(evaluate());
     const host=hostedOdds(),canAsk=host?.ready&&host.signedIn&&typeof host.requestNFLAnalysis==='function';
     agentStatus=canAsk?'Checking the selected quote…':'Agent unavailable. A connected account and configured service are required.';
-    panel().innerHTML='<div class="rec-panel-heading"><h2 id="analysis-title">Selection analysis</h2><button type="button" id="rec-close" aria-label="Close analysis">Close</button></div><div id="nfl-analysis-body"></div>';
+    checking=Boolean(canAsk);
+    panel().innerHTML='<div class="rec-panel-heading"><h2 id="analysis-title">Selection analysis</h2><button type="button" id="rec-close" aria-label="Close analysis">Close</button></div><div id="nfl-analysis-body"></div><div class="advisor-handoff"></div><section class="advisor-conversation"></section>';
     panel().hidden=false;get('originals').classList.add('with-analysis');drawAnalysis();get('rec-close').focus();schedule();
+    const ui=root.SportsAdvisorUI;
+    ui?.mountHandoff(panel().querySelector('.advisor-handoff'),row);
+    const enabled=()=>Boolean(!checking&&hostedOdds()?.signedIn&&hostedOdds()?.ready&&
+      (hostedOdds()?.requestSportsAnalysis||hostedOdds()?.requestNFLAnalysis)&&
+      row.timestampKind==='provider'&&OddsCore.freshness(row)==='Recently fetched'&&getBetting('nfl').rows.some(q=>same(q,row)));
+    conversation=ui?.mountConversation(panel().querySelector('.advisor-conversation'),{
+      enabled,request:question=>host.requestSportsAnalysis?host.requestSportsAnalysis({...ui.quoteFields(row),question}):host.requestNFLAnalysis({...fields(row),question}),
+      onAssessment(result){
+        const a=result.analysis,q=a.quote;
+        if(!enabled()||!q||!['eventId','market','selection','line','bookKey','participant'].every(k=>(q[k]??(k==='participant'?'':null))===fields(row)[k])||
+          a.verdict!=='unavailable'&&!same(q,row)||sourceSnapshot(evaluate())!==sourceAtRequest)return false;
+        remote=a;agentText='';drawAnalysis();return result.agent.text;
+      }
+    });
     if(canAsk)void (async()=>{
       try{
         const result=await host.requestNFLAnalysis(fields(row));
@@ -208,14 +226,14 @@
         if(!actual||!['eventId','market','selection','line','bookKey','participant'].every(k=>(actual[k]??(k==='participant'?'':null))===id[k])||(a.verdict!=='unavailable'&&!same(actual,row)))throw Error('The selected quote could not be verified.');
         remote=a;agentStatus=result.agent.status==='available'?'Verified explanation':result.agent.status==='unconfigured'?'Agent unconfigured.':'Agent unavailable.';agentText=result.agent.text;
       }catch{if(request!==sequence)return;agentStatus='Agent unavailable. Showing the local model assessment.';}
-      if(request===sequence)refresh();
+      if(request===sequence){checking=false;refresh();conversation?.sync();}
     })();
   }
   function close(restore=true){
     const p=panel();if(!p||p.hidden)return;
     const fallback=state.view==='recommendations'?(rankedButton(state.row)??get('rec-game')):
       get(state.view==='props'?'prop-event':'market-search')??get('nfl-sidebar')?.querySelector('[aria-current="page"]');
-    ++sequence;p.hidden=true;p.innerHTML='';panelMarkup='';get('originals').classList.remove('with-analysis');state.row=null;remote=null;agentText='';
+    ++sequence;checking=false;conversation?.clear();conversation=null;p.hidden=true;p.innerHTML='';panelMarkup='';get('originals').classList.remove('with-analysis');state.row=null;remote=null;agentText='';
     if(restore){const target=trigger?.isConnected&&!trigger.closest('[hidden]')?trigger:fallback;target?.focus({preventScroll:true});}
     trigger=null;
   }
@@ -235,7 +253,7 @@
     const next=deadlines.reduce((n,t)=>t>now?Math.min(n,t):n,now+30000);
     timer=setTimeout(refresh,Math.max(1,next-now));
   }
-  function refresh(){if(!activated)return;renderBoard();drawAnalysis();schedule();}
+  function refresh(){if(!activated)return;renderBoard();drawAnalysis();conversation?.sync();schedule();}
   document.addEventListener('click',e=>{
     const route=e.target.closest('[data-nfl-route]');if(route&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();const wasOpen=get('nfl-menu-toggle').getAttribute('aria-expanded')==='true';go(route.dataset.nflRoute);if(wasOpen)get('nfl-menu-toggle').focus();return;}
     if(e.target.closest('#nfl-menu-close'))drawer(false,true);
@@ -255,13 +273,13 @@
       else if(!e.shiftKey&&document.activeElement===controls.at(-1)){e.preventDefault();controls[0]?.focus();}
     }
     if(e.key==='Tab'&&!panel()?.hidden&&root.matchMedia?.('(max-width:760px)').matches){
-      const controls=[...panel().querySelectorAll('button,summary,a[href]')].filter(el=>!el.closest('details:not([open])')||el.tagName==='SUMMARY');
+      const controls=[...panel().querySelectorAll('button:not(:disabled),summary,a[href],textarea:not(:disabled)')].filter(el=>!el.closest('[hidden]')&&(!el.closest('details:not([open])')||el.tagName==='SUMMARY'));
       if(e.shiftKey&&document.activeElement===controls[0]){e.preventDefault();controls.at(-1)?.focus();}
       else if(!e.shiftKey&&document.activeElement===controls.at(-1)){e.preventDefault();controls[0]?.focus();}
     }
   });
   root.addEventListener('focus',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
-  root.addEventListener('sportsbuddy:auth-changed',()=>{if(state.row){++sequence;remote=null;agentText='';agentStatus='Account updated. Reopen analysis to request an explanation.';}refresh();});
+  root.addEventListener('sportsbuddy:auth-changed',()=>{if(state.row){++sequence;checking=false;conversation?.clear();remote=null;agentText='';agentStatus='Account updated. Reopen analysis to request an explanation.';}refresh();});
   root.addEventListener('pagehide',()=>{clearTimeout(timer);});root.addEventListener('pageshow',refresh);
   root.NFLRecommendations={state,normalize,navigate:go,show,syncChild,refresh,leave,analyze,close,open({gameId=''}={}){state.gameId=gameId;go('recommendations');}};
 })(window);

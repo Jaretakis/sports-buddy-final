@@ -15,7 +15,7 @@ export async function createShell({includeOriginals=false,url="https://sports-bu
   for (const file of ['data/sports-data.js', 'data/team-logos.js', 'data/scoring-data.js', 'src/score-core.js', 'src/market-core.js', 'src/team-logos.js', 'src/market-ui.js', 'data/team-colors.js', 'src/sport-themes.js', 'src/app.js']) {
     scripts.push(await readFile(new URL(file, root), 'utf8'));
   }
-  if(includeOriginals)for(const file of ['src/nfl-picks.js','src/nfl-desk.js','src/nfl-settlement.js','src/nfl-recommender.js','src/recommender-ui.js','src/originals.js'])scripts.push(await readFile(new URL(file,root),'utf8'));
+  if(includeOriginals)for(const file of ['src/nfl-picks.js','src/nfl-desk.js','src/nfl-settlement.js','src/nfl-recommender.js','src/sports-advisor-core.js','src/recommender-ui.js','src/sports-advisor-ui.js','src/originals.js'])scripts.push(await readFile(new URL(file,root),'utf8'));
   scripts.push(`${includeOriginals?'':'const originalConfig={};const originalViews={};'}window.__shell = {
     getBetting, showBetting, refreshBetting,
     getState, parseFeed, forecast: (id,game) => forecast(game,getState(id),leagues[id]), scoring,

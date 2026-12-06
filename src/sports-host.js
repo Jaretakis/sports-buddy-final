@@ -21,10 +21,15 @@ const getSession=async()=>{
   return auth?auth.getSession():null;
 };
 const transport=createHostedOddsClient({baseUrl:import.meta.env.VITE_API_BASE_URL,getSession});
-host.requestOdds=transport.requestOdds;host.requestNFLAnalysis=transport.requestNFLAnalysis;host.ready=true;
+host.requestOdds=transport.requestOdds;host.requestNFLAnalysis=transport.requestNFLAnalysis;
+host.requestSportsAnalysis=transport.requestSportsAnalysis;host.ready=true;
 
+let accountId;
 const update=session=>{
-  host.signedIn=Boolean(session?.user?.id);
+  const nextAccount=session?.user?.id??null;
+  if(nextAccount===accountId)return;
+  accountId=nextAccount;
+  host.signedIn=Boolean(nextAccount);
   window.dispatchEvent(new Event('sportsbuddy:auth-changed'));
 };
 host.accountReady.then(({auth})=>{

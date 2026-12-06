@@ -13,7 +13,8 @@ test('backend package contains byte-identical selected public inputs and runtime
     await packageNFLAnalysis(destination);
     for(const [asset,source] of [
       ['nfl-recommender.js','src'],['market-core.js','src'],['nfl-settlement.js','src'],
-      ['winner-data.json','apps/nfl/data'],['news-insights.json','apps/nfl/data']]){
+      ['winner-data.json','apps/nfl/data'],['news-insights.json','apps/nfl/data'],
+      ['sports-advisor-core.js','src'],['advisor-models.json','data']]){
       const original=await readFile(new URL('../sports-buddy/'+source+'/'+asset,import.meta.url));
       assert.deepEqual(await readFile(join(destination,asset)),original);
     }

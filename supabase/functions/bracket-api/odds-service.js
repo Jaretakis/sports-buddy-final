@@ -6,6 +6,14 @@ const SPORTS={
   cfb:{api:'americanfootball_ncaaf',props:['player_pass_yds','player_rush_yds','player_reception_yds']},
 };
 const BOARD_MARKETS=['h2h','spreads','totals'];
+export const oddsSportKey=sport=>Object.hasOwn(SPORTS,sport)?SPORTS[sport].api:null;
+export function quoteQuery(sport,{eventId,market}){
+  const params=new URLSearchParams({sport});
+  if(BOARD_MARKETS.includes(market))return params;
+  if(!Object.hasOwn(SPORTS,sport)||!SPORTS[sport].props.includes(market))return null;
+  params.set('eventId',eventId);params.set('market',market);
+  return params;
+}
 const MAX_RESPONSE_BYTES=4*1024*1024;
 const REQUEST_TIMEOUT_MS=12_000;
 const BAD_REQUEST={status:400,message:'The odds request is invalid.'};

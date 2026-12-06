@@ -11,8 +11,13 @@
 <button class="sport-card" data-sport="mlb" style="--sport:#80b98c"><span class="sport-icon">⚾</span><span class="card-meta">MLB BUDDY</span><h3>Major League<br>Baseball</h3><p>Build your picks, compare projected runs, and save every slate.</p><span class="card-bottom">Daily matchups <b>↗</b></span></button>
 <button class="sport-card" data-sport="cfb" style="--sport:#b99de5"><span class="sport-icon">🏈</span><span class="card-meta">COLLEGE FOOTBALL BUDDY</span><h3>College<br>Football</h3><p>Simulate a Saturday, make your calls, and keep your pick sheet.</p><span class="card-bottom">FBS schedule <b>↗</b></span></button>
 </div></section><aside class="home-note"><span>✦</span><div><strong>Your playbooks come with you.</strong><p>Your basketball and NFL workspaces are included in this app. New sports include schedule snapshots and an optional online refresh. Sign in to save private basketball brackets. Other sport picks stay in this browser.</p></div></aside></main>
+<div id="sports-workspace">
+<nav id="sport-workspace-nav" aria-label="Sport workspace" hidden></nav>
 <section id="originals" class="original-workspace" hidden aria-label="Sport workspace"><button id="nfl-menu-toggle" type="button" aria-controls="nfl-sidebar" aria-expanded="false" hidden>☰ NFL menu</button><nav id="nfl-sidebar" aria-label="NFL workspace" hidden></nav><div id="original-heading"></div><nav id="original-nav" class="view-nav" aria-label="Sport views"></nav><section id="nfl-recommendations" aria-labelledby="recommendations-title" hidden></section><aside id="nfl-analysis" role="dialog" aria-labelledby="analysis-title" tabindex="-1" hidden></aside><div id="nfl-desk" hidden></div><div id="betting-panel" hidden></div><iframe id="basketball-frame" title="NCAA Basketball bracket tools" hidden></iframe><iframe id="nfl-frame" title="NFL Buddy" hidden></iframe></section>
-<section id="league" class="league" hidden></section><div id="status" class="toast" role="status" aria-live="polite" hidden></div>
+<section id="league" class="league" hidden></section>
+<section id="sports-recommendations" aria-labelledby="sports-recommendations-title" hidden></section>
+<aside id="sports-analysis" role="dialog" aria-labelledby="sports-analysis-title" tabindex="-1" hidden></aside>
+</div><div id="status" class="toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><span>SPORTS BUDDY <b> / </b> YOUR ALL-SPORT PLAYBOOK</span><span>Export browser picks for backup</span></footer>
 <script src="data/sports-data.js"></script>
 <script src="data/team-logos.js"></script>
@@ -24,6 +29,7 @@
 <link rel="stylesheet" href="src/light-workspace.css">
 <link rel="stylesheet" href="src/nfl-desk.css">
 <link rel="stylesheet" href="src/recommender.css">
+<link rel="stylesheet" href="src/sports-advisor.css">
 <script src="data/team-colors.js"></script>
 <script src="src/sport-themes.js"></script>
 <script src="src/app.js"></script>
@@ -31,7 +37,9 @@
 <script src="src/nfl-desk.js"></script>
 <script src="src/nfl-settlement.js"></script>
 <script src="src/nfl-recommender.js"></script>
+<script src="src/sports-advisor-core.js"></script>
 <script src="src/recommender-ui.js"></script>
+<script src="src/sports-advisor-ui.js"></script>
 <script src="src/originals.js"></script>
 </body>
 </html>
