@@ -1,7 +1,5 @@
-const originalViews={basketball:'sim',nfl:'week'};
+const originalViews={basketball:'sim',nfl:'recommendations'};
 const nflDeskViews=['week','picks','my-picks','performance','today','next'];
-const nflPrimaryViews=[['week','This Week'],['picks','Top Picks'],['my-picks','My Picks'],['performance','Performance']];
-const nflToolViews=[['sim','Weekly simulation (advanced)'],['builder','Build / edit picks'],['saved','Saved pick sets'],['matchup','Matchup Engine'],['ratings','Team Ratings'],['upsets','Upset Alerts'],['news','News & Insights'],['history','Prediction History'],['betting','Compare sportsbooks']];
 const connectedOriginals=new WeakMap();
 const originalBridges=new WeakMap();
 const pendingOriginalViews={basketball:null,nfl:null};
@@ -25,7 +23,7 @@ function statusFor(id,create=true){
 function syncOriginalVisibility(){
   for(const id of Object.keys(originalConfig)){
     const status=statusFor(id,false);if(status)status.hidden=!(active===id&&originalStatus[id]!=='ready'&&originalStatus[id]!=='idle');
-    if(id==='nfl'&&nflDeskViews.includes(originalViews.nfl)&&status)status.hidden=true;
+    if(id==='nfl'&&(nflDeskViews.includes(originalViews.nfl)||['recommendations','betting'].includes(originalViews.nfl))&&status)status.hidden=true;
   }
 }
 function clearReadinessTimeout(id){
@@ -102,12 +100,12 @@ function connectOriginal(id){
     connectedOriginals.set(frame,doc);
     const sync=()=>{
       if(id==='basketball')window.SportTheme?.styleBracket(doc);
-      if(originalViews[id]==='betting'||(id==='nfl'&&nflDeskViews.includes(originalViews.nfl)&&document.getElementById('nfl-desk')?.hidden===false))return;
+      if(originalViews[id]==='recommendations'||originalViews[id]==='betting'||(id==='nfl'&&nflDeskViews.includes(originalViews.nfl)&&document.getElementById('nfl-desk')?.hidden===false))return;
       const c=originalConfig[id];
       for(const [view,selector] of Object.entries(c.map)){
         const button=doc.querySelector(selector);
         if(button?.classList.contains('active')||button?.getAttribute('aria-current')==='page'){
-          if(originalViews[id]!==view&&active===id){originalViews[id]=view;renderOriginal(id);}
+          if(originalViews[id]!==view&&active===id){originalViews[id]=view;if(id==='nfl')window.NFLRecommendations?.syncChild(view);renderOriginal(id);}
           break;
         }
       }
@@ -143,22 +141,25 @@ function ensureOriginalBridge(id){
 }
 function renderOriginal(id){
   const c=originalConfig[id];if(!c)return;
-  const nflDesk=id==='nfl'&&nflDeskViews.includes(originalViews.nfl),focused=document.activeElement?.closest?.('[data-original-view], [data-nfl-tools]'),focusKey=focused?.dataset.originalView,focusTools=focused?.hasAttribute('data-nfl-tools');
-  if(!nflDesk)ensureOriginalBridge(id);
+  const nflDesk=id==='nfl'&&nflDeskViews.includes(originalViews.nfl),focused=document.activeElement?.closest?.('[data-original-view]'),focusKey=focused?.dataset.originalView;
+  const shellView=id==='nfl'&&(nflDesk||['recommendations','betting'].includes(originalViews.nfl));
+  if(!shellView)ensureOriginalBridge(id);
   const heading=document.getElementById('original-heading');if(!heading)return;
-  heading.innerHTML=nflDesk?`<div class="league-top"><div class="league-title"><span>${c.icon}</span><div><p class="eyebrow">YOUR NFL PLAYBOOK</p><h1>${c.name}</h1></div></div><span class="local-pill">WINNER FORECAST DESK</span></div>`:`<div class="league-top"><div class="league-title"><span>${c.icon}</span><div><p class="eyebrow">YOUR ${c.sport.toUpperCase()} PLAYBOOK</p><h1>${c.name}</h1></div></div><span class="local-pill">BROWSER SAVES</span></div><div class="source-bar"><span class="tag">BUNDLED SNAPSHOT</span><span>${originalViews[id]==='betting'?'Public market research · separate from simulation forecasts':c.context}</span>${originalViews[id]==='betting'?'':`<span>· Exported ${c.exported}</span>`}</div>`;
-  const extra=id==='basketball'?[['styles','Style Matchups']]:[['news','News & Insights'],['history','Prediction History']];
   const nav=document.getElementById('original-nav');
-  const primary=id==='nfl'?nflPrimaryViews:[...views,...extra],selected=id==='nfl'?(['today','next'].includes(originalViews.nfl)?'week':['builder','saved'].includes(originalViews.nfl)?'my-picks':originalViews.nfl==='history'?'performance':originalViews.nfl):originalViews[id];
-  if(nav)nav.innerHTML=primary.map(([key,label])=>`<button type="button" data-original-view="${key}" class="${selected===key?'active':''}" ${selected===key?'aria-current="page"':''}>${label}</button>`).join('')+(id==='nfl'?`<label class="nfl-tools-label">Tools <select data-nfl-tools aria-label="NFL Tools"><option value="">Choose a tool…</option>${nflToolViews.map(([key,label])=>`<option value="${key}" ${originalViews.nfl===key?'selected':''}>${label}</option>`).join('')}</select></label>`:'');
-  if(focusKey)nav?.querySelector(`[data-original-view="${focusKey}"]`)?.focus({preventScroll:true});else if(focusTools)nav?.querySelector('[data-nfl-tools]')?.focus({preventScroll:true});
+  heading.hidden=id==='nfl';if(nav)nav.hidden=id==='nfl';
+  if(id==='basketball'){
+    heading.innerHTML=`<div class="league-top"><div class="league-title"><span>${c.icon}</span><div><p class="eyebrow">YOUR ${c.sport.toUpperCase()} PLAYBOOK</p><h1>${c.name}</h1></div></div><span class="local-pill">BROWSER SAVES</span></div><div class="source-bar"><span class="tag">BUNDLED SNAPSHOT</span><span>${originalViews[id]==='betting'?'Public market research · separate from simulation forecasts':c.context}</span>${originalViews[id]==='betting'?'':`<span>· Exported ${c.exported}</span>`}</div>`;
+    if(nav)nav.innerHTML=[...views,['styles','Style Matchups']].map(([key,label])=>`<button type="button" data-original-view="${key}" class="${originalViews[id]===key?'active':''}" ${originalViews[id]===key?'aria-current="page"':''}>${label}</button>`).join('');
+  }
+  if(focusKey)nav?.querySelector(`[data-original-view="${focusKey}"]`)?.focus({preventScroll:true});
   if(id==='nfl'){
-    const frame=frameFor('nfl'),panel=document.getElementById('nfl-desk');if(frame)frame.hidden=nflDesk||active!=='nfl';
+    const frame=frameFor('nfl'),panel=document.getElementById('nfl-desk');if(frame)frame.hidden=shellView||active!=='nfl';
     if(panel){panel.hidden=!nflDesk;if(nflDesk){if(!window.__NFL_DESK_INSTANCE)window.__NFL_DESK_INSTANCE=window.NFLDesk?.mount(panel,{showNavigation:false});window.__NFL_DESK_INSTANCE?.setView?.(originalViews.nfl==='my-picks'?'saved':['today','next'].includes(originalViews.nfl)?'week':originalViews.nfl);if(['today','next'].includes(originalViews.nfl))window.__NFL_DESK_INSTANCE?.setFilter?.(originalViews.nfl);window.__NFL_DESK_INSTANCE?.open();}}
   }else{const panel=document.getElementById('nfl-desk');if(panel)panel.hidden=true;}
-  if(!nflDesk)setOriginalStatus(id,originalStatus[id],originalStatus[id]==='failed'?'The local embedded page could not be loaded.':`Loading ${c.name}…`);syncOriginalVisibility();
+  if(!shellView)setOriginalStatus(id,originalStatus[id],originalStatus[id]==='failed'?'The local embedded page could not be loaded.':`Loading ${c.name}…`);syncOriginalVisibility();
 }
-function requestOriginalView(id,view,explicit=false){
+function requestOriginalView(id,view,explicit=false,routed=false){
+  if(id==='nfl' && !routed && window.NFLRecommendations)return window.NFLRecommendations.navigate(view);
   if(id==='nfl')view=({'this-week':'week','top-picks':'picks'})[view]??view;
   if(id==='nfl'&&nflDeskViews.includes(view)){const betting=document.getElementById('betting-panel');if(betting)betting.hidden=true;originalViews.nfl=view;pendingOriginalViews.nfl=null;renderOriginal(id);if(['today','next'].includes(view))window.__NFL_DESK_INSTANCE?.setFilter?.(view,explicit);return true;}
   if(!originalConfig[id]?.map?.[view])return false;
@@ -172,13 +173,12 @@ function requestOriginalView(id,view,explicit=false){
   return false;
 }
 
-document.addEventListener('change',e=>{if(e.target.matches('[data-nfl-tools]')&&e.target.value){if(e.target.value==='betting'){showBetting('nfl');return;}requestOriginalView('nfl',e.target.value);}});
-document.addEventListener('keydown',e=>{const button=e.target.closest('[data-original-view]');if(active!=='nfl'||!button||!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;const buttons=[...document.querySelectorAll('#original-nav [data-original-view]')],i=buttons.indexOf(button),next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowRight'?1:buttons.length-1))%buttons.length;e.preventDefault();const view=buttons[next].dataset.originalView;requestOriginalView('nfl',view,true);document.querySelector(`#original-nav [data-original-view="${view}"]`)?.focus();});
 document.addEventListener('click',e=>{
   const retry=e.target.closest('[data-original-retry]');
   if(retry){const id=retry.dataset.originalRetry,frame=frameFor(id);if(frame){clearReadinessTimeout(id);frame.dataset.bridgeReady='';frame.removeAttribute('src');setOriginalStatus(id,'loading',`Loading ${originalConfig[id].name}…`);frame.src=`apps/${id}/index.html`;frame.dataset.bridgeReady='true';}return;}
   const b=e.target.closest('[data-original-view]');if(!b||!originalConfig[active])return;
   const id=active,view=b.dataset.originalView;
+  if(id==='nfl'&&window.NFLRecommendations){e.preventDefault();window.NFLRecommendations.navigate(view);return;}
   if(view==='betting'){showBetting(id);return;}
   if(id==='nfl'&&nflDeskViews.includes(view)){requestOriginalView(id,view,true);return;}
   document.getElementById('betting-panel').hidden=true;
@@ -186,6 +186,6 @@ document.addEventListener('click',e=>{
 });
 
 window.addEventListener('resize',()=>{for(const id of Object.keys(originalConfig))frameHeight(id);});
-window.addEventListener('hashchange',()=>navigate(location.hash.slice(1)));
+window.addEventListener('hashchange',()=>navigate(location.hash.slice(1),'restore'));
 window.SportsBuddyOriginals={activateOriginalView,connectOriginal,frameHeight,findControl,requestOriginalView,syncOriginalVisibility,getState:id=>({status:originalStatus[id],view:originalViews[id],pending:pendingOriginalViews[id]})};
-navigate(location.hash.slice(1)||'home');
+navigate(location.hash.slice(1)||'nfl','restore');

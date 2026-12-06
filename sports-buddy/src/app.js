@@ -62,7 +62,36 @@ function validateSave(r){
   return r;
 }
 function safeRows(id){try{return rows(id);}catch{return null;}}
-function navigate(id){$('#betting-panel').hidden=true;if(!['home','basketball','nfl',...Object.keys(leagues)].includes(id))id='home';active=id;$('#home').hidden=id!=='home';$('#originals').hidden=!['basketball','nfl'].includes(id);$('#league').hidden=!leagues[id];document.querySelectorAll('.sports-nav button').forEach(b=>{const selected=b.dataset.sport===id;b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});for(const name of['basketball','nfl']){const frame=$('#'+name+'-frame');frame.hidden=id!==name;const deskIsInitial=name==='nfl'&&typeof originalViews!=='undefined'&&['today','next','week','picks','my-picks','performance'].includes(originalViews.nfl);if(id===name&&!frame.dataset.loaded&&!deskIsInitial){frame.addEventListener('load',()=>connectOriginal(name));frame.src='apps/'+name+'/index.html';frame.dataset.loaded='true';}}if(['basketball','nfl'].includes(id)){renderOriginal(id);if(originalViews[id]==='betting'){renderBetting();}}if(leagues[id]){document.documentElement.style.setProperty('--accent','#e2b758');render();}else document.documentElement.style.setProperty('--accent','#e2b758');history.replaceState(null,'','#'+id);window.SportTheme?.apply(id);window.scrollTo({top:0});}
+function navigate(route,historyMode='push'){
+  const [sport,query='']=String(route||'nfl').split('?');
+  const id=['home','basketball','nfl',...Object.keys(leagues)].includes(sport)?sport:'home';
+  const nfl=window.NFLRecommendations,view=nfl?.normalize(new URLSearchParams(query).get('view'));
+  if(active==='nfl' && id!=='nfl')nfl?.leave();
+  active=id;
+  $('#betting-panel').hidden=true;
+  $('#home').hidden=id!=='home';
+  $('#originals').hidden=!['basketball','nfl'].includes(id);
+  $('#league').hidden=!leagues[id];
+  document.body.classList.toggle('nfl-workspace',id==='nfl');
+  document.querySelectorAll('.sports-nav button').forEach(button=>{
+    const selected=button.dataset.sport===id;
+    button.classList.toggle('active',selected);
+    if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+  });
+  for(const name of ['basketball','nfl']){
+    const frame=$('#'+name+'-frame');frame.hidden=id!==name;
+    if(id===name && name==='basketball' && !frame.dataset.loaded){
+      frame.addEventListener('load',()=>connectOriginal(name));frame.src='apps/'+name+'/index.html';frame.dataset.loaded='true';
+    }
+  }
+  if(id==='nfl'&&nfl)nfl.show(view);
+  else if(['basketball','nfl'].includes(id)){renderOriginal(id);if(originalViews[id]==='betting')renderBetting();}
+  if(leagues[id])render();
+  document.documentElement.style.setProperty('--accent','#e2b758');
+  const hash='#'+id+(id==='nfl'&&nfl?'?view='+view:'');
+  if(location.hash!==hash)history[historyMode==='push'?'pushState':'replaceState'](null,'',hash);
+  window.SportTheme?.apply(id);window.scrollTo({top:0});
+}
 function header(s,cfg,saved){return `<div class="league-top"><div class="league-title"><span>${cfg.icon}</span><div><p class="eyebrow">YOUR ${esc(cfg.sport.toUpperCase())} PLAYBOOK</p><h1>${cfg.name}</h1></div></div><div class="schedule-controls" ${s.view==='betting'?'hidden':''}><label class="field">Schedule date<input id="schedule-date" type="date" value="${s.date}" ${s.loading?'disabled':''}></label><button class="button primary" data-action="refresh" ${s.loading?'disabled':''}>${s.loading?'Loading…':'Load schedule ↻'}</button><button class="button secondary" data-action="snapshot" ${s.loading?'disabled':''}>Bundled slate</button></div></div><div class="source-bar" ${s.view==='betting'?'hidden':''}><span class="tag">${s.reopened?'SAVED FORECASTS':s.origin.toUpperCase()}</span><span>${s.feedDate===s.date?formatDate(s.feedDate):`Showing ${formatDate(s.feedDate)} · selected ${formatDate(s.date)}`}</span><span>· ${s.games.length} ${s.games.length===1?'game':'games'}</span><span>· Retrieved ${esc(new Date(s.fetched).toLocaleString())}</span><a href="https://www.espn.com/${active==='cfb'?'college-football':active}/scoreboard" target="_blank" rel="noopener noreferrer">ESPN scoreboard ↗</a></div>${s.error?`<p class="notice">${esc(s.error)}</p>`:''}${s.view!=='betting'?`<p class="quiet scoring-status">${s.reopened?'Current model data (recalculate to apply)':'Scoring results'} through ${esc(scoringDate(scoring.leagueMeta(cfg.id).dataThrough))} · Schedule and scoring history refresh separately.</p>`:''}<nav class="view-nav" aria-label="${esc(cfg.sport)} views">${views.map(([id,label])=>`<button data-view="${id}" class="${s.view===id?'active':''}" ${s.view===id?'aria-current="page"':''}>${label}${id==='saved'&&saved?.length?' ('+saved.length+')':''}</button>`).join('')}</nav>`;}
 function gameCard(g,s,cfg,builder=false,upset=false){const p=forecast(g,s,cfg),picked=s.picks[g.id],fav=p.homeWin>=.5?'home':'away',dog=fav==='home'?'away':'home';const teamrow=side=>`<div class="team-row">${window.TeamLogos?.markup?.(cfg.id,g[side])??`<span class="team-icon" aria-hidden="true">${esc(g[side].code)}</span>`}<div class="team-name"><strong>${esc(g[side].name)}</strong><small>${esc(g[side].record)}</small></div><div class="score">${g.completed||g.phase==='in'?g[side+'Score']:scoreText(p[side+'Score'],cfg)}<small>${g.completed?'FINAL':g.phase==='in'?'LIVE':pct(p[side+'Win'])+' estimate'}</small></div></div>`;return `<article class="game-card"><div class="game-head"><span>${esc(time(g.date))}</span><span class="tag">${g.custom?'CUSTOM':esc(g.status)}</span></div>${teamrow('away')}${teamrow('home')}${isUpcoming(g)?`<div class="prob-bar" aria-label="${esc(g.home.name)} ${pct(p.homeWin)} estimated win probability"><span style="width:${p.homeWin*100}%"></span></div><div class="game-foot"><span>Expected ${cfg.unit}</span><span>Total ${scoreText(p.homeScore+p.awayScore,cfg)}</span></div>`:`<p class="notice">${g.completed?'Completed game · final result above.':'No pregame picks available for this event.'} New picks are closed.</p>`}${!g.completed?`<p class="forecast-source quiet">${esc(forecastLabel(p))}</p>`:''}${builder&&isUpcoming(g)?`<div class="picks">${['away','home'].map(side=>`<button class="pick ${picked===side?'selected':''}" data-action="pick" data-game="${esc(g.id)}" data-side="${side}" aria-pressed="${picked===side}"><strong>${esc(g[side].name)}</strong><small>${pct(p[side+'Win'])} estimate</small></button>`).join('')}</div>`:''}${picked?`<p class="pick-note">YOUR PICK · ${esc(g[picked].name)}</p>`:upset?`<p class="pick-note">UNDERDOG · ${esc(g[dog].name)} · ${pct(p[dog+'Win'])}</p>`:''}${s.trials[g.id]?`<p class="quiet">1,000 trials · ${s.trials[g.id].away} away / ${s.trials[g.id].home} home wins</p>`:''}<button class="button secondary" data-action="matchup" data-game="${esc(g.id)}">Explore matchup ↗</button>${g.source?` <a class="subtle-link" href="${esc(g.source)}" target="_blank" rel="noopener noreferrer">Game details</a>`:''}${g.custom?` <button class="button secondary delete" data-action="remove-game" data-game="${esc(g.id)}">Remove</button>`:''}</article>`;}
 function modelNote(cfg){

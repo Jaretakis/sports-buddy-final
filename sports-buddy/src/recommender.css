@@ -1,0 +1,65 @@
+/* Hosted NFL research workspace. Rules are scoped away from the bracket and other leagues. */
+.nfl-workspace {background:#f2f7fc;color:#183047;--rec-blue:#1553a3;--rec-line:#cfdfec}
+.nfl-workspace .sports-nav,.nfl-workspace .team-search-shell {display:none}
+.nfl-workspace .top {padding-block:10px}
+.nfl-workspace #originals {display:grid;grid-template-columns:clamp(176px,17vw,232px) minmax(0,1fr);align-items:start;gap:0 24px;max-width:1520px;margin:0 auto;padding:20px clamp(12px,2vw,32px) 45px;box-sizing:border-box;min-height:72vh}
+.nfl-workspace #originals.with-analysis {grid-template-columns:clamp(156px,16vw,232px) minmax(0,1fr) clamp(280px,25vw,336px)}
+.nfl-workspace #originals>[hidden] {display:none!important}
+.nfl-workspace #nfl-sidebar {grid-column:1;grid-row:1 / span 5;background:#fff;border:1px solid var(--rec-line);border-radius:14px;padding:16px 10px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.nfl-sidebar-header {display:flex;align-items:center;justify-content:space-between}#nfl-menu-close {display:none}
+.nfl-sidebar-title {display:block;font-size:17px;color:#183047;padding:4px 12px 16px}
+.nfl-nav-links {display:grid;gap:3px}.nfl-nav-links a {font:600 14px/1.4 Inter,system-ui,sans-serif;color:#385269;text-decoration:none;padding:10px 12px;border-radius:8px}
+.nfl-nav-links a:hover,.nfl-nav-links a[aria-current] {background:#e6f2ff;color:#124887}
+#nfl-sidebar details {margin-top:12px;border-top:1px solid var(--rec-line);padding-top:12px}
+#nfl-sidebar summary {padding:7px 10px;font-size:13px;font-weight:650;cursor:pointer}
+.nfl-workspace #originals>:is(#nfl-recommendations,#betting-panel,#nfl-desk,#nfl-frame,.original-frame-status){grid-column:2;min-width:0;width:100%;max-width:100%;box-sizing:border-box}
+.nfl-workspace #originals #nfl-desk,.nfl-workspace #originals #betting-panel{padding:16px}
+.nfl-workspace #betting-panel .research-nav {display:none}
+#nfl-recommendations,#nfl-analysis,#nfl-sidebar {font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#183047}
+#nfl-recommendations {padding:10px 0;overflow-wrap:anywhere}
+#nfl-recommendations h1 {font-size:clamp(1.9rem,3vw,2.8rem);line-height:1.08;letter-spacing:-.045em;margin:0}
+.rec-heading p,.rec-card p,.rec-empty p,.rec-note,#rec-status,#nfl-analysis p {line-height:1.5;color:#415d73}
+.rec-heading p {margin:8px 0 20px}
+.rec-controls {display:flex;align-items:end;gap:10px;flex-wrap:wrap;padding:14px;background:white;border:1px solid var(--rec-line);border-radius:12px}
+.rec-controls label {display:grid;gap:5px;flex:1 1 130px;min-width:0;font-size:12px;font-weight:650}
+.rec-controls :is(input,select) {box-sizing:border-box;width:100%;min-width:0;border:1px solid #afc8dc;background:white;color:#183047;padding:9px 10px;border-radius:7px;font:inherit;font-size:14px}
+.nfl-workspace .button.primary,#nfl-menu-toggle {background:#1553a3;color:white;border-radius:8px;font-weight:650}
+.nfl-workspace button:disabled {opacity:.65}
+#rec-status,.rec-note,.rec-context,.rec-card p,.rec-coverage li {font-size:12px}
+#rec-status {min-height:1.5em;margin:10px 0 22px}
+.rec-section-heading,.rec-panel-heading,.rec-card-heading {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rec-section-heading {flex-wrap:wrap;margin-bottom:10px}.rec-section-heading h2,.rec-panel-heading h2 {font-size:19px;margin:0;letter-spacing:-.025em}
+.rec-section-heading span {font-size:12px;color:#486780}
+.rec-cards {display:grid;gap:12px}
+.rec-empty,.rec-card,.rec-coverage,#nfl-analysis {box-sizing:border-box;border:1px solid var(--rec-line);border-radius:12px;background:white;padding:18px}
+.rec-empty {border-left:4px solid #89b3d9}
+.rec-empty h3,.rec-card h3,.rec-coverage h3,#nfl-analysis h3 {margin:0;font-size:16px}
+.rec-empty p,.rec-card p {margin:5px 0 10px}
+.rec-card-heading {justify-content:start}.rec-card-heading div {flex:1}.rec-price {color:#1553a3;font-size:1.15rem}
+.rec-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:12px 0}
+.rec-metrics div {background:#eff6fc;border-radius:6px;padding:8px}
+.rec-metrics dt {font-size:11px;color:#456078}.rec-metrics dd {margin:3px 0 0;font-variant-numeric:tabular-nums;font-weight:700}
+.rec-coverage {background:#f8fbfe;margin-top:12px;padding:14px}.rec-coverage ul {margin:6px 0 0;padding-left:18px}
+.rec-note {margin:16px 0}
+#nfl-analysis {grid-column:3;grid-row:1 / span 5;position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 5px 22px #1735520d;overflow-wrap:anywhere}
+.rec-panel-heading {padding-bottom:12px;border-bottom:1px solid var(--rec-line)}
+.rec-panel-heading button,#nfl-menu-toggle {border:1px solid #adcade;border-radius:7px;padding:8px 12px;font:600 13px Inter,system-ui;cursor:pointer}
+.rec-panel-heading button {background:#f2f7fc;color:#174c81}
+#nfl-analysis-body p {font-size:13px}#nfl-analysis-body summary {font-size:14px;font-weight:650;cursor:pointer}
+.rec-verdict,.rec-agent {margin:14px 0;padding:12px;border-radius:8px;background:#eaf4ff}.rec-verdict p,.rec-agent p {margin:5px 0}
+#nfl-analysis a {color:#1553a3}.nfl-workspace :focus-visible {outline:3px solid #1476bc;outline-offset:2px}
+.nfl-workspace #nfl-menu-toggle {display:none}
+@media(max-width:1000px) and (min-width:761px){
+ .nfl-workspace #originals.with-analysis {grid-template-columns:156px minmax(0,1fr) 265px;gap:12px}
+}
+@media(max-width:760px){
+ .nfl-workspace #originals,.nfl-workspace #originals.with-analysis {display:block;padding:12px;min-width:0}
+ .nfl-workspace #nfl-menu-toggle {display:inline-flex;margin:0 0 10px}
+ #nfl-menu-close {display:block;background:#edf5ff;border-radius:7px;padding:8px 12px;color:#174c81}
+ .nfl-workspace #nfl-sidebar:not(.is-open) {display:none}
+ .nfl-workspace #nfl-sidebar.is-open {position:fixed;z-index:21;top:0;bottom:0;left:0;width:min(84vw,300px);max-height:100dvh;box-sizing:border-box;border-radius:0;box-shadow:0 0 0 100vmax #102b4355}
+ .nfl-workspace #nfl-analysis {position:fixed;z-index:22;inset:0;border:0;border-radius:0;width:100%;height:100dvh;max-height:none;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ .rec-heading p {margin-bottom:12px}.rec-controls label {flex-basis:140px}
+ .nfl-workspace #originals #betting-panel {padding:6px;overflow-x:auto}
+ .nfl-workspace .sports-host-account,.nfl-workspace .top {max-width:100%;box-sizing:border-box}
+}

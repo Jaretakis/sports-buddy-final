@@ -2,18 +2,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {JSDOM} from 'jsdom';
+import {createShell} from './helpers.mjs';
 
 const base=new URL('../',import.meta.url);
 const read=path=>readFile(new URL(path,base),'utf8');
 const real=JSON.parse(await read('apps/nfl/data/winner-data.json'));
-const history=JSON.parse(await read('apps/nfl/data/winner-history.json'));
+const archive=JSON.parse(await read('apps/nfl/data/winner-history.json'));
 const deskSource=await read('src/nfl-desk.js');
-const originalsSource=await read('src/originals.js');
 const clockStart=Date.parse('2026-11-17T12:00:00Z');
+const history={...archive,forecasts:archive.forecasts.filter(r=>Date.parse(r.knownAt)<=clockStart)};
 const flush=()=>new Promise(resolve=>setTimeout(resolve,0));
 function fixture(){
  const data=structuredClone(real);
  data.meta={...data.meta,generatedAt:'2026-11-17T10:00:00Z',sourceFetchedAt:'2026-11-17T09:55:00Z',dataThrough:'2026-11-16'};
+ // The synthetic November forecast cannot include December monitoring results.
+ Object.assign(data.evaluation.prospectiveMonitor,{state:'insufficient',completed:0,decisive:0,ties:0,brier:null,logLoss:null,periodStart:null,dataThrough:null});
  data.games=[{id:'fixture',home:'GB',away:'CAR',kickoff:'2026-11-19T20:00:00Z',state:'pre',homeWin:.594,awayWin:.396,tie:.01,homeScore:null,awayScore:null,projectedHomeScore:26,projectedAwayScore:21,inputs:{homeGames:8,awayGames:8,homeOffense:28,awayOffense:21}}];
  return data;
 }
@@ -154,18 +157,17 @@ test('bookmaker navigation rechecks time and permits only trusted validated dest
 });
 
 async function host(){
- const dom=new JSDOM('<div id="original-heading"></div><nav id="original-nav"></nav><div id="nfl-desk"></div><div id="betting-panel"></div><iframe id="nfl-frame"></iframe><iframe id="basketball-frame"></iframe>',{url:'https://sports-buddy.test/#nfl',runScripts:'outside-only'}),{window}=dom;
- window.scrollTo=()=>{};window.NFLDesk={mount(){return {open(){},setView(){},setFilter(){}};}};
- window.eval(`let active='nfl';const views=[['sim','Simulation'],['builder','Build My Picks'],['matchup','Matchup Engine'],['ratings','Team Ratings'],['upsets','Upset Alerts'],['saved','My Saved Picks'],['betting','Betting Desk']];function navigate(){}function showBetting(){};${originalsSource};renderOriginal('nfl');window.goSport=id=>{active=id;renderOriginal(id)};`);
- return {window,close(){window.close();}};
+ const {window,api}=await createShell({includeOriginals:true});
+ return {window,api,close(){window.close();}};
 }
-test('host has four NFL primary tabs, secondary tools, old tool aliases and unchanged basketball navigation',async()=>{
+test('host exposes direct NFL navigation, advanced tools, legacy aliases and basketball navigation',async()=>{
  const h=await host();try{
-  const nav=h.window.document.querySelector('#original-nav');assert.deepEqual([...nav.querySelectorAll('[data-original-view]')].map(x=>x.textContent),['This Week','Top Picks','My Picks','Performance']);
-  assert.ok(nav.querySelector('select[aria-label="NFL Tools"]'));
+  const nav=h.window.document.querySelector('#original-nav'),sidebar=h.window.document.querySelector('#nfl-sidebar');
+  assert.deepEqual([...sidebar.querySelectorAll(':scope > .nfl-nav-links [data-nfl-route]')].map(x=>x.textContent),['Recommendations','Games','Market Board','My Picks','Performance','News']);
+  assert.ok(sidebar.querySelector('details [data-nfl-route="sim"]'));
   const frame=h.window.document.querySelector('#nfl-frame');frame.dataset.loaded='true';frame.contentWindow.scrollTo=()=>{};const child=frame.contentDocument;child.body.innerHTML='<button data-tab="sim">Simulation</button>';
   let opened=false;child.querySelector('button').onclick=()=>{opened=true;};assert.equal(h.window.SportsBuddyOriginals.requestOriginalView('nfl','sim'),true);assert.equal(opened,true);
-  h.window.goSport('basketball');assert.deepEqual([...nav.querySelectorAll('[data-original-view]')].map(x=>x.textContent),['Simulation','Build My Picks','Matchup Engine','Team Ratings','Upset Alerts','My Saved Picks','Betting Desk','Style Matchups']);
+  h.api.navigate('basketball');assert.deepEqual([...nav.querySelectorAll('[data-original-view]')].map(x=>x.textContent),['Simulation','Build My Picks','Matchup Engine','Team Ratings','Upset Alerts','Saved Picks','Betting Desk','Style Matchups']);
  }finally{h.close();}
 });
 
@@ -208,9 +210,14 @@ test('guided destinations hide unrelated legacy controls and historical banners 
 });
 
 // jsdom has no layout viewport; apply the stylesheet's matching narrow media rules before computed-style assertions.
-async function narrowStyles(window,width){const style=window.document.createElement('style');style.textContent=await read('src/nfl-desk.css');window.document.head.append(style);const matched=[...style.sheet.cssRules].filter(rule=>rule.conditionText&&/max-width:\s*(\d+)px/.test(rule.conditionText)&&width<=Number(rule.conditionText.match(/max-width:\s*(\d+)px/)[1]));const active=window.document.createElement('style');active.textContent=matched.map(rule=>[...rule.cssRules].map(child=>child.cssText).join('\n')).join('\n');window.document.head.append(active);}
+async function narrowStyles(window,width,file="src/nfl-desk.css"){const style=window.document.createElement('style');style.textContent=await read(file);window.document.head.append(style);const matched=[...style.sheet.cssRules].filter(rule=>rule.conditionText&&/max-width:\s*(\d+)px/.test(rule.conditionText)&&width<=Number(rule.conditionText.match(/max-width:\s*(\d+)px/)[1]));const active=window.document.createElement('style');active.textContent=matched.map(rule=>[...rule.cssRules].map(child=>child.cssText).join('\n')).join('\n');window.document.head.append(active);}
 
-test('narrow NFL host and standalone navigation use a two-column grid without changing basketball navigation',async()=>{
- const h=await host();try{await narrowStyles(h.window,390);const nav=h.window.document.querySelector('#original-nav');assert.equal(h.window.getComputedStyle(nav).display,'grid');assert.equal(h.window.getComputedStyle(nav).gridTemplateColumns,'repeat(2,minmax(0,1fr))');h.window.goSport('basketball');assert.notEqual(h.window.getComputedStyle(nav).display,'grid');}finally{h.close();}
+test('narrow NFL host opens a drawer while standalone keeps its two-column grid',async()=>{
+ const h=await host();try{
+   await narrowStyles(h.window,390,'src/recommender.css');const doc=h.window.document,nav=doc.querySelector('#nfl-sidebar'),toggle=doc.querySelector('#nfl-menu-toggle');
+   assert.equal(h.window.getComputedStyle(nav).display,'none');toggle.click();assert.equal(toggle.getAttribute('aria-expanded'),'true');assert.notEqual(h.window.getComputedStyle(nav).display,'none');
+   doc.dispatchEvent(new h.window.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));assert.equal(toggle.getAttribute('aria-expanded'),'false');assert.equal(doc.activeElement,toggle);
+   h.api.navigate('basketball');assert.equal(nav.hidden,true);assert.equal(doc.querySelector('#original-nav').hidden,false);
+ }finally{h.close();}
  const h2=await standalone();try{await narrowStyles(h2.window,390);const nav=h2.window.document.querySelector('nav.nfl-primary');assert.equal(h2.window.getComputedStyle(nav).display,'grid');assert.equal(h2.window.getComputedStyle(nav).gridTemplateColumns,'repeat(2,minmax(0,1fr))');}finally{h2.close();}
 });

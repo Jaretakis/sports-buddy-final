@@ -193,9 +193,10 @@ function mount(container,options={}){
  function onVisibility(){if(!root.document.hidden)render();}
  function onKey(e){const item=e.target.closest('[data-nfl-view]');if(!item||!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();const ids=['week','picks','saved','performance'],i=ids.indexOf(item.dataset.nflView),next=e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowRight'?1:3))%4;setView(ids[next]);container.querySelector(`[data-nfl-view="${ids[next]}"]`)?.focus();}
  root.document.addEventListener('visibilitychange',onVisibility);container.addEventListener('keydown',onKey);
- function dispose(){disposed=true;if(clockTimer!==null)root.clearInterval(clockTimer);root.document.removeEventListener('visibilitychange',onVisibility);container.removeEventListener('click',handleClick);container.removeEventListener('input',handleInput);container.removeEventListener('keydown',onKey);root.removeEventListener('pagehide',dispose);}
+ function pause(){if(clockTimer!==null)root.clearInterval(clockTimer);clockTimer=null;}
+ function dispose(){disposed=true;pause();root.document.removeEventListener('visibilitychange',onVisibility);container.removeEventListener('click',handleClick);container.removeEventListener('input',handleInput);container.removeEventListener('keydown',onKey);root.removeEventListener('pagehide',dispose);}
  root.addEventListener('pagehide',dispose);
- return {state,open,loadArtifacts,loadOdds,render,setFilter,setView,dispose};
+ return {state,open,loadArtifacts,loadOdds,render,setFilter,setView,pause,dispose};
 }
 const api={mount,open:()=>root.__NFL_DESK_INSTANCE?.open(),groupGames,upcomingWeek,marketComparison,track,grade,validateArtifacts,evaluationView,oddsEnabled,TRACKING_KEY};
 root.NFLDesk=api;

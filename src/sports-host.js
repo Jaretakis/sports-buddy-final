@@ -14,7 +14,7 @@ const getSession=async()=>{
 };
 const transport=createHostedOddsClient({baseUrl:import.meta.env.VITE_API_BASE_URL,getSession});
 const host=window.SPORTS_BUDDY_HOST;
-host.requestOdds=transport.requestOdds;host.ready=true;
+host.requestOdds=transport.requestOdds;host.requestNFLAnalysis=transport.requestNFLAnalysis;host.ready=true;
 const bar=document.createElement('aside');bar.className='sports-host-account';
 bar.style.cssText='display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:12px 4%;background:white;border-bottom:1px solid #c9d7e2;font:13px/1.5 system-ui;color:#183047';
 bar.innerHTML='<a href="/" style="color:#1656a7;font-weight:700">← Bracket Buddy &amp; cloud brackets</a><span data-sports-account role="status">Checking Google account…</span><a href="/login" style="color:#1656a7" data-sports-login>Sign in with Google</a><span>Sports saves stay in this browser.</span>';

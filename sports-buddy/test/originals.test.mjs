@@ -27,11 +27,12 @@ test('a sidebar request waits for a child control that has not rendered yet',()=
   window.close();child.window.close();
 });
 
-test('cold #nfl opens This Week without loading the iframe or showing its stale header',()=>{
+test('Games opens the existing week desk without loading the iframe or showing its stale header',()=>{
   const {window,frame}=harness(),panel=window.document.getElementById('nfl-desk');
+  window.SportsBuddyOriginals.requestOriginalView('nfl','week');
   assert.equal(panel.hidden,false);assert.equal(panel.dataset.open,'true');assert.equal(panel.dataset.view,'week');
   assert.equal(frame.hidden,true);assert.equal(frame.hasAttribute('src'),false);
-  assert.match(window.document.getElementById('original-nav').textContent,/This Week/);
+  assert.equal(window.document.getElementById('original-nav').hidden,true);
   assert.doesNotMatch(window.document.getElementById('original-nav').textContent,/Next games/);
   assert.doesNotMatch(window.document.getElementById('original-heading').textContent,/BUNDLED SNAPSHOT|Oct 25/);
   assert.equal(window.document.querySelector('.original-frame-status'),null);
@@ -40,6 +41,7 @@ test('cold #nfl opens This Week without loading the iframe or showing its stale 
 
 test('child tab mutations sync the parent view and failures are visible',async()=>{
   const {window,child,api}=harness();
+  api.requestOriginalView('nfl','sim');
   window.document.getElementById('nfl-desk').hidden=true;
   const sim=child.window.document.createElement('button');sim.dataset.tab='sim';sim.className='active';child.window.document.body.append(sim);
   api.connectOriginal('nfl');

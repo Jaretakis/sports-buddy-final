@@ -26,12 +26,16 @@ test('published prospective monitor is visible and malformed nested values fail 
   }
 });
 
-test('matchup includes Compare prices navigation without loading odds',async()=>{
-  const dom=new JSDOM('<div id="desk"></div>',{url:'https://example.test/'}),win=dom.window;win.Date=Date;win.SPORTS_BUDDY_DATA={teamCatalog:[]};
-  vm.runInContext(source,vm.createContext({window:win,Date,structuredClone,console}));
-  const data=structuredClone(realData);data.games=[{...game('future',new Date(Date.now()+86400000).toISOString()),homeScore:null,awayScore:null}];
-  let requests=0;const instance=win.NFLDesk.mount(win.document.querySelector('#desk'),{fetch:async()=>({ok:true,json:async()=>requests++===0?data:realHistory})});instance.open();await new Promise(resolve=>setTimeout(resolve,0));
-  const link=win.document.querySelector('[data-original-view="betting"]');assert.equal(link?.textContent,'Compare prices');link.click();assert.equal(requests,2);dom.window.close();
+test('matchup includes Compare prices navigation without loading odds',async t=>{
+  const dom=new JSDOM('<div id="desk"></div>',{url:'https://example.test/'}),win=dom.window;
+  const clock=Date.parse('2026-12-08T12:00:00Z');
+  class FixtureDate extends Date {constructor(...args){super(...(args.length?args:[clock]));}static now(){return clock;}}
+  win.Date=FixtureDate;win.SPORTS_BUDDY_DATA={teamCatalog:[]};
+  vm.runInContext(source,vm.createContext({window:win,Date:FixtureDate,structuredClone,console}));
+  const data=structuredClone(realData);data.games=[{...game('future','2026-12-09T18:00:00Z'),homeScore:null,awayScore:null}];
+  let requests=0;const instance=win.NFLDesk.mount(win.document.querySelector('#desk'),{timeZone:'UTC',fetch:async()=>({ok:true,json:async()=>requests++===0?data:realHistory})});
+  t.after(()=>{instance.dispose();win.close();});instance.open();await new Promise(resolve=>setTimeout(resolve,0));
+  const link=win.document.querySelector('[data-original-view="betting"]');assert.equal(link?.textContent,'Compare prices');link.click();assert.equal(requests,2);
 });
 
 test('groups only local-date games into Today and the nearest future date into Next', () => {
@@ -175,16 +179,17 @@ test('live or cancelled scores are not graded as completed results', () => {
   assert.equal(desk().grade([record],[{...actual,state:'cancelled'}]).completed,0);
 });
 
-test('desk renders separate provider update and retrieval times and keeps Today/Next date controls', async()=>{
+test('desk renders separate provider update and retrieval times and keeps Today/Next date controls', async t=>{
   const ddom=new JSDOM('<div id="desk"></div>',{url:'https://example.test/'}),win=ddom.window;
-  // Keep the fixture game upcoming, independent of the date CI runs.
-  const clock=Math.max(Date.parse('2026-10-30T00:00:00Z'),Date.parse(realData.meta.generatedAt)+1000);
+  // Tuesday and Wednesday fall within the same forecast week.
+  const clock=Date.parse('2026-12-08T12:00:00Z');
   const kickoff=new Date(clock+86400000).toISOString();
   class TestDate extends Date { constructor(...args){super(...(args.length?args:[clock]));} static now(){return clock;} }
   win.Date=TestDate;win.SPORTS_BUDDY_DATA={teamCatalog:[]};
   const context={window:win,Date:TestDate,structuredClone,console};vm.createContext(context);vm.runInContext(source,context);
   const data=structuredClone(realData),history=structuredClone(realHistory);data.games=[{...game('fixture',kickoff),homeScore:null,awayScore:null}];
   const instance=win.NFLDesk.mount(win.document.querySelector('#desk'),{timeZone:'UTC',fetch:async()=>({ok:true,json:async()=>fetchCount++===0?data:history})});
+  t.after(()=>{instance.dispose();ddom.window.close();});
   let fetchCount=0;instance.open();await new Promise(resolve=>setTimeout(resolve,0));
   const container=win.document.querySelector('#desk');
   assert.equal(container.querySelectorAll('[data-nfl-filter="today"]').length,1);
@@ -194,7 +199,6 @@ test('desk renders separate provider update and retrieval times and keeps Today/
   assert.match(container.textContent,/Provider updated/);assert.match(container.textContent,/Retrieved/);
   container.querySelector('[data-nfl-filter="today"]').click();assert.equal(instance.state.filter,'today');
   container.querySelector('[data-nfl-filter="next"]').click();assert.equal(instance.state.filter,'next');
-  ddom.window.close();
 });
 
 test('published evaluation view includes candidate calibration bins and score-model MAE with denominators',()=>{

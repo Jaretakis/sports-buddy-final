@@ -4,22 +4,22 @@ import {readFile} from 'node:fs/promises';
 import {createShell} from './helpers.mjs';
 
 test('Compare prices and This Week navigation show one NFL workspace without fetching odds', async t => {
-  const {window,api}=await createShell({includeOriginals:true});t.after(()=>window.close());
+  const {window,api}=await createShell({includeOriginals:true,url:'https://sports-buddy.test/#home'});t.after(()=>window.close());
   const data=JSON.parse(await readFile(new URL('../apps/nfl/data/winner-data.json',import.meta.url)));
   const history=JSON.parse(await readFile(new URL('../apps/nfl/data/winner-history.json',import.meta.url)));
   data.games=[{...data.games.find(g=>g.homeScore===null),kickoff:new Date(Date.now()+86400000).toISOString()}];
   const requests=[];window.fetch=async url=>{requests.push(String(url));return {ok:true,json:async()=>String(url).includes('winner-data')?data:history};};
-  api.navigate('nfl');await new Promise(resolve=>setTimeout(resolve,0));
+  api.navigate('nfl?view=games');await new Promise(resolve=>setTimeout(resolve,0));
   const desk=window.document.getElementById('nfl-desk'),betting=window.document.getElementById('betting-panel');
-  assert.equal(window.document.querySelectorAll('#original-nav button[data-original-view]').length,4);assert.equal(desk.querySelectorAll('[data-nfl-view]').length,0);
+  assert.ok(window.document.querySelector('#nfl-sidebar [data-nfl-route="games"][aria-current="page"]'));assert.equal(desk.querySelectorAll('[data-nfl-view]').length,0);
   desk.querySelector('[data-nfl-filter="next"]').click();
   const compare=desk.querySelector('[data-original-view="betting"]');assert.ok(compare);compare.click();
   assert.equal(desk.hidden,true);assert.equal(betting.hidden,false);
-  window.document.querySelector('#original-nav [data-original-view="week"]').click();
+  window.document.querySelector('#nfl-sidebar [data-nfl-route="games"]').click();
   assert.equal(desk.hidden,false);assert.equal(betting.hidden,true);
   desk.querySelector('[data-nfl-filter="next"]').click();
   assert.equal(desk.hidden,false);assert.equal(betting.hidden,true);
-  assert.equal(requests.length,2);assert.ok(requests.every(url=>url.includes('winner-')));
+  assert.ok(requests.length >= 2);assert.ok(requests.every(url=>/apps\/nfl\/data\/(winner-data|winner-history|news-insights)\.json$/.test(url)));
 });
 
 test('a completed odds refresh does not reopen Betting Desk after switching views', async t => {

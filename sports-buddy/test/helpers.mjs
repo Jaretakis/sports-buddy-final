@@ -3,18 +3,19 @@ import {JSDOM} from 'jsdom';
 
 const root = new URL('..', import.meta.url);
 
-export async function createShell({includeOriginals=false}={}) {
+export async function createShell({includeOriginals=false,url="https://sports-buddy.test/",setup}={}) {
   const html = await readFile(new URL('index.html', root), 'utf8');
-  const dom = new JSDOM(html, {url: 'https://sports-buddy.test/', runScripts: 'outside-only'});
+  const dom = new JSDOM(html, {url, runScripts: 'outside-only'});
   const {window} = dom;
   window.scrollTo = () => {};
   window.HTMLDialogElement.prototype.showModal ??= function showModal() { this.open = true; };
 
+  setup?.(window);
   const scripts = [];
   for (const file of ['data/sports-data.js', 'data/team-logos.js', 'data/scoring-data.js', 'src/score-core.js', 'src/market-core.js', 'src/team-logos.js', 'src/market-ui.js', 'data/team-colors.js', 'src/sport-themes.js', 'src/app.js']) {
     scripts.push(await readFile(new URL(file, root), 'utf8'));
   }
-  if(includeOriginals)for(const file of ['src/nfl-picks.js','src/nfl-desk.js','src/originals.js'])scripts.push(await readFile(new URL(file,root),'utf8'));
+  if(includeOriginals)for(const file of ['src/nfl-picks.js','src/nfl-desk.js','src/nfl-settlement.js','src/nfl-recommender.js','src/recommender-ui.js','src/originals.js'])scripts.push(await readFile(new URL(file,root),'utf8'));
   scripts.push(`${includeOriginals?'':'const originalConfig={};const originalViews={};'}window.__shell = {
     getBetting, showBetting, refreshBetting,
     getState, parseFeed, forecast: (id,game) => forecast(game,getState(id),leagues[id]), scoring,
