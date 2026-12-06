@@ -134,3 +134,13 @@ body:has(#sports-workspace) .team-search-shell {background:var(--advisor-surface
   #sport-workspace-nav strong {display:none}
   #sports-analysis {position:fixed;inset:0;max-height:100dvh;z-index:23;border-radius:0;padding-bottom:max(13px,env(safe-area-inset-bottom))}
 }
+
+/* Override the retained light-theme page surface without recoloring legacy cards. */
+html:has(#sports-workspace),body:has(#sports-workspace){background:#151516!important;background-image:none!important}
+body:has(#sports-workspace) .team-search-shell{background:#212123!important;color:#f8f7f9!important}
+body:has(#sports-workspace) .team-search-shell label{color:#f8f7f9!important}
+body:has(#sports-workspace) .footer{color:#c4c0c8!important;border-color:#424246}
+body:has(#sports-workspace) .brand,body:has(#sports-workspace) .brand small{color:#f8f7f9!important}
+#sports-workspace .league-title h1,#sports-workspace .league-top>.league-title{color:#f8f7f9!important}
+#sports-workspace #nfl-recommendations .rec-controls :is(select,input){background:#151516!important;color:#f8f7f9!important}
+#sports-workspace #rec-load{background:#c32335!important;color:#fff!important}
