@@ -22,8 +22,11 @@ test('hosted build copies and wires the real shared team-logo assets',async t=>{
   const root=path.resolve(new URL('../sports-buddy',import.meta.url).pathname),directory=await mkdtemp(path.join(os.tmpdir(),'sports-real-package-'));
   t.after(()=>rm(directory,{recursive:true,force:true}));
   await packageSports({sourceRoot:root,outputRoot:directory,hostScript:'/assets/sports-host-test.js'});
-  const target=path.join(directory,'sports'),home=await readFile(path.join(target,'index.html'),'utf8'),nfl=await readFile(path.join(target,'apps/nfl/index.html'),'utf8');
-  assert.match(home,/src="data\/team-logos\.js"/);assert.match(home,/src="src\/team-logos\.js"/);
+  const target=path.join(directory,'sports'),home=await readFile(path.join(directory,'index.html'),'utf8'),nfl=await readFile(path.join(target,'apps/nfl/index.html'),'utf8');
+  assert.match(home,/<title>Sports Buddy/);
+  for(const sport of ['basketball','nfl','nhl','mlb','cfb'])assert.ok(home.includes('data-sport="'+sport+'"'));
+  assert.equal(await readFile(path.join(target,'index.html'),'utf8'),home);
+  assert.match(home,/src="\/sports\/data\/team-logos\.js"/);assert.match(home,/src="\/sports\/src\/team-logos\.js"/);
   assert.match(nfl,/src="\.\.\/\.\.\/data\/team-logos\.js"/);assert.match(nfl,/src="\.\.\/\.\.\/src\/team-logos\.js"/);
   const packed=await readFile(path.join(target,'data/team-logos.js'),'utf8'),helper=await readFile(path.join(target,'src/team-logos.js'),'utf8');
   assert.match(packed,/a\.espncdn\.com\/i\/teamlogos\/nfl/);assert.match(packed,/a\.espncdn\.com\/i\/teamlogos\/nhl/);assert.match(packed,/a\.espncdn\.com\/i\/teamlogos\/mlb/);

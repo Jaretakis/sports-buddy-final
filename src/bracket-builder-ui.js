@@ -74,11 +74,17 @@ export function mountBracketBuilder({root,probability,bracketApp,save}){
     catch(error){status.textContent=error.message;}
   };
   function reset(){builder.clear();savedId=null;savedTitle='';savedModel=null;round=0;region='East';revision++;title.value='';status.textContent='';render();}
+  function loadDraft(value,saved=null){
+    const record=parseBracket(value);
+    builder.import(record.snapshot);savedId=saved;savedTitle=saved?record.title:'';savedModel=record.model;
+    title.value=record.title;round=0;region='East';revision++;
+    status.textContent=saved?'Your saved picks are ready to edit. Complete all 63 winners before saving changes.':'Your bracket is ready to edit.';
+    render();document.getElementById('builderTab')?.click();
+  }
   function editSaved(value){
     if(busy)throw Error('Wait for your bracket to finish saving before editing another.');
     if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value?.id??''))throw Error('This saved bracket cannot be edited.');
-    const record=parseBracket(value);builder.import(record.snapshot);savedId=value.id;savedTitle=record.title;savedModel=record.model;title.value=record.title;round=0;region='East';revision++;
-    status.textContent='Your saved picks are ready to edit. Complete all 63 winners before saving changes.';render();document.getElementById('builderTab')?.click();
+    loadDraft(value,value.id);
   }
   root.querySelector('[data-clear]').onclick=reset;
   title.oninput=()=>{revision++;};
@@ -92,5 +98,5 @@ export function mountBracketBuilder({root,probability,bracketApp,save}){
   }
   root.querySelector('[data-save-custom]').onclick=()=>saveBracket();
   root.querySelector('[data-save-copy]').onclick=()=>saveBracket(true);
-  render();return {reset,editSaved,version:()=>revision,draft:()=>builder.grade().completed===63?record():null,cleanup(){disposed=true;revision++;root.replaceChildren();}};
+  render();return {reset,editSaved,restoreDraft:loadDraft,version:()=>revision,draft:()=>builder.grade().completed===63?record():null,cleanup(){disposed=true;revision++;root.replaceChildren();}};
 }

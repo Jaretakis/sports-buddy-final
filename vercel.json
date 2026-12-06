@@ -3,9 +3,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/sports", "destination": "/sports/index.html" },
-    { "source": "/sports/", "destination": "/sports/index.html" },
+    { "source": "/sports", "destination": "/index.html" },
+    { "source": "/sports/", "destination": "/index.html" },
     { "source": "/login", "destination": "/index.html" },
+    { "source": "/basketball", "destination": "/basketball/index.html" },
+    { "source": "/basketball/", "destination": "/basketball/index.html" },
     { "source": "/auth/callback", "destination": "/index.html" }
   ],
   "git": { "deploymentEnabled": false }

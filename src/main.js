@@ -5,7 +5,16 @@ import {mountBracketBuilder} from './bracket-builder-ui.js';
 import './bracket-builder.css';
 import './private-brackets.css';
 import './app-ui.css';
-const accountReady=startGoogleLogin(import.meta.env);
+const embedded=document.documentElement.hasAttribute('data-sports-buddy-embed');
+let shellHost;
+if(embedded){
+  if(window.parent===window)location.replace('/#basketball');
+  else{
+    try{shellHost=window.parent.SPORTS_BUDDY_HOST;}catch{/* Only the same-origin shell supplies an account. */}
+  }
+}
+const openAccount=()=>embedded?shellHost?.openAccount():document.querySelector('.bb-account-link')?.click();
+const accountReady=embedded?(shellHost?.accountReady??Promise.resolve({auth:null})):startGoogleLogin(import.meta.env);
 const root=document.getElementById('savedBracketPanel');
 const baseUrl=import.meta.env.VITE_API_BASE_URL;
 let privateApi=null;
@@ -36,15 +45,20 @@ if(root){
   const login=root.querySelector('[data-login]');
   login.onsubmit=event=>event.preventDefault();
   login.hidden=true;
-  root.querySelector('[data-sign-in]')?.addEventListener('click',()=>document.querySelector('.bb-account-link')?.click());
+  root.querySelector('[data-sign-in]')?.addEventListener('click',openAccount);
   if(!baseUrl){
     status.textContent='Saved brackets will be available when the backend is configured. You can still use every simulator tool.';
   }
   accountReady.then(({auth})=>{
+    const draft=shellHost?.takeBracketDraft();
+    if(draft){
+      window.bracketApp.restore(draft.record);
+      if(draft.editing)builder?.restoreDraft(draft.record);
+    }
     if(!auth){status.textContent='Google sign-in is being connected. You can still run the simulator.';return;}
     if(!baseUrl)return;
     privateApi=createPrivateApi(baseUrl,()=>auth.getSession());
-    mountPrivateBrackets({root,auth,api:privateApi,bracketApp:window.bracketApp,editor:builder});
+    mountPrivateBrackets({root,auth,api:privateApi,bracketApp:window.bracketApp,editor:builder,openAccount});
     void auth.getSession().then(session=>{
       let previous=session?.user?.id;
       auth.onChange(next=>{const current=next?.user?.id;if(previous&&previous!==current){builder?.reset();window.bracketApp.reset();}previous=current;});

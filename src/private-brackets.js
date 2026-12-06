@@ -17,7 +17,8 @@ function updatedLabel(value){
   return `Updated ${date.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})}`;
 }
 
-export function mountPrivateBrackets({root,auth,api,bracketApp,editor,document=root.ownerDocument}){
+export function mountPrivateBrackets({root,auth,api,bracketApp,editor,document=root.ownerDocument,
+  openAccount=()=>document.querySelector('.bb-account-link')?.click()}){
   if('open' in root)root.open=true;
   root.innerHTML=`<div class="bb-saved-header"><p data-account-status role="status" aria-live="polite">Sign in with Google to save your brackets.</p><button type="button" class="sbtn sec bb-saved-login" data-account-login hidden>Sign in with Google</button></div>
     <div data-private-controls hidden>
@@ -125,7 +126,7 @@ export function mountPrivateBrackets({root,auth,api,bracketApp,editor,document=r
     try{await refresh(current);if(current===generation)message('Your saved brackets are private to your Google account.');}
     catch(error){if(current===generation)message(error.message);}
   }
-  guestAction.onclick=()=>document.querySelector('.bb-account-link')?.click();
+  guestAction.onclick=openAccount;
   generateButton.onclick=()=>document.getElementById('simTab')?.click();
   root.querySelector('[data-save-form]').onsubmit=event=>{event.preventDefault();void action(async current=>{
     const snapshot=bracketApp.snapshot();if(!snapshot)throw Error('Run a simulation first.');

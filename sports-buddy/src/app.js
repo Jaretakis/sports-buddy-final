@@ -62,10 +62,16 @@ function validateSave(r){
   return r;
 }
 function safeRows(id){try{return rows(id);}catch{return null;}}
+function updateSportHash(id,view,historyMode='push'){
+  if(['/login','/auth/callback'].includes(location.pathname))return;
+  const hash='#'+id+(view?'?view='+view:'');
+  if(location.hash!==hash)history[historyMode==='push'?'pushState':'replaceState'](null,'',hash);
+}
 function navigate(route,historyMode='push'){
   const [sport,query='']=String(route||'nfl').split('?');
   const id=['home','basketball','nfl',...Object.keys(leagues)].includes(sport)?sport:'home';
-  const nfl=window.NFLRecommendations,view=nfl?.normalize(new URLSearchParams(query).get('view'));
+  const nfl=window.NFLRecommendations,requested=new URLSearchParams(query).get('view');
+  let view;
   if(active==='nfl' && id!=='nfl')nfl?.leave();
   active=id;
   $('#betting-panel').hidden=true;
@@ -78,18 +84,23 @@ function navigate(route,historyMode='push'){
     button.classList.toggle('active',selected);
     if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
   });
-  for(const name of ['basketball','nfl']){
-    const frame=$('#'+name+'-frame');frame.hidden=id!==name;
-    if(id===name && name==='basketball' && !frame.dataset.loaded){
-      frame.addEventListener('load',()=>connectOriginal(name));frame.src='apps/'+name+'/index.html';frame.dataset.loaded='true';
-    }
+  for(const name of ['basketball','nfl'])$('#'+name+'-frame').hidden=id!==name;
+  if(id==='nfl'&&nfl){view=nfl.normalize(requested);nfl.show(view);}
+  else if(id==='basketball'){
+    const fallback=historyMode==='restore'?'sim':originalViews.basketball;
+    view=requested==='betting'||Object.hasOwn(originalConfig.basketball.map,requested)?requested:fallback;
+    if(view==='betting'){originalViews.basketball=view;renderOriginal(id);renderBetting();}
+    else requestOriginalView(id,view);
+  }else if(id==='nfl')renderOriginal(id);
+  if(leagues[id]){
+    const state=getState(id);
+    if(views.some(([key])=>key===requested))state.view=requested;
+    else if(historyMode==='restore')state.view='sim';
+    view=state.view;
+    render();
   }
-  if(id==='nfl'&&nfl)nfl.show(view);
-  else if(['basketball','nfl'].includes(id)){renderOriginal(id);if(originalViews[id]==='betting')renderBetting();}
-  if(leagues[id])render();
   document.documentElement.style.setProperty('--accent','#e2b758');
-  const hash='#'+id+(id==='nfl'&&nfl?'?view='+view:'');
-  if(location.hash!==hash)history[historyMode==='push'?'pushState':'replaceState'](null,'',hash);
+  updateSportHash(id,view,historyMode);
   window.SportTheme?.apply(id);window.scrollTo({top:0});
 }
 function header(s,cfg,saved){return `<div class="league-top"><div class="league-title"><span>${cfg.icon}</span><div><p class="eyebrow">YOUR ${esc(cfg.sport.toUpperCase())} PLAYBOOK</p><h1>${cfg.name}</h1></div></div><div class="schedule-controls" ${s.view==='betting'?'hidden':''}><label class="field">Schedule date<input id="schedule-date" type="date" value="${s.date}" ${s.loading?'disabled':''}></label><button class="button primary" data-action="refresh" ${s.loading?'disabled':''}>${s.loading?'Loading…':'Load schedule ↻'}</button><button class="button secondary" data-action="snapshot" ${s.loading?'disabled':''}>Bundled slate</button></div></div><div class="source-bar" ${s.view==='betting'?'hidden':''}><span class="tag">${s.reopened?'SAVED FORECASTS':s.origin.toUpperCase()}</span><span>${s.feedDate===s.date?formatDate(s.feedDate):`Showing ${formatDate(s.feedDate)} · selected ${formatDate(s.date)}`}</span><span>· ${s.games.length} ${s.games.length===1?'game':'games'}</span><span>· Retrieved ${esc(new Date(s.fetched).toLocaleString())}</span><a href="https://www.espn.com/${active==='cfb'?'college-football':active}/scoreboard" target="_blank" rel="noopener noreferrer">ESPN scoreboard ↗</a></div>${s.error?`<p class="notice">${esc(s.error)}</p>`:''}${s.view!=='betting'?`<p class="quiet scoring-status">${s.reopened?'Current model data (recalculate to apply)':'Scoring results'} through ${esc(scoringDate(scoring.leagueMeta(cfg.id).dataThrough))} · Schedule and scoring history refresh separately.</p>`:''}<nav class="view-nav" aria-label="${esc(cfg.sport)} views">${views.map(([id,label])=>`<button data-view="${id}" class="${s.view===id?'active':''}" ${s.view===id?'aria-current="page"':''}>${label}${id==='saved'&&saved?.length?' ('+saved.length+')':''}</button>`).join('')}</nav>`;}
@@ -120,7 +131,7 @@ function uuid(){return typeof crypto?.randomUUID==='function'?crypto.randomUUID(
 function download(records,id=active){const payload={format:'sports-buddy-picks-v1',sport:id,records};const u=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`sports-buddy-${id}-picks.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);message('Backup exported. Keep it to restore your picks.');}
 async function savePicks(){const id=active,s=getState(id),cfg=leagues[id],g=grade(s,cfg);if(!g.total||g.done!==g.total){message('Choose every upcoming winner before saving.');return;}const title=await ask({title:'Name this pick set',value:`${cfg.sport} · ${formatDate(s.feedDate)}`,field:true,submit:'Save picks'});if(title===null)return;if(!title.trim()||title.trim().length>100){message('Use a name between 1 and 100 characters.');return;}const record=validateSave({id:uuid(),sport:id,title:title.trim(),date:s.feedDate,createdAt:new Date().toISOString(),fetched:s.fetched,origin:s.origin,games:s.games.map(game=>({...clone(game),prediction:clone(forecast(game,s,cfg))})),picks:clone(s.picks)});const saved=rows(id);if(write('sports-buddy-'+id+'-saves',[...saved,record])){s.view='saved';if(active===id)render();message('Picks saved with their exact forecasts.');}}
 function unfreeze(s){for(const g of s.games)delete g.prediction;s.reopened=null;s.generated=false;s.trials={};}
-document.addEventListener('click',async e=>{const sport=e.target.closest('[data-sport]');if(sport){navigate(sport.dataset.sport);return;}const view=e.target.closest('[data-view]');if(view&&leagues[active]){getState(active).view=view.dataset.view;render();return;}const button=e.target.closest('[data-action]');if(!button||button.disabled||!leagues[active])return;const id=active,s=getState(id),cfg=leagues[id],action=button.dataset.action;try{if(action==='refresh'){await loadSchedule();return;}if(action==='snapshot'){if((Object.keys(s.picks).length||s.games.some(g=>g.custom))&&!await askConfirm('Open the bundled slate? Unsaved picks and custom matchups will be replaced.'))return;const oldStrengths=s.strengths;delete states[id];Object.assign(getState(id),{strengths:oldStrengths,view:s.view});}
+document.addEventListener('click',async e=>{const sport=e.target.closest('[data-sport]');if(sport){navigate(sport.dataset.sport);return;}const view=e.target.closest('[data-view]');if(view&&leagues[active]){getState(active).view=view.dataset.view;updateSportHash(active,view.dataset.view);render();return;}const button=e.target.closest('[data-action]');if(!button||button.disabled||!leagues[active])return;const id=active,s=getState(id),cfg=leagues[id],action=button.dataset.action;try{if(action==='refresh'){await loadSchedule();return;}if(action==='snapshot'){if((Object.keys(s.picks).length||s.games.some(g=>g.custom))&&!await askConfirm('Open the bundled slate? Unsaved picks and custom matchups will be replaced.'))return;const oldStrengths=s.strengths;delete states[id];Object.assign(getState(id),{strengths:oldStrengths,view:s.view});}
 else if(action==='pick'){const game=s.games.find(g=>g.id===button.dataset.game);if(!game||!isUpcoming(game))throw Error('Picks are closed for this game.');s.picks[game.id]=button.dataset.side;}
 else if(action==='simulate'){s.picks={};s.trials={};for(const g of pickable(s)){const p=forecast(g,s,cfg);let home=0;for(let i=0;i<1000;i++)if(Math.random()<p.homeWin)home++;s.trials[g.id]={home,away:1000-home};s.picks[g.id]=Math.random()<p.homeWin?'home':'away';}s.generated=true;message('1,000 outcome trials per upcoming game completed.');}
 else if(action==='favorites'){for(const g of pickable(s))s.picks[g.id]=forecast(g,s,cfg).homeWin>=.5?'home':'away';}

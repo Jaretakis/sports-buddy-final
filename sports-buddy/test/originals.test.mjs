@@ -115,3 +115,13 @@ test('remeasuring a tall picks frame preserves the outer page scroll position',(
   assert.equal(top,1200);
   window.close();child.window.close();
 });
+
+test('the hosted shell opens the authenticated basketball route and the static shell keeps its export',()=>{
+  const {window,api}=harness();
+  try{
+    assert.equal(api.frameSource('basketball'),'apps/basketball/index.html');
+    window.SPORTS_BUDDY_HOST={mode:'hosted',assetBase:'/sports/'};
+    assert.equal(api.frameSource('basketball'),'/basketball/');
+    assert.equal(api.frameSource('nfl'),'/sports/apps/nfl/index.html');
+  }finally{window.close();}
+});

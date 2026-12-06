@@ -49,3 +49,42 @@ test('completed custom picks survive starting Google sign-in as a guest',async()
     assert.equal(target,'https://provider.example/authorize');
   }finally{cleanup();dom.window.close();}
 });
+
+
+test('the Sports Buddy account returns to the current sport view on exit',async()=>{
+  const {window}=browser('/sports/#basketball?view=builder');
+  const cleanup=await mountGoogleLogin({document:window.document,location:window.location,history:window.history,storage:window.sessionStorage,auth:null});
+  try{
+    window.document.querySelector('.bb-account-link').click();
+    assert.equal(window.location.pathname,'/login');
+    assert.equal(window.document.querySelector('[data-heading]').textContent,'Welcome to Sports Buddy');
+    window.document.querySelector('[data-guest]').click();
+    assert.equal(window.location.pathname+window.location.hash,'/sports/#basketball?view=builder');
+    assert.equal(window.document.activeElement,window.document.querySelector('.bb-account-link'));
+  }finally{cleanup();window.close();}
+});
+
+test('Google callback restores the stored sport route and strips the code',async()=>{
+  const {window}=browser('/auth/callback?code=example');
+  window.sessionStorage.setItem('sports-buddy-return-to','/#mlb?view=saved');
+  const auth={finishCallback:async search=>{assert.equal(search,'?code=example');return {user:{id:'a'}};},onChange:()=>({unsubscribe(){}})};
+  let routeOnChange;
+  window.addEventListener('hashchange',()=>{routeOnChange=window.location.hash;});
+  const cleanup=await mountGoogleLogin({document:window.document,location:window.location,history:window.history,storage:window.sessionStorage,auth});
+  try{
+    assert.equal(window.location.href,'https://bracket.example/#mlb?view=saved');
+    assert.equal(routeOnChange,'#mlb?view=saved');
+    assert.equal(window.sessionStorage.getItem('sports-buddy-return-to'),null);
+  }finally{cleanup();window.close();}
+});
+
+test('callback and login destinations cannot escape the Sports Buddy shell',async()=>{
+  for(const destination of ['https://evil.example/#nfl','//evil.example/#nfl','/\\evil.example/#nfl','/%2fevil.example','#unknown','/auth/callback?code=old','/basketball/']){
+    const {window}=browser('/auth/callback?code=example');
+    window.sessionStorage.setItem('sports-buddy-return-to',destination);
+    const auth={finishCallback:async()=>({user:{id:'a'}}),onChange:()=>({unsubscribe(){}})};
+    const cleanup=await mountGoogleLogin({document:window.document,location:window.location,history:window.history,storage:window.sessionStorage,auth});
+    try{assert.equal(window.location.href,'https://bracket.example/');}
+    finally{cleanup();window.close();}
+  }
+});

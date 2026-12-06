@@ -106,3 +106,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(max-width:700px){.sports-nav button{padding:11px 13px}.hero h1{font-size:48px}.game-card{padding:18px!important}.sport-card{border-radius:17px}.league h1,.original-workspace h1{font-size:30px}.section-head h2{font-size:27px!important}}
 @media(max-width:420px){.team-search-controls{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* The shell owns navigation and account controls. */
+.top .bb-account-link{position:static;margin:0 0 0 auto}
+html[data-sports-buddy-embed] .header{display:none!important}
+html[data-sports-buddy-embed] .main{padding-inline:0}

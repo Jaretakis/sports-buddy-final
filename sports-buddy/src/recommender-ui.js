@@ -36,7 +36,7 @@
     pending=(async()=>{
       const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
       async function json(name){
-        const response=await root.fetch('apps/nfl/data/'+name+'.json',{signal:controller.signal,cache:'no-store'});
+        const response=await root.fetch((root.SPORTS_BUDDY_HOST?.assetBase??'')+'apps/nfl/data/'+name+'.json',{signal:controller.signal,cache:'no-store'});
         if(!response.ok)throw Error('Could not load the published NFL forecast files.');
         return response.json();
       }
@@ -53,7 +53,7 @@
     const sidebar=get('nfl-sidebar');
     if(!sidebar.hasChildNodes()){
       const links=items=>items.map(([key,label])=>`<a href="#nfl?view=${key}" data-nfl-route="${key}">${label}</a>`).join('');
-      sidebar.innerHTML=`<div class="nfl-sidebar-header"><strong class="nfl-sidebar-title">NFL workspace</strong><button id="nfl-menu-close" type="button">Close</button></div><div class="nfl-nav-links">${links(primary)}</div><details><summary>Advanced tools</summary><div class="nfl-nav-links">${links(advanced)}</div></details><details><summary>Sports directory</summary><div class="nfl-nav-links"><a href="#home">All sports</a><a href="#basketball">NCAA Basketball</a><a href="#nhl">NHL</a><a href="#mlb">MLB</a><a href="#cfb">College Football</a><a href="apps/tournament-lab/index.html">Tournament Lab</a></div></details>`;
+      sidebar.innerHTML=`<div class="nfl-sidebar-header"><strong class="nfl-sidebar-title">NFL workspace</strong><button id="nfl-menu-close" type="button">Close</button></div><div class="nfl-nav-links">${links(primary)}</div><details><summary>Advanced tools</summary><div class="nfl-nav-links">${links(advanced)}</div></details><details><summary>Sports directory</summary><div class="nfl-nav-links"><a href="#home">All sports</a><a href="#basketball">NCAA Basketball</a><a href="#nhl">NHL</a><a href="#mlb">MLB</a><a href="#cfb">College Football</a><a href="${root.SPORTS_BUDDY_HOST?.assetBase??''}apps/tournament-lab/index.html">Tournament Lab</a></div></details>`;
     }
     const selected=['today','next'].includes(state.view)?'games':state.view;
     sidebar.querySelectorAll('[data-nfl-route]').forEach(link=>{

@@ -3,6 +3,21 @@ import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
 const reports=new Set(['report.md','experiments-report.md','efficiency-report.md']);
+export function renderHostedShell(html,hostScript){
+  const bridge='<script>window.SPORTS_BUDDY_HOST={mode:"hosted",assetBase:"/sports/",ready:false,signedIn:false,requestOdds:async()=>{throw Error("Account connection is loading. Try again in a moment.")}};</script>';
+  return html.replace(/(src|href)="((?:src|data|apps)\/[^"]+)"/g,'$1="/sports/$2"')
+    .replace('</head>',bridge+`<script type="module" src="${hostScript}"></script></head>`);
+}
+
+export function renderHostedBasketball(html){
+  return html.replace('<html lang="en">','<html lang="en" data-sports-buddy-embed>')
+    .replace(/<title>[^<]*<\/title>/,'<title>NCAA Basketball · Sports Buddy</title>')
+    .replace('<header class="header">','<header class="header" hidden>')
+    .replace('<h2>&quot;user name&quot; <span>BRACKET BUDDY</span></h2>','<h2>Tournament simulation</h2>')
+    .replaceAll('Bracket Buddy','Sports Buddy')
+    .replace('</head>','<link id="sport-light-theme" data-sports-buddy-theme rel="stylesheet" href="/sports/src/light-workspace.css"></head>');
+}
+
 export async function packageSports({sourceRoot,outputRoot,hostScript}){
   if(!/^\/assets\/[a-zA-Z0-9_.-]+\.js$/.test(hostScript))throw Error('Invalid hosted script path.');
   const target=path.join(outputRoot,'sports');await mkdir(target,{recursive:true});
@@ -16,8 +31,6 @@ export async function packageSports({sourceRoot,outputRoot,hostScript}){
   };
   for(const entry of ['src','data','apps'])await cp(path.join(sourceRoot,entry),path.join(target,entry),{recursive:true,filter:allowed});
   await packageLab(path.join(target,'apps/tournament-lab'));
-  let html=await readFile(path.join(sourceRoot,'index.html'),'utf8');
-  const bridge='<script>window.SPORTS_BUDDY_HOST={mode:"hosted",ready:false,signedIn:false,requestOdds:async()=>{throw Error("Account connection is loading. Try again in a moment.")}};</script>';
-  html=html.replace('</head>',bridge+`<script type="module" src="${hostScript}"></script></head>`);
-  await writeFile(path.join(target,'index.html'),html);
+  const html=renderHostedShell(await readFile(path.join(sourceRoot,'index.html'),'utf8'),hostScript);
+  await Promise.all([outputRoot,target].map(dir=>writeFile(path.join(dir,'index.html'),html)));
 }
