@@ -145,7 +145,7 @@
       return {analysis:local,explanation:false};
     }
     const verified=NFLRecommender.analyzeSelection({row:remote.quote,quotes:[remote.quote,remote.pairedQuote],
-      games:[remote.game],meta:remote.meta,news:remote.evidence?.news??[],now:Date.now(),teamName:named});
+      games:[remote.game],meta:remote.meta,news:state.news,now:Date.now(),teamName:named});
     if(verified.verdict==='unavailable')return {analysis:verified,explanation:false};
     if(!same(verified.pairedQuote,local.pairedQuote)||verified.game?.id!==local.game?.id||
       verified.metrics?.probability!==local.metrics?.probability||verified.metrics?.tie!==local.metrics?.tie||

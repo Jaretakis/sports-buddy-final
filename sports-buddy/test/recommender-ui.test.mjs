@@ -164,3 +164,25 @@ test('closing a market panel with a removed trigger restores a visible Market Bo
  button.click();button.remove();doc.querySelector('#rec-close').click();
  assert.equal(doc.activeElement,doc.querySelector('#market-search'));assert.ok(!doc.activeElement.closest('[hidden]'));
 });
+
+test('a verified explanation keeps matching dated news and expires with the evidence without another request',async t=>{
+ let answer,calls=0,now=clock;const timers=new Map();let next=0;
+ const {window,api,game}=await setup(t,{configure(win){
+  win.Date.now=()=>now;win.setTimeout=(fn,ms)=>{timers.set(++next,{fn,ms});return next;};win.clearTimeout=id=>timers.delete(id);
+  win.SPORTS_BUDDY_HOST.requestNFLAnalysis=async()=>{calls++;return answer;};
+ }});
+ const ui=window.NFLRecommendations,doc=window.document;
+ const insight={id:'gb-context',teamCodes:['GB'],title:'Dated Packers practice context',summary:'Fixture practice report.',whyItMatters:'Availability context.',confidence:'Reported',
+   expiresAt:new Date(now+2000).toISOString(),sources:[{title:'Dated team report',url:'https://example.test/packers-practice',fact:'Fixture context.',publishedAt:'2026-12-07T10:00:00Z',eventDate:'2026-12-07'}]};
+ ui.state.news=[insight];api.getBetting('nfl').rows=quotes(window,game);ui.refresh();
+ const rows=window.NFLSettlement.applyPolicies(api.getBetting('nfl').rows,now);
+ const analysis=window.NFLRecommender.analyzeSelection({row:rows[0],quotes:rows,games:[game],meta:ui.state.data.meta,news:[insight],now,teamName:window.NFLSettlement.teamName});
+ assert.equal(analysis.evidence.news.length,1);assert.equal(analysis.evidence.news[0].teamCodes,undefined);
+ answer=serverResponse(analysis);doc.querySelector('[data-rec-analyze]').click();await flush();
+ const panel=doc.querySelector('#nfl-analysis');assert.match(panel.textContent,/Dated Packers practice context/);
+ assert.equal(panel.querySelector('a[href="https://example.test/packers-practice"]')?.textContent.includes('Dated team report'),true);
+ assert.match(panel.textContent,/Original verified explanation/);
+ const due=[...timers.values()].find(x=>x.ms===2000);assert.ok(due);now+=2000;due.fn();
+ assert.doesNotMatch(panel.textContent,/Original verified explanation|Dated Packers practice context/);
+ assert.match(panel.textContent,/No current reviewed matchup news/);assert.equal(calls,1);
+});
