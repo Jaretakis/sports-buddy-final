@@ -9,7 +9,7 @@ export const home='Detroit Lions',away='Green Bay Packers',start='2026-12-07T18:
 export const outcomes=[{name:home,price:110},{name:away,price:-120}];
 export function board(outcomeList=outcomes) {
   return {fetchedAt:new Date(now).toISOString(),data:[{id:selected.eventId,sport_key:'americanfootball_nfl',home_team:home,away_team:away,commence_time:start,
-    bookmakers:[{key:'draftkings',title:'DraftKings',markets:[{key:'h2h',last_update:updated,outcomes:outcomeList}]}]}]};
+    bookmakers:[{key:'draftkings',title:'DraftKings',markets:[{key:'h2h',last_update:updated,outcomes:structuredClone(outcomeList)}]}]}]};
 }
 export const forecast={schemaVersion:1,meta:{version:'fixture-v1',selectedModel:'fixture',calibrated:false,dataThrough:'2026-12-05',
   trainingThrough:'2025-12-31',calibrationThrough:null,sourceFetchedAt:'2026-12-06T12:00:00Z',generatedAt:'2026-12-06T13:00:00Z'},

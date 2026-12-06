@@ -110,6 +110,10 @@
     if (row.marketOutcomeCount!==2 || row.line!=null || (row.participant??'')!=='' || row.bundled || row.state!=='pre' || scored(row)) return 'Only unscored, two-outcome pregame moneyline quotes are supported.';
     if (!books.has(norm(row.bookKey)) || !text(row.book) || /unknown/i.test(row.book)) return 'A known bookmaker is required.';
     if (row.tieSettlement!=='push' || !secureSource(row.settlementSource)) return 'Verified tie-push settlement and its rule source are unavailable.';
+    if(row.settlementRuleId!=null || row.settlementCheckedAt!=null || row.settlementExpiresAt!=null){
+      if(!text(row.settlementRuleId) || !(instant(row.settlementCheckedAt)<=now && now<instant(row.settlementExpiresAt)))
+        return 'The settlement rule verification is missing or outside its validity period.';
+    }
     const updated=instant(row.updated), retrieved=instant(row.retrievedAt);
     if (row.timestampKind!=='provider' || !finite(updated) || updated>now || now-updated>900000 ||
         (row.retrievedAt!==undefined && (!finite(retrieved) || retrieved<updated || retrieved>now))) return 'A provider quote within the last 15 minutes and valid retrieval time are required.';

@@ -58,3 +58,23 @@ test('rechecks freshness after a delayed explanation',async()=>{
   const {result}=await scenario([quant(),answer()],{extra:{clock:(()=>{let reads=0;return ()=>reads++===0?now:now+20*60000;})()}});
   assert.equal(result.analysis.verdict,'unavailable');assert.equal(result.agent.status,'unavailable');
 });
+
+test('stateless reasoning continuations replay the original provider item ID, encrypted content, and function call',async()=>{
+  const reasoning={type:'reasoning',id:'rs_fixture',encrypted_content:'encrypted-fixture',summary:[],status:'completed'};
+  const functionCall={...quant(),id:'fc_fixture',status:'completed'};
+  const {result,bodies}=await scenario([
+    ()=>Response.json({status:'completed',output:[functionCall,reasoning],usage:{output_tokens:110}}),
+    init=>{
+      const input=JSON.parse(init.body).input;
+      if(JSON.stringify(input.slice(1,3))!==JSON.stringify([functionCall,reasoning]))return new Response('Malformed history',{status:400});
+      return response(answer());
+    }
+  ]);
+  assert.equal(result.agent.status,'available');assert.equal(bodies.length,2);
+});
+
+test('distinct reviewed news citations share their common explanatory sentence once',async()=>{
+  const ids=['news:local','news:another'];
+  const {result}=await scenario([quant(),evidence(),answer(ids)],{extra:{loadNews:async()=>[news[0],{...news[0],id:'another'}]}});
+  assert.deepEqual(result.agent.evidenceIds,ids);assert.equal(result.agent.text.match(/reviewed report/g)?.length,1);
+});

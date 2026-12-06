@@ -31,3 +31,35 @@ test('missing, changed, ambiguous or unsupported selections never call inference
   }
   assert.equal(explanations,0);
 });
+
+test('raw provider scores, event state, and conflicting settlement metadata block analysis after cache sanitization',async t=>{
+  const {createOddsService}=await import('../supabase/functions/bracket-api/odds-service.js');
+  for(const [kind,patch] of Object.entries({
+    completed:e=>e.completed=true,
+    scored:e=>e.scores=[{name:home,score:'0'}],
+    homeScore:e=>e.homeScore=0,
+    away_score:e=>e.away_score=0,
+    live:e=>e.state='in',
+    postponed:e=>e.status='postponed',
+    nestedStatus:e=>e.status={type:{state:'post',completed:true}},
+    marketRule:e=>e.bookmakers[0].markets[0].settlementRuleId='a-different-rule',
+    bookExpiry:e=>e.bookmakers[0].settlementExpiresAt='2026-01-01T00:00:00Z',
+    outcomeCheck:e=>e.bookmakers[0].markets[0].outcomes[0].settlementCheckedAt='2026-02-01T00:00:00Z'
+  }))await t.test(kind,async()=>{
+    const b=board();patch(b.data[0]);
+    let cached,networkCalls=0,agentCalls=0;
+    const odds=createOddsService({apiKey:'fixture',now:()=>now,fetcher:async()=>{networkCalls++;return Response.json(b.data);},
+      repository:{reserve:async()=>cached??{status:'leased',leaseId:'lease'},complete:async(_key,_lease,data,fetchedAt)=>{cached={status:'cached',data,fetchedAt};},release:async()=>{}}});
+    const protectedBoard=id=>odds.query(id,new URLSearchParams({sport:'nfl'}));
+    for(const loadQuotes of [async()=>b,protectedBoard,protectedBoard]){
+      const {analysis}=await (await handler({loadQuotes,explain:async()=>{agentCalls++;}})(request())).json();
+      assert.equal(analysis.verdict,'unavailable');assert.equal(analysis.metrics,null);
+    }
+    assert.equal(networkCalls,1);assert.equal(agentCalls,0);
+  });
+});
+
+test('a second observed result for the event blocks its open quotes even when that result has no priced markets',async()=>{
+  const b=board();b.data.push({...b.data[0],completed:true,bookmakers:[]});
+  const {analysis}=await (await handler({loadQuotes:async()=>b})(request())).json();assert.equal(analysis.verdict,'unavailable');
+});

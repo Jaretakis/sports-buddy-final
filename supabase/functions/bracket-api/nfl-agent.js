@@ -68,7 +68,7 @@ function renderAnswer(message,known,statements){
   if(!object||Object.keys(object).length!==1||!Array.isArray(object.evidenceIds))throw Error();
   const ids=object.evidenceIds;
   if(!ids.length||ids.length>6||new Set(ids).size!==ids.length||!ids.every(id=>known.has(id)))throw Error();
-  return {status:'available',text:ids.map(id=>statements.get(id)).join(' '),evidenceIds:ids};
+  return {status:'available',text:[...new Set(ids.map(id=>statements.get(id)))].join(' '),evidenceIds:ids};
 }
 /** @param {{apiKey?:string,model?:string,fetcher?:typeof fetch,deadlineMs?:number}} options */
 export function createNFLAgent({apiKey,model,fetcher=fetch,deadlineMs=30000}){
@@ -110,10 +110,9 @@ export function createNFLAgent({apiKey,model,fetcher=fetch,deadlineMs=30000}){
         for(const id of first?Object.keys(quant.evidence):gameEvidence.news.map(n=>n.evidenceId))known.add(id);
         // Replay encrypted reasoning and completed tool calls for a stateless Responses conversation.
         for(const reasoning of result.output.filter(r=>r.type==='reasoning')){
-          if(typeof reasoning.encrypted_content!=='string'||!reasoning.encrypted_content)throw Error();
-          input.push({...pick(reasoning,['type','encrypted_content','summary'])});
+          if(typeof reasoning.id!=='string'||!reasoning.id||typeof reasoning.encrypted_content!=='string'||!reasoning.encrypted_content)throw Error();
         }
-        input.push(pick(item,['type','name','call_id','arguments']),{type:'function_call_output',call_id:item.call_id,output:JSON.stringify(output)});
+        input.push(...result.output,{type:'function_call_output',call_id:item.call_id,output:JSON.stringify(output)});
       }
       throw Error();
     }

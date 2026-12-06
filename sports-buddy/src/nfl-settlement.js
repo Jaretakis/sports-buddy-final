@@ -19,7 +19,14 @@
       Object.entries(rule).every(([key,value])=>row[key]==null || row[key]===value);
   }
   function applyPolicies(quotes,now=Date.now()) {
-    const rows=Array.isArray(quotes)?quotes.map(row=>({...row})):[];
+    // Revalidate our own evidence from scratch, including when a retained pair has lost a leg.
+    const rows=Array.isArray(quotes)?quotes.map(input=>{
+      const row={...input};
+      if(row.settlementRuleId===rule.settlementRuleId || row.settlementSource===rule.settlementSource){
+        for(const [key,value] of Object.entries(rule))if(row[key]===value)delete row[key];
+      }
+      return row;
+    }):[];
     if (!(now>=Date.parse(rule.settlementCheckedAt) && now<Date.parse(rule.settlementExpiresAt))) return rows;
     const groups=new Map();
     for (const row of rows) {

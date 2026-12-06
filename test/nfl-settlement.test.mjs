@@ -32,3 +32,23 @@ test('the protected odds-service boundary preserves the raw NFL market scope and
     assert.equal(apply(parse(payload)).every(r=>r.tieSettlement==='push'),kind==='valid',kind);
   }
 });
+test('revalidating previously annotated rows removes expired, incomplete or conflicting authority',()=>{
+  const tagged=apply(parse()),expiry=Date.parse(tagged[0].settlementExpiresAt);
+  assert.deepEqual(apply(tagged),tagged);
+  for(const [rows,time] of [[tagged,expiry],[tagged.slice(0,1),now],[tagged.map(r=>({...r,bookKey:'fanduel'})),now]]){
+    assert.ok(apply(rows,time).every(r=>!r.settlementSource && !r.tieSettlement && !r.settlementRuleId));
+    assert.ok(tagged.every(r=>r.tieSettlement==='push'));
+  }
+  const changed=tagged.map((r,i)=>i?{...r,tieSettlement:'loss'}:r);
+  const [first,other]=apply(changed);assert.equal(first.settlementSource,undefined);assert.equal(other.tieSettlement,'loss');
+});
+
+test('quant eligibility itself checks the retained policy verification interval at its exclusive expiry',async()=>{
+  const {forecast}=await import('./helpers/nfl-analysis.mjs');
+  const expiry=Date.parse('2027-01-05T00:00:00Z'),stamp='2027-01-04T23:59:00Z',start='2027-01-06T18:00:00Z';
+  const rows=apply(parse().map(r=>({...r,updated:stamp,retrievedAt:stamp,start})),expiry-1000);
+  const input={row:rows[0],quotes:rows,games:[{...forecast.games[0],kickoff:start}],
+    meta:{...forecast.meta,generatedAt:stamp,sourceFetchedAt:stamp,dataThrough:'2027-01-04'},teamName:globalThis.NFLSettlement.teamName};
+  assert.equal(globalThis.NFLRecommender.analyzeSelection({...input,now:expiry-1000}).verdict,'potential-value');
+  assert.equal(globalThis.NFLRecommender.analyzeSelection({...input,now:expiry}).verdict,'unavailable');
+});
