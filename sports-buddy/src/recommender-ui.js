@@ -20,6 +20,13 @@
   const fields=row=>({eventId:row.eventId,selection:row.selection,market:row.market,line:row.line??null,bookKey:row.bookKey,participant:row.participant||'',expectedOdds:row.odds,expectedUpdated:row.updated});
   const same=(a,b)=>a&&b&&['sport','start','home','away'].every(k=>a[k]===b[k])&&Object.entries(fields(a)).every(([key,val])=>fields(b)[key]===val);
   function upcoming(g,now){return Date.parse(g.kickoff)>now&&g.homeScore==null&&g.awayScore==null&&(!g.state||g.state==='pre');}
+  function newsEvidence(item){
+    const sources=item.sources.map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+
+      esc(s.title)+' · Published '+esc(s.publishedAt??'unavailable')+(s.retrievedAt?' · Retrieved '+esc(s.retrievedAt):'')+' ↗</a>').join(' ');
+    return '<p><strong>'+esc(item.title)+'</strong> · '+esc(item.summary)+' · Expires '+esc(quoteDate(item.expiresAt))+
+      '.</p><p><strong>Interpretation and counterevidence</strong> '+esc(item.whyItMatters)+
+      '</p><p>Reviewed context only. The model probabilities are unchanged. '+sources+'</p>';
+  }
   function input(now=Date.now()){
     return {now,quotes:NFLSettlement.applyPolicies(getBetting('nfl').rows,now),games:state.data?.games??[],meta:state.data?.meta,news:state.news,teamName:named};
   }
@@ -35,7 +42,8 @@
       }
       try{
         const [data,history,news]=await Promise.all([json('winner-data'),json('winner-history'),json('news-insights').catch(()=>null)]);
-        NFLDesk.validateArtifacts(data,history,Date.now());state.data=data;state.news=Array.isArray(news?.insights)?news.insights:[];
+        const now=Date.now();
+        NFLDesk.validateArtifacts(data,history,now);state.data=data;state.news=NFLRecommender.reviewedNews(news,now);
       }catch(error){state.error='Forecast unavailable. '+(error.name==='AbortError'?'The request timed out.':error.message);}
       finally{clearTimeout(timeout);state.loading=false;}
     })();
@@ -175,7 +183,7 @@
       <p><strong>Recommended stake</strong><br>Unavailable. ${esc(a.evidence?.validationReason??'Selection-level validation is unavailable.')}</p>
       <details><summary>Model and evidence</summary><p>${esc(meta?.selectedModel??'Unavailable')} · ${esc(meta?.version??'Unavailable')} · calibration ${meta?.calibrated?'active':'inactive'}. Forecast generated ${esc(quoteDate(meta?.generatedAt))}. Results through ${esc(meta?.dataThrough??'unavailable')}.</p><p>Team sample sizes: ${esc(a.game?.away??'Away')} ${esc(a.evidence?.teamSamples?.away??'unavailable')} · ${esc(a.game?.home??'Home')} ${esc(a.evidence?.teamSamples?.home??'unavailable')}. Selection-level validation sample: ${esc(a.evidence?.sampleSize??'unavailable')}.</p><p>${esc((a.limitations??[]).join(' '))}</p>
       ${a.quote?.settlementSource?`<p><a target="_blank" rel="noopener noreferrer" href="${esc(a.quote.settlementSource)}">Tie settlement rule ↗</a></p>`:''}
-      ${(a.evidence?.news??[]).map(n=>`<p><strong>${esc(n.title)}</strong> · ${esc(n.summary)} · Expires ${esc(quoteDate(n.expiresAt))}. ${n.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} · ${esc(s.publishedAt)} ↗</a>`).join(' ')}</p>`).join('')||'<p>No current reviewed matchup news.</p>'}</details><section class="rec-agent" aria-live="polite"><h3>Agent explanation</h3><p>${esc(agentCurrent||!remote?agentStatus:'Agent explanation unavailable for the current evidence.')}</p>${text?`<p>${esc(text)}</p>`:''}</section>`;
+      ${(a.evidence?.news??[]).map(newsEvidence).join('')||'<p>No current reviewed matchup news.</p>'}</details><section class="rec-agent" aria-live="polite"><h3>Agent explanation</h3><p>${esc(agentCurrent||!remote?agentStatus:'Agent explanation unavailable for the current evidence.')}</p>${text?`<p>${esc(text)}</p>`:''}</section>`;
     if(panelMarkup!==html){
       body.innerHTML=html;panelMarkup=html;
       if(expanded)body.querySelector('details').open=true;

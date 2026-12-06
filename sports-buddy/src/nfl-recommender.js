@@ -93,18 +93,59 @@
     }
     return {now:clock(now), teams, known, ids, matchups, events, byEvent, nonPregameEvents, keyFor, forecasts, meta, news:list(news)};
   }
+  const newsText = value => text(value) && value.length<=3000;
+  function newsDate(value) {
+    const timestamp=instant(value);
+    return finite(timestamp) ? timestamp : calendar(value);
+  }
+  function sourceAvailableAt(value) {
+    const timestamp=instant(value);
+    // A calendar date alone gives no time of day.
+    return finite(timestamp) ? timestamp : calendar(value)+DAY;
+  }
+  function validNewsSource(source,cutoff,availability) {
+    if (!source || !secureSource(source.url) || !newsText(source.title) || !newsText(source.fact) ||
+        !finite(newsDate(source.eventDate))) return false;
+    const {publishedAt,retrievedAt}=source;
+    if (publishedAt!==null && !(availability(publishedAt)<=cutoff)) return false;
+    return (publishedAt!==null && retrievedAt===undefined) || availability(retrievedAt)<=cutoff;
+  }
+  function copyNewsSource({title,url,fact,publishedAt,eventDate,retrievedAt}) {
+    return {title,url,fact,publishedAt,eventDate,...(retrievedAt===undefined?{}:{retrievedAt})};
+  }
+  function reviewedNews(digest,now=Date.now()) {
+    const {schemaVersion,scope,season,week,reviewedAt,insights}=digest??{};
+    const review=newsDate(reviewedAt), current=clock(now);
+    if (schemaVersion!==1 || scope!=='context-only' || !Number.isSafeInteger(season) || season<1 ||
+        !Number.isInteger(week) || week<1 || week>22 || !Array.isArray(insights) ||
+        !finite(current) || !(review<=current)) return [];
+    const ids=new Set(), records=[];
+    for (const item of insights) {
+      if (!item) return [];
+      const {id,title,category,summary,whyItMatters,confidence,status,scoreAdjustment,expiresAt,teamCodes,stats,sources}=item;
+      if (![id,title,category,summary,whyItMatters].every(newsText) || ids.has(id) ||
+          !['low','medium','high'].includes(confidence) || !['watch','supported'].includes(status) || scoreAdjustment!==null ||
+          !Array.isArray(teamCodes) || !teamCodes.length || teamCodes.some(code=>typeof code!=='string' || !codes.has(canonical(code))) ||
+          !(newsDate(expiresAt)>review) || !Array.isArray(stats) ||
+          !stats.every(stat=>stat && [stat.label,stat.value,stat.cutoff].every(newsText)) ||
+          !Array.isArray(sources) || !sources.length || !sources.every(source=>validNewsSource(source,review,newsDate))) return [];
+      ids.add(id);
+      records.push({id,title,category,summary,whyItMatters,confidence,status,scoreAdjustment,expiresAt,season,week,reviewedAt,
+        teamCodes:[...teamCodes],stats:stats.map(({label,value,cutoff})=>({label,value,cutoff})),sources:sources.map(copyNewsSource)});
+    }
+    return records;
+  }
   function relevantNews(records,game,now) {
     const affected=new Set([canonical(game.home),canonical(game.away)]);
     return records.filter(item => item && text(item.id) && text(item.title) && text(item.summary) &&
-      text(item.whyItMatters) && text(item.confidence) && instant(item.expiresAt)>now &&
+      text(item.whyItMatters) && text(item.confidence) && newsDate(item.expiresAt)>now &&
+      (item.reviewedAt===undefined || newsDate(item.reviewedAt)<=now) &&
+      ((item.season===undefined && item.week===undefined) || (item.season===game.season && item.week===game.week)) &&
+      (item.scoreAdjustment===undefined || item.scoreAdjustment===null) &&
       list(item.teamCodes).some(code=>affected.has(canonical(code))) && list(item.sources).length>0 &&
-      item.sources.every(s=>{
-        if (!s || !secureSource(s.url) || !text(s.fact) || !text(s.title)) return false;
-        // Date-only publications become usable after their full UTC calendar day.
-        const published=finite(instant(s.publishedAt)) ? instant(s.publishedAt) : calendar(s.publishedAt)+DAY;
-        return published<=now && calendar(s.eventDate)<=now;
-      })).map(({id,title,summary,whyItMatters,confidence,expiresAt,sources})=>({id,title,summary,whyItMatters,confidence,expiresAt,
-        sources:sources.map(({title,url,fact,publishedAt,eventDate})=>({title,url,fact,publishedAt,eventDate}))}));
+      item.sources.every(source=>validNewsSource(source,now,sourceAvailableAt) && newsDate(source.eventDate)<=now))
+      .map(({id,title,summary,whyItMatters,confidence,expiresAt,sources})=>({id,title,summary,whyItMatters,confidence,expiresAt,
+        sources:sources.map(copyNewsSource)}));
   }
   function priceReason(row, now) {
     if (row.marketOutcomeCount!==2 || row.line!=null || (row.participant??'')!=='' || row.bundled || row.state!=='pre' || scored(row)) return 'Only unscored, two-outcome pregame moneyline quotes are supported.';
@@ -213,7 +254,7 @@
     for (const a of picks.slice(0,5)) a.simulation=simulate({win:a.metrics.unconditionalProbability,loss:a.game[a.side==='home'?'awayWin':'homeWin'],tie:a.game.tie,odds:a.quote.odds});
     return {picks:picks.slice(0,5),excluded,rulesVersion:RULES_VERSION,coverage:{games:forecasts.length,qualifyingSelections:picks.length,displayed:Math.min(5,picks.length)}};
   }
-  const api={metrics, simulate, analyzeSelection, rankSelections, RULES_VERSION};
+  const api={metrics, simulate, analyzeSelection, rankSelections, reviewedNews, RULES_VERSION};
   root.NFLRecommender=api;
   if (typeof module==='object' && module.exports) module.exports=api;
 })(globalThis);

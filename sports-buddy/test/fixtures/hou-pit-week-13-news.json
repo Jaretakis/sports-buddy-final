@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-06T21:23:52.498109Z",
+  "season": 2026,
+  "week": 13,
+  "scope": "context-only",
+  "insights": [
+    {
+      "id": "hou-pit-win-concealed-eight-sacks",
+      "title": "Houston’s win concealed eight suffered sacks",
+      "teamCodes": [
+        "HOU",
+        "PIT"
+      ],
+      "category": "matchup-context",
+      "summary": "Houston beat Baltimore 26–23 but suffered eight sacks. Pittsburgh’s 27–5 win over Denver came with only 15 passing attempts. Pittsburgh activated Dunker Saturday; activation does not determine his snaps or starting role. Hunter is out for Houston. Pittsburgh has nine calendar days of rest; Houston seven.",
+      "whyItMatters": "Inference: both wins need protection and game-script context rather than a blanket upgrade. Counterevidence: eight of Houston’s ten recent sacks occurred in one game, so a persistent decline is unproven. Pittsburgh’s low-volume passing game is a small test. Dunker adds an option but has not appeared in an NFL game. Neither raw sacks nor these results establish a causal matchup adjustment.",
+      "expiresAt": "2026-12-07T01:20:00Z",
+      "stats": [
+        {
+          "label": "Houston protection",
+          "value": "Weeks 10–12: 10/(107+10) = 8.55%; first five: 14/(186+14) = 7.00%. Week 12 alone: 8/(42+8) = 16.00%.",
+          "cutoff": "Completed 2026 REG games through November 30, Weeks 1–12: 179 games / 358 exact team-game joins. Thursday’s Week 13 game excluded from matchup statistics."
+        },
+        {
+          "label": "Pittsburgh protection",
+          "value": "Weeks 10–12: 9/(91+9) = 9.00%; first five: 14/(186+14) = 7.00%. Week 12: one sack and 15 passing attempts.",
+          "cutoff": "Completed 2026 REG games through November 30, Weeks 1–12: 179 games / 358 exact team-game joins. Thursday’s Week 13 game excluded from matchup statistics."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Houston final Friday injury table",
+          "url": "https://www.houstontexans.com/news/week-13-injury-report-texans-at-steelers",
+          "publishedAt": "2026-12-02",
+          "eventDate": "2026-12-04",
+          "fact": "Updated December 4: Hunter out; Anderson full Friday without a game designation.",
+          "retrievedAt": "2026-12-06T21:23:52.498109Z"
+        },
+        {
+          "title": "Steelers Saturday activation announcement",
+          "url": "https://www.steelers.com/news/steelers-make-roster-moves-ahead-of-texans-game",
+          "publishedAt": "2026-12-05",
+          "eventDate": "2026-12-05",
+          "fact": "Dunker activated to the 53-man roster Saturday. The announcement says he has not appeared in an NFL game.",
+          "retrievedAt": "2026-12-06T21:23:52.498109Z"
+        },
+        {
+          "title": "nflverse weekly team statistics",
+          "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv",
+          "publishedAt": null,
+          "eventDate": "2026-11-30",
+          "fact": "358 unique pre-Week-13 rows match both teams and opponents in 179 completed games. The Week 13 Thursday rows are excluded from analysis.",
+          "retrievedAt": "2026-12-06T21:22:33.456904Z"
+        },
+        {
+          "title": "nflverse schedule and completed results",
+          "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+          "publishedAt": null,
+          "eventDate": "2026-12-03",
+          "fact": "180 completed games through December 3. All 14 cached Week 13 identities, teams, kickoffs and neutral flags match. Thirteen games remain; rest is calendar days.",
+          "retrievedAt": "2026-12-06T19:59:54.767757Z"
+        }
+      ],
+      "confidence": "medium",
+      "status": "watch",
+      "scoreAdjustment": null
+    }
+  ]
+}

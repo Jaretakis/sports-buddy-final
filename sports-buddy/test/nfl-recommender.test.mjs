@@ -9,7 +9,7 @@ const near = (actual, expected, tolerance=1e-10) => assert.ok(Math.abs(actual-ex
 const names = {GB:'Green Bay Packers', CAR:'Carolina Panthers'};
 function fixture() {
   const kickoff = '2026-11-19T01:15:00Z';
-  const game = {id:'g1', home:'GB', away:'CAR', kickoff, homeWin:.60, awayWin:.38, tie:.02,
+  const game = {id:'g1', season:2026, week:11, home:'GB', away:'CAR', kickoff, homeWin:.60, awayWin:.38, tie:.02,
     homeScore:null, awayScore:null, inputs:{neutralSite:false, homeGames:8, awayGames:8}};
   const meta = {version:'winner-test', selectedModel:'ridge', calibrated:false, calibrationThrough:null,
     dataThrough:'2026-11-16', trainingThrough:'2026-01-04', generatedAt:'2026-11-17T10:00:00Z', sourceFetchedAt:'2026-11-17T09:59:00Z'};
@@ -103,6 +103,87 @@ test('team sample sizes and current news retain their own provenance',()=>{
   assert.deepEqual(a.evidence.teamSamples,{home:8,away:8});
   assert.equal(a.evidence.sampleSize,null);
   near(a.metrics.expectedReturn,.22);
+});
+function reviewedFixture() {
+  return {schemaVersion:1,scope:'context-only',season:2026,week:11,reviewedAt:'2026-11-17T11:59:00Z',
+    insights:[{id:'reviewed',teamCodes:['GB'],title:'Reviewed matchup context',category:'availability',
+      summary:'A player practiced.',whyItMatters:'Availability is still uncertain.',confidence:'medium',
+      status:'supported',scoreAdjustment:null,expiresAt:'2026-11-19T01:15:00Z',stats:[],
+      sources:[{title:'Practice report',fact:'A player practiced.',url:'https://example.org/practice',
+        publishedAt:null,retrievedAt:'2026-11-17T11:57:00Z',eventDate:'2026-11-17'}]}]};
+}
+test('reviewed news preserves honestly undated evidence, binds its season and week and leaves all analysis numbers unchanged',()=>{
+  const f=fixture(),digest=reviewedFixture();
+  assert.deepEqual(core.analyzeSelection({...f,news:digest.insights}).evidence.news[0]?.sources,digest.insights[0].sources);
+  const news=core.reviewedNews(digest,new Date(f.now));
+  assert.equal(news.length,1);
+  assert.equal(news[0].season,2026);assert.equal(news[0].week,11);
+  assert.notEqual(news[0],digest.insights[0]);
+  assert.notEqual(news[0].sources[0],digest.insights[0].sources[0]);
+  const {evidence,...analysis}=core.analyzeSelection({...f,news});
+  const {evidence: baselineEvidence,...baseline}=core.analyzeSelection(f);
+  assert.deepEqual(analysis,baseline);
+  assert.deepEqual(evidence.news[0]?.sources,digest.insights[0].sources);
+  assert.deepEqual({...evidence,news:[]},baselineEvidence);
+  for(const scope of [{week:12},{season:2025},{week:undefined}]){
+    assert.deepEqual(core.analyzeSelection({...f,news,games:[{...f.games[0],...scope}]}).evidence.news,[]);
+  }
+});
+test('whole reviewed digests fail closed on unsupported scope, future dates and incomplete evidence',()=>{
+  const f=fixture();
+  for(const [label,mutate] of [
+    ['scope',d=>d.scope='adjust-scores'],
+    ['week',d=>d.week=23],
+    ['season',d=>d.season='2026'],
+    ['future review',d=>d.reviewedAt='2026-11-17T12:00:01Z'],
+    ['impossible review day',d=>d.reviewedAt='2026-02-30T12:00:00Z'],
+    ['numerical adjustment',d=>d.insights[0].scoreAdjustment=-3],
+    ['unrecognized status',d=>d.insights[0].status='confirmed'],
+    ['unrecognized confidence',d=>d.insights[0].confidence='certain'],
+    ['future retrieval',d=>d.insights[0].sources[0].retrievedAt='2026-11-17T12:01:00Z'],
+    ['unavailable at review',d=>d.insights[0].sources[0].retrievedAt='2026-11-17T11:59:01Z'],
+    ['future retrieval on a dated article',d=>Object.assign(d.insights[0].sources[0],
+      {publishedAt:'2026-11-16',retrievedAt:'2026-11-17T12:01:00Z'})],
+    ['missing retrieval',d=>delete d.insights[0].sources[0].retrievedAt],
+    ['unsafe source in a second insight',d=>d.insights.push({...d.insights[0],id:'unsafe',
+      sources:[{...d.insights[0].sources[0],url:'https://username@example.org/practice'}]})],
+  ]){
+    const digest=reviewedFixture();mutate(digest);
+    assert.deepEqual(core.reviewedNews(digest,f.now),[],label);
+  }
+  assert.deepEqual(core.reviewedNews(reviewedFixture(),NaN),[]);
+});
+test('news expires at the exact boundary and direct evidence respects retrieval and date-only availability',()=>{
+  const f=fixture(),digest=reviewedFixture(),raw=digest.insights[0];
+  raw.expiresAt=new Date(f.now).toISOString();
+  assert.deepEqual(core.analyzeSelection({...f,news:core.reviewedNews(digest,f.now)}).evidence.news,[]);
+  raw.expiresAt=f.row.start;
+  const [source]=raw.sources;
+  for(const timestamps of [
+    {publishedAt:null,retrievedAt:'2026-11-17T12:00:01Z'},
+    {publishedAt:null,retrievedAt:'2026-11-17'},
+    {publishedAt:'2026-11-17',retrievedAt:undefined},
+    {publishedAt:'2026-11-16',retrievedAt:'2026-11-17T12:00:01Z'},
+    {publishedAt:'2026-11-16',eventDate:'2026-11-18'},
+  ]){
+    const news=[{...raw,sources:[{...source,...timestamps}]}];
+    assert.deepEqual(core.analyzeSelection({...f,news}).evidence.news,[],JSON.stringify(timestamps));
+  }
+});
+test('the Week 13 Houston–Pittsburgh review keeps article and statistical sources within its actual matchup scope',()=>{
+  const f=fixture();
+  const digest=JSON.parse(readFileSync(new URL('fixtures/hou-pit-week-13-news.json',import.meta.url)));
+  const {reviewedAt,season,week}=digest,now=Date.parse(reviewedAt)+1000;
+  const teamName=code=>({PIT:'Pittsburgh Steelers',HOU:'Houston Texans'})[code]??code;
+  const game={...f.games[0],id:'2026_13_HOU_PIT',season,week,home:'PIT',away:'HOU',kickoff:'2026-12-07T01:20:00Z'};
+  const quotes=f.quotes.map((row,i)=>({...row,start:game.kickoff,home:teamName('PIT'),away:teamName('HOU'),
+    selection:teamName(i===0?'PIT':'HOU'),updated:reviewedAt,retrievedAt:new Date(now).toISOString()}));
+  const meta={...f.meta,dataThrough:'2026-12-03',generatedAt:'2026-12-06T20:04:35.671661Z',sourceFetchedAt:'2026-12-06T19:59:54.767757Z'};
+  const input={...f,now,teamName,meta,quotes,row:quotes[0],news:core.reviewedNews(digest,now)};
+  const analyzed=core.analyzeSelection({...input,games:[game]});
+  assert.deepEqual(analyzed.evidence.news[0]?.sources,digest.insights[0].sources);
+  assert.equal(analyzed.evidence.news[0].sources.filter(s=>s.publishedAt===null).length,2);
+  assert.deepEqual(core.analyzeSelection({...input,games:[{...game,week:14}]}).evidence.news,[]);
 });
 for(const [label, change] of [
   ['in-play at another book',{state:'in'}], ['zero score at another book',{awayScore:0}],

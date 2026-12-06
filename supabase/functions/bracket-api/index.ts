@@ -21,6 +21,7 @@ const oddsApiKey=Deno.env.get('ODDS_API_KEY');
 const options={auth:{persistSession:false,autoRefreshToken:false}};
 const serviceClient=serviceRoleKey?createClient(url,serviceRoleKey,options):null;
 const budget=serviceClient?createNFLAnalysisRepository(serviceClient):null;
+const {NFLRecommender}=globalThis as typeof globalThis & {NFLRecommender:{reviewedNews(digest:unknown):unknown[]}};
 const oddsService=serviceClient&&oddsApiKey?createOddsService({
   apiKey:oddsApiKey,
   repository:createOddsRepository(serviceClient),
@@ -28,7 +29,7 @@ const oddsService=serviceClient&&oddsApiKey?createOddsService({
 const analysisService=createNFLAnalysisService({
   loadForecasts:async()=>forecast,
   loadQuotes:async(userId:string)=>oddsService?.query(userId,new URLSearchParams({sport:'nfl'})),
-  loadNews:async()=>news.insights,
+  loadNews:async()=>NFLRecommender.reviewedNews(news),
   reserveBudget:budget?.reserveBudget,
   explain:createNFLAgent({apiKey:Deno.env.get('OPENAI_API_KEY'),model:Deno.env.get('OPENAI_MODEL')}),
 });

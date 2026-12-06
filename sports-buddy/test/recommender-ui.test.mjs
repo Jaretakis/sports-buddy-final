@@ -6,13 +6,13 @@ import {createShell} from './helpers.mjs';
 const flush=()=>new Promise(resolve=>setTimeout(resolve,0));
 const read=name=>readFile(new URL('../apps/nfl/data/'+name,import.meta.url),'utf8').then(JSON.parse);
 const clock=Date.parse('2026-12-08T15:00:00Z');
-async function setup(t,{url='https://example.test/sports/',offline=false,configure}={}){
+async function setup(t,{url='https://example.test/sports/',offline=false,configure,news={insights:[]}}={}){
   const [data,history]=await Promise.all([read('winner-data.json'),read('winner-history.json')]);
-  const game={...data.games.find(g=>g.homeScore===null),id:'fixture',home:'GB',away:'CAR',kickoff:'2026-12-09T18:00:00Z',homeWin:.60,awayWin:.38,tie:.02};
+  const game={...data.games.find(g=>g.homeScore===null),id:'fixture',season:2026,week:14,home:'GB',away:'CAR',kickoff:'2026-12-09T18:00:00Z',homeWin:.60,awayWin:.38,tie:.02};
   data.games=[game];let paid=0;const analyses=[];
   const h=await createShell({includeOriginals:true,url,setup(window){
     window.Date.now=()=>clock;
-    window.fetch=async path=>{if(offline)throw Error('Fixture offline');return {ok:true,json:async()=>String(path).includes('winner-data')?data:String(path).includes('history')?history:{insights:[]}}};
+    window.fetch=async path=>{if(offline)throw Error('Fixture offline');return {ok:true,json:async()=>String(path).includes('winner-data')?data:String(path).includes('history')?history:news}};
     window.SPORTS_BUDDY_HOST={mode:"hosted",ready:true,signedIn:true,async requestOdds(){paid++;throw Error('Provider offline')},async requestNFLAnalysis(payload){analyses.push(payload);throw Error('Agent offline')}};
     configure?.(window);
   }});
@@ -185,4 +185,25 @@ test('a verified explanation keeps matching dated news and expires with the evid
  const due=[...timers.values()].find(x=>x.ms===2000);assert.ok(due);now+=2000;due.fn();
  assert.doesNotMatch(panel.textContent,/Original verified explanation|Dated Packers practice context/);
  assert.match(panel.textContent,/No current reviewed matchup news/);assert.equal(calls,1);
+});
+
+test('the browser loader rejects invalid digests and labels the original retrieval for an undated source',async t=>{
+ const news={schemaVersion:1,scope:'context-only',season:2026,week:14,reviewedAt:'2026-12-08T14:55:00Z',insights:[
+  {id:'practice-data',title:'Practice data',category:'practice',summary:'Practice context.',whyItMatters:'Availability is uncertain.',
+   teamCodes:['GB'],confidence:'medium',status:'supported',scoreAdjustment:null,stats:[],expiresAt:'2026-12-09T18:00:00Z',
+   sources:[{title:'Undated team data',url:'https://example.test/practice-data',fact:'A player practiced.',
+     eventDate:'2026-12-08',publishedAt:null,retrievedAt:'2026-12-08T14:54:00Z'}]}
+ ]};
+ const {window,api,game}=await setup(t,{news}),ui=window.NFLRecommendations,doc=window.document;
+ assert.equal(ui.state.news[0]?.week,game.week);
+ api.getBetting('nfl').rows=quotes(window,game);ui.refresh();doc.querySelector('[data-rec-analyze]').click();
+ const panel=doc.querySelector('#nfl-analysis');
+ assert.match(panel.querySelector('a[href="https://example.test/practice-data"]')?.textContent??'',
+   /Undated team data.*Published unavailable.*Retrieved 2026-12-08T14:54:00Z/);
+ assert.match(panel.textContent,/Interpretation and counterevidence Availability is uncertain/);
+ assert.match(panel.textContent,/Reviewed context only. The model probabilities are unchanged/);
+ const invalid=structuredClone(news);invalid.scope='score-adjustments';
+ const other=await setup(t,{news:invalid});
+ assert.ok(other.window.NFLRecommendations.state.data);
+ assert.equal(other.window.NFLRecommendations.state.news.length,0);
 });
