@@ -1,15 +1,15 @@
 import {parseBracket,parseTitle} from '../_shared/snapshot.js';
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-async function jsonBody(request){
+async function jsonBody(request,limit=262144){
   if(!request.headers.get('content-type')?.toLowerCase().startsWith('application/json'))throw {status:400,message:'Use application/json.'};
   const reader=request.body?.getReader();if(!reader)throw {status:400,message:'A JSON body is required.'};
   const chunks=[];let size=0;
-  while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>262144){await reader.cancel();throw {status:413,message:'Bracket is too large.'};}chunks.push(value);}
+  while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();throw {status:413,message:limit===262144?'Bracket is too large.':'Analysis request is too large.'};}chunks.push(value);}
   const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length;}
   try{return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{throw {status:400,message:'Invalid JSON.'};}
 }
-/** @param {{authenticate: (token:string)=>Promise<{id:string}|null>,repositoryFor:(token:string)=>any,commit:string,origins?:string[],logger?:(entry:any)=>void,oddsService?:{query:(userId:string,params:URLSearchParams)=>Promise<any>}}} options */
-export function createUserHandler({authenticate,repositoryFor,commit,origins=[],logger=()=>{},oddsService}){
+/** @param {{authenticate: (token:string)=>Promise<{id:string}|null>,repositoryFor:(token:string)=>any,commit:string,origins?:string[],logger?:(entry:any)=>void,analysisService?:{analyze:(userId:string,body:any)=>Promise<any>},oddsService?:{query:(userId:string,params:URLSearchParams)=>Promise<any>}}} options */
+export function createUserHandler({authenticate,repositoryFor,commit,origins=[],logger=()=>{},oddsService,analysisService}){
   return async request=>{
     const requestId=crypto.randomUUID(),origin=request.headers.get('origin');
     const headers={'Content-Type':'application/json','Cache-Control':'no-store','X-Request-ID':requestId,'Vary':'Origin'};
@@ -34,6 +34,13 @@ export function createUserHandler({authenticate,repositoryFor,commit,origins=[],
         if(request.method!=='GET')return error('Method is not allowed.',405);
         if(!oddsService)return error('The odds service is unavailable. Try again later.',503);
         return reply(await oddsService.query(user.id,new URL(request.url).searchParams));
+      }
+      if(route==='/api/nfl/analysis'){
+        if(request.method!=='POST')return error('Method is not allowed.',405);
+        if(!analysisService)return error('NFL analysis is unavailable.',503);
+        const body=await jsonBody(request,4096);
+        try{return reply(await analysisService.analyze(user.id,body));}
+        catch(e){return error(e.status===400?'The NFL selection request is invalid.':'NFL analysis is unavailable.',e.status===400?400:503);}
       }
       const repo=repositoryFor(token);
       if(route==='/api/me')return request.method==='GET'?reply({id:user.id,is_owner:await repo.isOwner()}):error('Method is not allowed.',405);

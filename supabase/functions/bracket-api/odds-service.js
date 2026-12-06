@@ -67,6 +67,7 @@ function validateResponse(data,markets,eventId){
     if(event.commence_time!==undefined&&typeof event.commence_time!=='string')fail(UNAVAILABLE);
     const cleanEvent={id:event.id,home_team:event.home_team,away_team:event.away_team,bookmakers:[]};
     if(typeof event.commence_time==='string')cleanEvent.commence_time=event.commence_time;
+    if(typeof event.sport_key==='string')cleanEvent.sport_key=event.sport_key;
     for(const bookmaker of event.bookmakers){
       if(!bookmaker||typeof bookmaker!=='object'||Array.isArray(bookmaker)||!Array.isArray(bookmaker.markets)||bookmaker.markets.length>100)fail(UNAVAILABLE);
       for(const field of ['key','title','last_update'])if(bookmaker[field]!==undefined&&typeof bookmaker[field]!=='string')fail(UNAVAILABLE);
@@ -78,6 +79,8 @@ function validateResponse(data,markets,eventId){
           !Array.isArray(market.outcomes)||market.outcomes.length>200)fail(UNAVAILABLE);
         if(market.last_update!==undefined&&typeof market.last_update!=='string')fail(UNAVAILABLE);
         const cleanMarket={key:market.key,outcomes:[]};
+        // Preserve an explicit settlement conflict through the sanitizing cache boundary.
+        if([event,bookmaker,market,...market.outcomes].some(value=>value?.tieSettlement!=null||value?.settlementSource!=null||value?.nflSettlementConflict===true))cleanMarket.nflSettlementConflict=true;
         const marketLink=sportsbookLink(bookmaker.key,market.link);if(marketLink)cleanMarket.link=marketLink;
         if(typeof market.last_update==='string')cleanMarket.last_update=market.last_update;
         for(const outcome of market.outcomes){
