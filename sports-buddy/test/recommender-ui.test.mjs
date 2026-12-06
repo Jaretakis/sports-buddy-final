@@ -90,3 +90,77 @@ test('server can reject an exact locally eligible quote and an old reply cannot 
  doc.querySelector('#rec-close').click();doc.querySelector('[data-rec-analyze]').click();doc.querySelector('[data-sport="nhl"]').click();
  reply(rejected);await flush();assert.equal(doc.querySelector('#nfl-analysis').hidden,true);assert.equal(window.NFLRecommendations.state.row,null);
 });
+function selectedAnalysis(window,api,meta){
+ const ui=window.NFLRecommendations,now=window.Date.now();
+ const rows=window.NFLSettlement.applyPolicies(api.getBetting('nfl').rows,now);
+ return window.NFLRecommender.analyzeSelection({row:rows.find(q=>q.market==='h2h'),quotes:rows,games:ui.state.data.games,meta:meta??ui.state.data.meta,now,teamName:window.NFLSettlement.teamName});
+}
+function serverResponse(analysis){return {analysis,agent:{status:'available',text:'Original verified explanation.',evidenceIds:[]}};}
+for(const alreadyReturned of [true,false])test('changed forecast invalidates '+(alreadyReturned?'cached':'pending')+' explanation and metrics',async t=>{
+ let finish,calls=0;
+ const {window,api,game}=await setup(t,{configure(win){win.SPORTS_BUDDY_HOST.requestNFLAnalysis=()=>{calls++;return new Promise(resolve=>{finish=resolve});};}});
+ const ui=window.NFLRecommendations,doc=window.document,panel=doc.querySelector('#nfl-analysis');
+ api.getBetting('nfl').rows=quotes(window,game);ui.refresh();
+ const answer=serverResponse(structuredClone(selectedAnalysis(window,api)));
+ doc.querySelector('[data-rec-analyze]').click();
+ if(alreadyReturned){finish(answer);await flush();assert.match(panel.textContent,/Original verified explanation/);}
+ Object.assign(ui.state.data.games[0],{homeWin:.45,awayWin:.53});ui.refresh();
+ if(!alreadyReturned){finish(answer);await flush();}
+ assert.match(panel.textContent,/No model edge/);assert.doesNotMatch(panel.textContent,/Original verified explanation|Potential value/);assert.equal(calls,1);
+});
+test('the server results cutoff expires on its own scheduled boundary while browser data stays fresh',async t=>{
+ let clockNow=Date.parse('2026-12-09T00:00:00Z')-250,timers=new Map(),next=0,calls=0,answer;
+ const {window,api,game}=await setup(t,{configure(win){
+  win.Date.now=()=>clockNow;win.setTimeout=(fn,ms)=>{timers.set(++next,{fn,ms});return next;};win.clearTimeout=id=>timers.delete(id);
+  win.SPORTS_BUDDY_HOST.requestNFLAnalysis=async()=>{calls++;return answer;};
+ }});
+ const ui=window.NFLRecommendations,doc=window.document;
+ const rows=quotes(window,game).map(q=>({...q,updated:new Date(clockNow-1000).toISOString(),retrievedAt:new Date(clockNow).toISOString()}));
+ api.getBetting('nfl').rows=rows;ui.refresh();
+ answer=serverResponse(selectedAnalysis(window,api,{...ui.state.data.meta,dataThrough:'2026-12-01'}));
+ doc.querySelector('[data-rec-analyze]').click();await flush();assert.match(doc.querySelector('#nfl-analysis').textContent,/Original verified explanation/);
+ const due=[...timers.values()].find(x=>x.ms===251);assert.ok(due,'model expiry scheduled for the first invalid millisecond');
+ clockNow+=251;due.fn();const panel=doc.querySelector('#nfl-analysis');assert.match(panel.textContent,/eight days old/);assert.doesNotMatch(panel.textContent,/Original verified explanation|Potential value/);
+ assert.equal(calls,1);assert.ok(doc.querySelector('[data-rec-analyze]'),'newer local forecast still qualifies');
+});
+for(const [description,kind,bundled] of [['bundled ESPN','retrieved',true],['live retrieval','retrieved',false],['provider with retrieval','provider',false],['missing time','unknown',false]])test(description+' analysis identifies observed times and source',async t=>{
+ const {window,api,game}=await setup(t),ui=window.NFLRecommendations,doc=window.document;
+ const b=api.getBetting('nfl'),[base]=quotes(window,game);
+ const updated=kind==='unknown'?null:base.updated,retrievedAt=kind==='provider'?base.retrievedAt:undefined;
+ const row={...base,source:kind==='provider'?'The Odds API':'ESPN',bundled,timestampKind:kind,updated,retrievedAt};
+ b.rows=[row];ui.analyze(row,doc.querySelector('#rec-game'));const p=doc.querySelector('#nfl-analysis');
+ const date=s=>new Date(s).toLocaleString();
+ assert.ok(p.textContent.includes('Book update '+(kind==='provider'?date(updated):'unavailable')));
+ assert.ok(p.textContent.includes('Retrieved '+(kind==='unknown'?'unavailable':date(retrievedAt??updated))));
+ assert.ok(p.textContent.includes(row.source));if(bundled)assert.match(p.textContent,/bundled snapshot/i);
+});
+test('both home and away Rams aliases match the search independently of the Chargers',async t=>{
+ const {window,game}=await setup(t),ui=window.NFLRecommendations,doc=window.document;
+ ui.state.data.games=[{...game,id:'rams-home',home:'LA'},{...game,id:'rams-away',away:'LA'},{...game,id:'chargers-home',home:'LAC'}];
+ ui.refresh();const select=doc.querySelector('#rec-game');
+ assert.match(select.querySelector('[value="rams-home"]').textContent,/at Los Angeles Rams/);
+ assert.match(select.querySelector('[value="rams-away"]').textContent,/Los Angeles Rams at/);
+ assert.match(select.querySelector('[value="chargers-home"]').textContent,/Los Angeles Chargers/);
+ const search=doc.querySelector('#rec-search');search.value='Rams';search.dispatchEvent(new window.Event('input',{bubbles:true}));
+ assert.match(doc.querySelector('#rec-body').textContent,/2 upcoming games/);
+});
+test('cold open retains a game across a pending request, failure and retry, then clears a nonexistent game',async t=>{
+ let release,fail=true;const {window}=await setup(t,{url:'https://example.test/sports/#home',configure(win){
+   const fetch=win.fetch;win.fetch=async path=>{if(String(path).includes('winner-data')&&fail){await new Promise(resolve=>{release=resolve;});throw Error('Fixture offline');}return fetch(path);};
+ }});
+ const ui=window.NFLRecommendations,doc=window.document;ui.open({gameId:'fixture'});assert.equal(ui.state.gameId,'fixture');release();await flush();
+ assert.equal(ui.state.gameId,'fixture');fail=false;doc.querySelector('#rec-retry').click();await flush();assert.equal(doc.querySelector('#rec-game').value,'fixture');
+ ui.open({gameId:'absent'});assert.equal(doc.querySelector('#rec-game').value,'');
+});
+test('removed ranked selection falls back to the game selector instead of the next ranked team',async t=>{
+ const {window,api,game}=await setup(t),doc=window.document,ui=window.NFLRecommendations;
+ api.getBetting('nfl').rows=quotes(window,game);ui.refresh();doc.querySelector('[data-rec-analyze]').focus();
+ Object.assign(ui.state.data.games[0],{homeWin:.30,awayWin:.68});ui.refresh();
+ assert.equal(doc.activeElement,doc.querySelector('#rec-game'));assert.match(doc.querySelector('[data-rec-analyze]').textContent,/Carolina Panthers/);
+});
+test('closing a market panel with a removed trigger restores a visible Market Board control',async t=>{
+ const {window,api,game}=await setup(t),doc=window.document,ui=window.NFLRecommendations;
+ api.getBetting('nfl').rows=quotes(window,game);ui.navigate('markets');const button=doc.querySelector('[data-bet-action="analyze"]');
+ button.click();button.remove();doc.querySelector('#rec-close').click();
+ assert.equal(doc.activeElement,doc.querySelector('#market-search'));assert.ok(!doc.activeElement.closest('[hidden]'));
+});

@@ -12,10 +12,11 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const nowValue=now=>now instanceof Date?now.getTime():typeof now==='number'?now:Date.now();
 const localDate=(ms,timeZone)=>new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).format(ms);
 function catalog(){return root.SPORTS_BUDDY_DATA?.teamCatalog?.filter(t=>t.sport==='nfl')??[];}
-function team(code){const fixed=CODE_ALIASES[code]??code,items=catalog();return items.find(t=>t.code===fixed)||items.find(t=>t.code===code)||null;}
-function teamName(code){return team(code)?.name??NFL_CODES[CODE_ALIASES[code]??code]??code;}
+function canonicalCode(code){return Object.hasOwn(CODE_ALIASES,code)?CODE_ALIASES[code]:code;}
+function team(code){const fixed=canonicalCode(code),items=catalog();return items.find(t=>t.code===fixed)||items.find(t=>t.code===code)||null;}
+function teamName(code){return team(code)?.name??NFL_CODES[canonicalCode(code)]??code;}
 function normalized(v){return String(v??'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');}
-function sameTeam(value,code){const t=team(code),names=[code,CODE_ALIASES[code],t?.code,t?.name,t?.alias,NFL_CODES[code],NFL_CODES[CODE_ALIASES[code]??code]].filter(Boolean);return names.some(n=>normalized(n)===normalized(value));}
+function sameTeam(value,code){const t=team(code),names=[code,CODE_ALIASES[code],t?.code,t?.name,t?.alias,NFL_CODES[code],NFL_CODES[canonicalCode(code)]].filter(Boolean);return names.some(n=>normalized(n)===normalized(value));}
 function validGame(g){return !!g&&typeof g.id==='string'&&typeof g.home==='string'&&typeof g.away==='string'&&g.home!==g.away&&Number.isFinite(dateMs(g.kickoff))&&['pre','in','post','cancelled','canceled'].includes(g.state??'pre')&&validProbability(g.homeWin)&&validProbability(g.awayWin)&&validProbability(g.tie)&&Math.abs(g.homeWin+g.awayWin+g.tie-1)<1e-7;}
 function decisiveMass(row){return finite(row?.homeWin)&&finite(row?.awayWin)&&row.homeWin+row.awayWin>0;}
 function groupGames(games,now=Date.now(),timeZone=Intl.DateTimeFormat().resolvedOptions().timeZone){
@@ -198,6 +199,6 @@ function mount(container,options={}){
  root.addEventListener('pagehide',dispose);
  return {state,open,loadArtifacts,loadOdds,render,setFilter,setView,pause,dispose};
 }
-const api={mount,open:()=>root.__NFL_DESK_INSTANCE?.open(),groupGames,upcomingWeek,marketComparison,track,grade,validateArtifacts,evaluationView,oddsEnabled,TRACKING_KEY};
+const api={mount,canonicalCode,open:()=>root.__NFL_DESK_INSTANCE?.open(),groupGames,upcomingWeek,marketComparison,track,grade,validateArtifacts,evaluationView,oddsEnabled,TRACKING_KEY};
 root.NFLDesk=api;
 })(typeof window==='object'?window:globalThis);
