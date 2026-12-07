@@ -106,6 +106,14 @@
       ${stats([['Model win · no tie',percent(m.probability)],['Break-even',percent(m.breakEven)],['Edge',points(m.edge)],['Expected return',percent(m.expectedReturn)]])}
       <button class="button primary" data-rec-analyze="${i}">Analyze <span class="sr-only">${esc(q.selection)} at ${esc(q.book)}</span>↗</button></article>`;
   }
+  function emptyState(){
+    if(state.loading)return '<div class="rec-empty"><h3>Checking forecast coverage…</h3></div>';
+    if(!oddsConnected()){
+      const host=hostedOdds(),snapshot=getBetting('nfl').fetched;
+      return `<div class="rec-empty"><h3>Live prices needed</h3><p>Picks only use sportsbook prices fetched in the last 15 minutes${snapshot?`, so the saved prices from ${esc(quoteDate(snapshot))} can’t produce one`:''}. ${host?'Sign in to load today’s prices.':'Connect a provider in Data &amp; APIs to load today’s prices.'}</p>${host?.openAccount?'<button class="button primary" id="rec-signin">Sign in to load prices</button>':''}</div>`;
+    }
+    return '<div class="rec-empty"><h3>No qualifying selections</h3><p>No game clears the bar right now. A pick needs a model forecast, a current price for both sides, verified tie rules and an expected return above 2%. An empty list is a normal result.</p></div>';
+  }
   function renderBoard(){
     const container=board();if(!activated||state.view!=='recommendations')return;
     if(!container.hasChildNodes())container.innerHTML=`<header class="rec-heading"><h1 id="recommendations-title">Recommendations</h1><p>Pregame NFL moneylines ranked by model-estimated return.</p></header><div class="rec-controls"><label>Game<select id="rec-game"></select></label><label>Search teams<input type="search" id="rec-search" placeholder="Team or matchup"></label><button class="button primary" id="rec-load">Load live prices</button></div><p id="rec-status" role="status"></p><div id="rec-body"></div><div id="nfl-model-quality"></div>`;
@@ -126,7 +134,7 @@
     if(state.data)status.push('Model generated '+quoteDate(state.data.meta.generatedAt)+' · Results through '+state.data.meta.dataThrough+'.');
     get('rec-status').textContent=status.filter(Boolean).join(' ');
     const reasons=new Map();for(const x of ranked.excluded)reasons.set(x.reason,(reasons.get(x.reason)||0)+1);
-    get('rec-body').innerHTML=`<div class="rec-section-heading"><h2>Ranked selections</h2><span>${ranked.coverage.displayed} shown · ${ranked.coverage.games} upcoming games</span></div><div class="rec-cards">${ranked.picks.map(card).join('')||`<div class="rec-empty"><h3>${state.loading?'Checking forecast coverage…':'No qualifying selections'}</h3><p>Selections need an exact forecast, current paired prices, verified tie settlement and an expected return above 2%.</p></div>`}</div>
+    get('rec-body').innerHTML=`<div class="rec-section-heading"><h2>Ranked selections</h2><span>${ranked.coverage.displayed} shown · ${ranked.coverage.games} upcoming games</span></div><div class="rec-cards">${ranked.picks.map(card).join('')||emptyState()}</div>
       ${reasons.size?`<section class="rec-coverage"><h3>Coverage details</h3><ul>${[...reasons].map(([reason,n])=>`<li>${esc(reason)} <strong>× ${n}</strong></li>`).join('')}</ul></section>`:''}
       <p class="rec-note">Experimental winner model. Probability edge compares the non-tie win chance with break-even. Expected return includes ties. Recommended stake unavailable without reviewed staking validation.</p>
       ${state.error?'<button class="button secondary" id="rec-retry">Retry forecasts</button>':''}`;
@@ -260,6 +268,7 @@
     if(e.target.closest('#nfl-menu-toggle'))drawer(get('nfl-menu-toggle').getAttribute('aria-expanded')!=='true');
     if(e.target.closest('#rec-close'))close();
     if(e.target.closest('#rec-retry'))void fetchData(true);
+    if(e.target.closest('#rec-signin')){hostedOdds()?.openAccount?.();return;}
     if(e.target.closest('#rec-load')&&!getBetting('nfl').busy){void fetchData(true);void refreshBetting('api-games');}
     const button=e.target.closest('[data-rec-analyze]');if(button)analyze(state.picks[Number(button.dataset.recAnalyze)]?.quote,button);
   });

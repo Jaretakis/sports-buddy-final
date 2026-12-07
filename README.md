@@ -51,4 +51,4 @@ For the completed local checks, release boundaries and next-chat starting point,
 
 ## Final-project record
 
-`ROUNDS.md` will identify the deployed base and two new feature rounds. The original PS3 site is unchanged. Final-project submission metadata stays in the assignments repository's `project/SUBMIT.md`.
+`ROUNDS.md` records the deployed base and two feature rounds: the NFL recommender and the five-sport app. The original PS3 site is unchanged. Final-project submission metadata stays in the assignments repository's `project/SUBMIT.md`.

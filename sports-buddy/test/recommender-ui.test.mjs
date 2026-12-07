@@ -212,3 +212,14 @@ test('the browser loader rejects invalid digests and labels the original retriev
  assert.ok(other.window.NFLRecommendations.state.data);
  assert.equal(other.window.NFLRecommendations.state.news.length,0);
 });
+
+test('signed-out visitors are told that live prices are needed and can sign in from the empty list',async t=>{
+ let opened=0;
+ const {window}=await setup(t,{configure(window){window.SPORTS_BUDDY_HOST.signedIn=false;window.SPORTS_BUDDY_HOST.openAccount=()=>{opened++;};}});
+ const board=window.document.querySelector('#nfl-recommendations');
+ assert.match(board.textContent,/Live prices needed/);
+ assert.match(board.textContent,/last 15 minutes/);
+ assert.doesNotMatch(board.textContent,/No qualifying selections/);
+ board.querySelector('#rec-signin').click();
+ assert.equal(opened,1);
+});

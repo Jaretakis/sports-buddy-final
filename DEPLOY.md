@@ -74,7 +74,7 @@ Private saves store the complete bracket snapshot, prediction model, season and 
 
 **My Brackets → Edit** loads a private save into Build My Bracket. **Save changes** sends a validated full-record PATCH to the same private ID, and **Save a copy** creates a new row. Changing an early winner clears dependent picks; all 63 winners must be complete before saving. Edits keep the source prediction model and unchanged games' probabilities. The historical model still supplies the builder's grade. Requests delayed across an account switch or newer builder edits cannot restore stale picks. Like existing renames, concurrent changes to the same save use the last successful write.
 
-Production migrations are additive. Hosted Postgres is independent of frontend/function artifacts, so deployment does not reset saves. The workflow runs regression, API, UI, RLS, restart-persistence, Deno and frontend build checks before production deployment. GitHub Actions is the intended sole automatic production release path; Vercel Git auto-deployment is disabled. Previews have no production settings.
+Production migrations are additive. Hosted Postgres is independent of frontend/function artifacts, so deployment does not reset saves. This repository's GitHub Actions workflow (`.github/workflows/test.yml`) runs the unit tests, source and data checks and the frontend build on every push and pull request; it does not deploy. Vercel Git auto-deployment is disabled, so production deployments are made manually. Previews have no production settings.
 
 ## Verification status — October 12, 2026
 
