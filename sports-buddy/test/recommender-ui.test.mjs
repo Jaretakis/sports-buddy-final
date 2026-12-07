@@ -223,3 +223,36 @@ test('signed-out visitors are told that live prices are needed and can sign in f
  board.querySelector('#rec-signin').click();
  assert.equal(opened,1);
 });
+test('signed out, the agent is labeled as needing Google sign-in and is never called',async t=>{
+ let opened=0;
+ const {window,api,game,analyses}=await setup(t,{configure(window){window.SPORTS_BUDDY_HOST.signedIn=false;window.SPORTS_BUDDY_HOST.openAccount=()=>{opened++;};}}),doc=window.document;
+ api.getBetting('nfl').rows=quotes(window,game);
+ const board=doc.querySelector('#nfl-recommendations'),select=board.querySelector('select');
+ select.value='fixture';select.dispatchEvent(new window.Event('change',{bubbles:true}));
+ board.querySelector('[data-rec-analyze]').click();await flush();
+ const panel=doc.querySelector('#nfl-analysis'),agent=panel.querySelector('.rec-agent');
+ assert.match(panel.textContent,/Potential value/,'the local assessment still works signed out');
+ assert.match(agent.textContent,/Google sign-in required/);
+ assert.match(agent.textContent,/You must sign in with Google to use the agent/);
+ const conversation=panel.querySelector('.advisor-conversation');
+ assert.match(conversation.textContent,/Google sign-in required/);
+ assert.equal(conversation.querySelector('.agent-signin').hidden,false);
+ assert.equal(conversation.querySelector('textarea').disabled,true);
+ assert.match(conversation.querySelector('.agent-signin').textContent,/You must sign in with Google to use the agent/);
+ assert.equal(conversation.querySelector('[role="status"]').textContent,'','the message is not repeated below the form');
+ agent.querySelector('[data-agent-signin]').click();
+ conversation.querySelector('[data-agent-signin]').click();
+ assert.equal(opened,2,'each sign-in button opens the account page once');
+ assert.equal(analyses.length,0,'no agent request is sent while signed out');
+});
+test('signed in, the agent keeps its label but shows no sign-in prompt',async t=>{
+ const {window,api,game}=await setup(t),doc=window.document;
+ api.getBetting('nfl').rows=quotes(window,game);
+ const board=doc.querySelector('#nfl-recommendations'),select=board.querySelector('select');
+ select.value='fixture';select.dispatchEvent(new window.Event('change',{bubbles:true}));
+ board.querySelector('[data-rec-analyze]').click();await flush();
+ const panel=doc.querySelector('#nfl-analysis');
+ assert.match(panel.querySelector('.rec-agent').textContent,/Google sign-in required/);
+ assert.equal(panel.querySelector('.rec-agent [data-agent-signin]'),null);
+ assert.equal(panel.querySelector('.advisor-conversation .agent-signin').hidden,true);
+});

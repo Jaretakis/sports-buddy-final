@@ -17,9 +17,14 @@
   const currentRow=row=>getBetting(row.sport).rows.find(candidate=>sameOffer(row,candidate));
   const providerOffer=row=>row.source==='The Odds API'&&row.timestampKind==='provider'&&OddsCore.freshness(row)==='Recently fetched';
   const transport=()=>hostedOdds()?.ready&&hostedOdds().signedIn?hostedOdds():null;
+  // The agent runs only for signed-in accounts (the server returns 401 otherwise), so say so plainly.
+  const signedOut=()=>Boolean(hostedOdds()&&!hostedOdds().signedIn);
+  const signInTag='<span class="agent-signin-tag">Google sign-in required</span>';
+  document.addEventListener('click',event=>{if(event.target.closest('[data-agent-signin]'))hostedOdds()?.openAccount?.();});
 
   function mountConversation(node,{request,enabled=()=>true,onAssessment=()=>{}}){
-    node.innerHTML=`<h3>Ask about this selection</h3><p>Each question uses the current quote and evidence.</p>
+    node.innerHTML=`<h3>Ask the agent about this selection ${signInTag}</h3><p>Each question uses the current quote and evidence.</p>
+      <div class="agent-signin" hidden><p>You must sign in with Google to use the agent.</p><button type="button" class="button primary" data-agent-signin>Sign in with Google</button></div>
       <div class="advisor-suggestions">${prompts.map(question=>`<button type="button" data-advisor-question>${esc(question)}</button>`).join('')}</div>
       <ol class="advisor-transcript" aria-live="polite" aria-label="Conversation"></ol>
       <form><label>Question<textarea name="question" maxlength="600" rows="2" required></textarea></label><button type="submit" class="button primary">Send</button></form>
@@ -28,8 +33,11 @@
     let epoch=0,pending=false;
     function sync(){
       const canAsk=enabled();
-      for(const control of node.querySelectorAll('textarea,button'))control.disabled=pending||!canAsk;
-      if(!canAsk)status.textContent='A signed-in account and a current provider quote are required to ask questions.';
+      for(const control of node.querySelectorAll('textarea,button:not([data-agent-signin])'))control.disabled=pending||!canAsk;
+      const out=signedOut();
+      node.querySelector('.agent-signin').hidden=!out;
+      // Signed out, the sign-in box above already says what to do.
+      if(!canAsk)status.textContent=out?'':'A current provider quote is required to ask questions.';
     }
     function append(question,text){
       const item=document.createElement('li');
@@ -263,5 +271,5 @@
   root.addEventListener('focus',refresh);
   root.addEventListener('pagehide',()=>clearTimeout(timer));
   root.addEventListener('pageshow',refresh);
-  root.SportsAdvisorUI={route,refresh,analyze,mountConversation,mountHandoff,quoteFields,quality,loadModels};
+  root.SportsAdvisorUI={route,refresh,analyze,mountConversation,mountHandoff,quoteFields,quality,loadModels,signInTag};
 })(window);
