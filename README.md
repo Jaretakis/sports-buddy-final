@@ -4,6 +4,22 @@ A separate SI 212 final project extending Problem Set 3. This base preserves Bra
 
 This repository starts with a fresh history. Existing features belong to the base; new final-project rounds will have separately committed specs, plans and implementations. The separate frontend and API are deployed. Google sign-in and protected live odds were verified on December 6. The NFL recommender was deployed from the tested feature branch on December 6; its optional OpenAI connection remains deferred. See DEPLOY.md for verification boundaries.
 
+## Final-project rounds
+
+Live app: https://sports-buddy-final.vercel.app/ · Base: `e18a1c2` (see `ROUNDS.md`).
+
+### Round 1: NFL recommender
+
+Ranked NFL moneyline selections for bettors, with the model's win chance, break-even price, no-vig market price, estimated expected return and a 20,000-trial simulation for each pick.
+
+**Where to see it:** open the **NFL** tab. **Recommendations** is the first page (`/#nfl?view=recommendations`). Sign in with Google and press **Refresh live prices** to rank current sportsbook prices, then press **Analyze** on a selection for the full breakdown. **Model quality** at the bottom shows how the model scored on held-out games.
+
+### Round 2: Five-sport app
+
+One Sports Buddy dashboard that brings recommendations, the same expected-value analysis, model-quality reports and follow-up questions to all five sports: NCAA Basketball, NFL, NHL, MLB and College Football.
+
+**Where to see it:** use the sport tabs across the top. Each sport's left sidebar has **Recommendations**, **Games**, **Market Board**, **Analysis**, **Saved Picks** and **Model quality** (for example `/#nhl?view=recommendations`). After signing in, **Load live prices** fills the recommendations. **Analyze** opens the analysis panel with suggested questions and a copyable bet slip. Basketball keeps its bracket builder under **Brackets**.
+
 ## Unified all-sports release
 
 The final project now builds one Sports Buddy root dashboard, five sport tabs, integrated basketball saves, sport-specific quantitative analysis and a bounded question panel. See [verification and release boundaries](docs/unified-sports-buddy-verification.md). The original PS3 site is untouched.
