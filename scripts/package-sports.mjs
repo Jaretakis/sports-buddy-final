@@ -17,7 +17,7 @@ export function renderHostedBasketball(html){
     .replace('<header class="header">','<header class="header" hidden>')
     .replace('<h2>&quot;user name&quot; <span>BRACKET BUDDY</span></h2>','<h2>Tournament simulation</h2>')
     .replaceAll('Bracket Buddy','Sports Buddy')
-    .replace('</head>','<link id="sport-light-theme" data-sports-buddy-theme rel="stylesheet" href="/sports/src/light-workspace.css"><style>html[data-sports-buddy-embed] #blankHero{display:none!important}html[data-sports-buddy-embed] .sim-head h2{color:#183047!important}</style></head>');
+    .replace('</head>','<link id="sport-light-theme" data-sports-buddy-theme rel="stylesheet" href="/sports/src/light-workspace.css"><style>html[data-sports-buddy-embed] #blankHero{display:none!important}html[data-sports-buddy-embed] .sim-head h2{color:var(--text)!important}</style></head>');
 }
 
 export async function packageSports({sourceRoot,outputRoot,hostScript,hostStyles=[]}){

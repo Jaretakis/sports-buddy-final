@@ -1,19 +1,22 @@
 /* Presentation only: no forecasts, selections or browser storage are changed. */
 (function(){
  const palettes={
-  home:['#eef2ff','#c7d5ff','#304bb2'],
-  basketball:['#fff4ed','#ffd6bc','#a83c19'],
-  nfl:['#eff7ff','#b9e0ff','#1656a7'],
-  nhl:['#edfbff','#abe9f2','#08657b'],
-  mlb:['#effbf5','#b9edd3','#176746'],
-  cfb:['#f6f2ff','#ddcbff','#6340a4']
+  // [dark tint for active surfaces, light accent for text on dark, fill for buttons with white text]
+  home:['#262a3a','#a9b8ff','#3550c4'],
+  basketball:['#3a2a24','#ffb08a','#b4461f'],
+  nfl:['#24303f','#9cc3ff','#1d5fbf'],
+  nhl:['#20343a','#7fdcea','#0b7088'],
+  mlb:['#21342b','#8fe0b5','#1b7a52'],
+  cfb:['#2e2840','#c9b4ff','#6d48b5']
  };
  const normalize=value=>String(value??'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const basketballTeams=window.SPORTS_BUDDY_DATA?.teamCatalog.filter(t=>t.sport==='basketball')??[];
  const bracketAliases={calbaptist:'2856',miamifl:'2390'};
+ // Team text sits on the dark #212123 surface, so contrast is measured against it.
+ const SURFACE_LUMINANCE=0.0154+0.05;
  function contrast(hex){
   const [r,g,b]=hex.match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
-  return 1.05/(r*.2126+g*.7152+b*.0722+.05);
+  return (r*.2126+g*.7152+b*.0722+.05)/SURFACE_LUMINANCE;
  }
  function teamColor(sport,team){
   const stored=window.SPORTS_BUDDY_TEAM_COLORS?.teams?.[sport]?.[team.id]??[];
@@ -21,9 +24,9 @@
   const choices=[team.color??stored[0],team.alternateColor??stored[1]].filter(valid);
   const readable=choices.find(color=>contrast(color)>=4.5);
   if(readable)return '#'+readable.toLowerCase();
-  if(!choices.length)return '#183047';
+  if(!choices.length)return '#f8f7f9';
   let color=choices[0];
-  while(contrast(color)<4.5)color=color.match(/../g).map(x=>Math.floor(parseInt(x,16)*.9).toString(16).padStart(2,'0')).join('');
+  while(contrast(color)<4.5)color=color.match(/../g).map(x=>{const v=parseInt(x,16);return Math.min(255,Math.ceil(v+(255-v)*.12)).toString(16).padStart(2,'0');}).join('');
   return '#'+color.toLowerCase();
  }
  function connectBracket(inner,doc){
@@ -104,9 +107,9 @@
   }
  }
  function apply(id,doc=document){
-  const name=palettes[id]?id:'home',[base,tint,deep]=palettes[name],root=doc.documentElement;
-  root.dataset.sportTheme=name;root.style.colorScheme='light';
-  const vars={'--bg':base,'--bg2':'#ffffff','--bg3':tint,'--surface-tint':tint,'--deep':deep,'--accent':deep,'--gold':deep,'--gold-bright':deep,'--gold-soft':deep,'--primary':deep,'--primary-dim':deep,'--ink':base,'--ink-soft':base,'--panel':'#ffffff','--raised':tint,'--panel-raised':tint,'--line':'#c9d7e2','--line-light':'#bdcddd','--border':'#c9d7e2','--text':'#183047','--text2':'#425970','--muted':'#526779','--muted-strong':'#425970','--green':'#176746','--red':'#a52a32','--blue':'#1656a7'};
+  const name=palettes[id]?id:'home',[tint,deep,fill]=palettes[name],root=doc.documentElement;
+  root.dataset.sportTheme=name;root.style.colorScheme='dark';
+  const vars={'--bg':'#151516','--bg2':'#212123','--bg3':'#2b2b2e','--surface-tint':tint,'--deep':deep,'--fill':fill,'--accent':deep,'--gold':deep,'--gold-bright':deep,'--gold-soft':deep,'--primary':fill,'--primary-dim':fill,'--ink':'#151516','--ink-soft':'#212123','--panel':'#212123','--raised':'#2b2b2e','--panel-raised':'#2b2b2e','--line':'#424246','--line-light':'#4d4d52','--border':'#424246','--text':'#f8f7f9','--text2':'#c4c0c8','--muted':'#c4c0c8','--muted-strong':'#dcd8e0','--green':'#7fd6a3','--red':'#ff9a9a','--blue':'#9cc3ff'};
   for(const [key,value] of Object.entries(vars))root.style.setProperty(key,value,'important');
   if(doc!==document&&!doc.getElementById('sport-light-theme')){
    const css=doc.createElement('link');css.id='sport-light-theme';css.rel='stylesheet';css.href='../../src/light-workspace.css';doc.head.append(css);
