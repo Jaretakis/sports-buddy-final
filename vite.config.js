@@ -38,7 +38,15 @@ export default defineConfig({
       const builtEditor=await readFile(resolve(outputRoot,'index.html'),'utf8');
       await mkdir(basketball,{recursive:true});
       await writeFile(resolve(basketball,'index.html'),renderHostedBasketball(builtEditor));
-      await packageSports({sourceRoot:sports,outputRoot,hostScript:'/'+host.fileName});
+      // A JS entry's imported CSS is emitted but not linked anywhere, so link it from the hosted shell.
+      const hostStyles=new Set(),seen=new Set();
+      const collect=chunk=>{
+        if(!chunk||seen.has(chunk.fileName))return;seen.add(chunk.fileName);
+        for(const file of chunk.viteMetadata?.importedCss??[])hostStyles.add('/'+file);
+        for(const file of chunk.imports??[])collect(bundle[file]);
+      };
+      collect(host);
+      await packageSports({sourceRoot:sports,outputRoot,hostScript:'/'+host.fileName,hostStyles:[...hostStyles]});
     }
   }]
 });

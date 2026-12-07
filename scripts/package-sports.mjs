@@ -3,10 +3,12 @@ import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
 const reports=new Set(['report.md','experiments-report.md','efficiency-report.md']);
-export function renderHostedShell(html,hostScript){
+export function renderHostedShell(html,hostScript,hostStyles=[]){
+  for(const href of hostStyles)if(!/^\/assets\/[a-zA-Z0-9_.-]+\.css$/.test(href))throw Error('Invalid hosted stylesheet path.');
+  const styles=hostStyles.map(href=>`<link rel="stylesheet" href="${href}">`).join('');
   const bridge='<script>window.SPORTS_BUDDY_HOST={mode:"hosted",assetBase:"/sports/",ready:false,signedIn:false,requestOdds:async()=>{throw Error("Account connection is loading. Try again in a moment.")}};</script>';
   return html.replace(/(src|href)="((?:src|data|apps)\/[^"]+)"/g,'$1="/sports/$2"')
-    .replace('</head>',bridge+`<script type="module" src="${hostScript}"></script></head>`);
+    .replace('</head>',bridge+`<script type="module" src="${hostScript}"></script>`+styles+'</head>');
 }
 
 export function renderHostedBasketball(html){
@@ -18,7 +20,7 @@ export function renderHostedBasketball(html){
     .replace('</head>','<link id="sport-light-theme" data-sports-buddy-theme rel="stylesheet" href="/sports/src/light-workspace.css"><style>html[data-sports-buddy-embed] #blankHero{display:none!important}html[data-sports-buddy-embed] .sim-head h2{color:#183047!important}</style></head>');
 }
 
-export async function packageSports({sourceRoot,outputRoot,hostScript}){
+export async function packageSports({sourceRoot,outputRoot,hostScript,hostStyles=[]}){
   if(!/^\/assets\/[a-zA-Z0-9_.-]+\.js$/.test(hostScript))throw Error('Invalid hosted script path.');
   const target=path.join(outputRoot,'sports');await mkdir(target,{recursive:true});
   const allowed=source=>{
@@ -31,6 +33,6 @@ export async function packageSports({sourceRoot,outputRoot,hostScript}){
   };
   for(const entry of ['src','data','apps'])await cp(path.join(sourceRoot,entry),path.join(target,entry),{recursive:true,filter:allowed});
   await packageLab(path.join(target,'apps/tournament-lab'));
-  const html=renderHostedShell(await readFile(path.join(sourceRoot,'index.html'),'utf8'),hostScript);
+  const html=renderHostedShell(await readFile(path.join(sourceRoot,'index.html'),'utf8'),hostScript,hostStyles);
   await Promise.all([outputRoot,target].map(dir=>writeFile(path.join(dir,'index.html'),html)));
 }

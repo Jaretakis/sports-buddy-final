@@ -33,3 +33,10 @@ test('hosted build copies and wires the real shared team-logo assets',async t=>{
   assert.match(helper,/a1\.espncdn\.com/);assert.match(helper,/data-logo-fallback/);
   for(const file of ['test/team-logos.test.mjs','apps/nfl/model/test_winner.py'])await assert.rejects(()=>access(path.join(target,file)));
 });
+
+test('hosted shell links the stylesheets the Auth entry imports',async()=>{
+  const {renderHostedShell}=await import('../scripts/package-sports.mjs');
+  const html=renderHostedShell('<html><head></head><body></body></html>','/assets/sports-host-a.js',['/assets/google-login-b.css']);
+  assert.match(html,/<link rel="stylesheet" href="\/assets\/google-login-b\.css"><\/head>/);
+  assert.throws(()=>renderHostedShell('<head></head>','/assets/sports-host-a.js',['https://example.com/x.css']),/Invalid hosted stylesheet/);
+});
