@@ -2,6 +2,12 @@ App: https://sports-buddy-final.vercel.app
 API: https://uwnqxryyeieposgznlcc.supabase.co/functions/v1/bracket-api
 Protected: /api/brackets
 
+## Frontend release — December 6, 2026 (evening)
+
+Commit `42a6b20587db29d3b5f778ed12bbdb54f737d58b` (`main` after merging pull requests #3 and #4) is deployed to the Sports Buddy Final frontend. Vercel deployment: `dpl_9Rq6VvLt7mRQEVMgB1FRfAinDLMK`. It was deployed manually with `vercel deploy --prod`. The CLI was run twice by mistake, so a second production deployment of the same commit also exists; the production alias points at `dpl_9Rq6VvLt7mRQEVMgB1FRfAinDLMK`.
+
+This release changes only the frontend and documentation. Signed-out visitors to Recommendations now see "Live prices needed", with the 15-minute price-freshness rule explained and a sign-in button, instead of an unexplained "No qualifying selections". The backend, Edge Function and database were not redeployed, and no migrations were applied. The new GitHub Actions `Test` workflow passed on `main` for this commit. The served `/sports/` page was checked in a phone-sized browser and shows the new message. Signed-in behavior was not re-verified in this release.
+
 ## Release verified — December 6, 2026
 
 Commit `40957564f4a6e680415169c17248b3ac9b00e9d0` is deployed to the separate Sports Buddy Final frontend and backend. Production: https://sports-buddy-final.vercel.app/sports/#nfl?view=recommendations. Vercel deployment: `dpl_E3sj8UznSXPdPv8GjbUduQdULPY2`. The additive `202612060001_nfl_agent_budget.sql` migration was applied successfully; no other pending migrations were applied.
