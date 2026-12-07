@@ -83,6 +83,7 @@
     });
   }
 
+  function throughDate(value){return value?String(value).replace(/T.*$/,''):'unavailable';}
   function qualityMarkup(model){
     const q=model?.quality,meta=model?.meta;
     if(!q||!meta)return '<p>Published model evaluation is unavailable.</p>';
@@ -91,7 +92,7 @@
     const comparison=q.comparison==='did-not-outperform-references'?'The candidate did not outperform the reference models.':q.comparison==='outperformed-references'?'The candidate outperformed the reference models in validation and testing.':'';
     const period=test.period??[test.startsAt?.slice(0,10),test.through?.slice(0,10)].filter(Boolean).join(' to ');
     const calibration=test.candidate?.calibration?.map(bin=>bin.games??bin.n).filter(Number.isFinite);
-    return `<p>${esc(meta.selectedModel??'Model')} · ${esc(meta.version??'Version unavailable')}<br>Results through ${esc(meta.dataThrough??'unavailable')} · ${esc(meta.sampleSize??q.training?.games??'Unavailable')} results in model data.</p>
+    return `<p>${esc(meta.selectedModel??'Model')} · ${esc(meta.version??'Version unavailable')}<br>Results through ${esc(throughDate(meta.dataThrough))} · ${(meta.sampleSize??q.training?.games)!=null?esc(meta.sampleSize??q.training?.games)+' results in model data':'sample size unavailable'}.</p>
       ${comparison?`<p>${comparison}</p>`:''}<p>${rows.length?`Held-out winner evaluation${period?' · '+esc(period):''}. Lower scores are better.`:'Held-out winner metrics unavailable.'} Staking validation is unavailable.</p>
       ${calibration?.length?`<p>Candidate calibration counts by probability bin (low to high) · ${calibration.join(' / ')}.</p>`:''}
       ${rows.length?`<table><thead><tr><th>Model</th><th>Games</th><th>Brier</th><th>Log loss</th></tr></thead><tbody>${rows.map(([label,m])=>`<tr><th scope="row">${label}</th><td>${esc(m.games??m.n??'—')}</td><td>${number(m.brier)}</td><td>${number(m.logLoss)}</td></tr>`).join('')}</tbody></table>`:''}`;
@@ -192,7 +193,7 @@
       ${m?`<dl class="rec-metrics">${statistic('Model win',percent(m.unconditionalProbability))}${statistic('Break-even',percent(m.breakEven))}${statistic('Market no-vig',percent(a.noVig))}${statistic('Model EV',percent(m.expectedReturn))}</dl><p>EV per unit = P(win) × (decimal odds − 1) − P(loss).</p>`:''}
       ${s?`<p>${esc(s.trials)} seeded trials · Monte Carlo error ${percent(s.standardError)}. Sampling error does not measure model uncertainty.</p>`:''}
       <p><strong>Recommended stake unavailable.</strong> ${esc(a.evidence?.validationReason??'')}</p>
-      <details><summary>Model and evidence</summary><p>${esc(a.meta?.selectedModel??'Unavailable')} · ${esc(a.meta?.version??'Unavailable')} · Results through ${esc(a.meta?.dataThrough??'unavailable')}</p>
+      <details><summary>Model and evidence</summary><p>${esc(a.meta?.selectedModel??'Unavailable')} · ${esc(a.meta?.version??'Unavailable')} · Results through ${esc(throughDate(a.meta?.dataThrough))}</p>
       <p>${esc((a.limitations??[]).join(' '))}</p></details>`;
     if(details.dataset.content!==html){details.innerHTML=html;details.dataset.content=html;if(open)details.querySelector('details').open=true;}
     discussion?.sync();

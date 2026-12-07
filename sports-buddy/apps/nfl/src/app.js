@@ -27,8 +27,22 @@ function showTool(value){state.tab=value;render();}
 
 const TABS=[['sim','Weekly Sim'],['builder','Build My Picks'],['matchup','Matchup Engine'],['ratings','Team Ratings'],['upsets','Upset Alerts'],['news','News & Insights'],['history','Prediction History'],['saved','My Saved Picks']];
 
+// Inside Sports Buddy this page is an iframe sized to its full content height, so fixed
+// overlays must be placed within the part of the frame the parent window actually shows.
+function visibleBand(){
+  try{
+    const frame=window.frameElement;if(!frame)return null;
+    const rect=frame.getBoundingClientRect(),height=frame.ownerDocument.defaultView.innerHeight;
+    const top=Math.max(0,-rect.top),bottom=Math.min(rect.height,height-rect.top);
+    return bottom>top?{top,bottom}:null;
+  }catch{return null;}
+}
 function message(text,error=false){
-  status.textContent=text;status.classList.toggle('is-error',error);status.classList.add('is-visible');
+  status.textContent=text;status.classList.toggle('is-error',error);
+  const band=visibleBand();
+  status.style.top=band?`${Math.max(band.top+12,band.bottom-22-status.offsetHeight)}px`:'';
+  status.style.bottom=band?'auto':'';
+  status.classList.add('is-visible');
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>status.classList.remove('is-visible'),7000);
 }
 function key(){return `${state.season}-${state.week}-${state.model}`;}
@@ -133,13 +147,19 @@ function openDialog({title,value='',body='',label='Pick-set name',submit='Save',
   closeDialog();
   const previous=document.activeElement;
   dialogs.innerHTML=`<div class="dialog-backdrop"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><p class="dialog-kicker">Your playbook</p><h2 id="dialog-title">${esc(title)}</h2>${body?`<p>${esc(body)}</p>`:''}<form>${field?`<div class="field"><label for="dialog-input">${esc(label)}</label><input id="dialog-input" name="title" value="${esc(value)}" maxlength="100" required autocomplete="off"></div>`:''}<p class="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" class="btn btn-secondary" data-cancel>Cancel</button><button class="btn btn-primary" type="submit">${esc(submit)}</button></div></form></section></div>`;
+  const band=visibleBand();
+  if(band){
+    const box=dialogs.querySelector('.dialog');
+    dialogs.querySelector('.dialog-backdrop').style.placeItems='start center';
+    box.style.marginTop=`${Math.max(0,band.top+Math.max(16,(band.bottom-band.top-box.offsetHeight)/2)-22)}px`;
+  }
   const form=dialogs.querySelector('form');
-  const cancel=()=>{closeDialog();previous?.focus();};
+  const cancel=()=>{closeDialog();previous?.focus({preventScroll:true});};
   dialogs.querySelector('[data-cancel]').onclick=cancel;
   form.onsubmit=e=>{e.preventDefault();try{onSubmit(form.querySelector('input')?.value);closeDialog();}catch(error){form.querySelector('.dialog-error').textContent=error.message;}};
   const onKey=e=>{if(e.key==='Escape')cancel();if(e.key==='Tab'){const items=[...dialogs.querySelectorAll('button,input')];const first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}};
   document.addEventListener('keydown',onKey);dialogCleanup=()=>document.removeEventListener('keydown',onKey);
-  (form.querySelector('input')??form.querySelector('[data-cancel]')).focus();form.querySelector('input')?.select();
+  (form.querySelector('input')??form.querySelector('[data-cancel]')).focus({preventScroll:Boolean(band)});form.querySelector('input')?.select();
 }
 function save(type){
   const draft=currentDraft(),slate=type==='custom'?draft.custom:draft.reopened??draft.generated;

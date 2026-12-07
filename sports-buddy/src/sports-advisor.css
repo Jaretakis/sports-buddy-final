@@ -145,4 +145,16 @@ body:has(#sports-workspace) .brand,body:has(#sports-workspace) .brand small{colo
 #sports-workspace #nfl-recommendations .rec-controls :is(select,input){background:#151516!important;color:#f8f7f9!important}
 #sports-workspace #rec-load{background:#c32335!important;color:#fff!important}
 
-body:has(#sports-workspace) .top .bb-account-link{background:#c32335!important;color:#fff!important;border:1px solid #c32335!important;border-radius:999px;padding:9px 16px;font-weight:700}
+body:has(#sports-workspace) .top .bb-account-link{background:#c32335!important;color:#fff!important;border:1px solid #c32335!important;border-radius:999px;padding:9px 16px;font:700 16px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+/* Retained light-theme views keep their own light panel inside the dark dashboard, so their dark ink stays readable. */
+body:has(#sports-workspace) main#home,
+#sports-workspace #league,
+#sports-workspace #betting-panel,
+#sports-workspace #nfl-desk>.nfl-desk{background:var(--bg);background-image:radial-gradient(ellipse at 90% 0%,var(--surface-tint),transparent 48%);color:var(--text);border-radius:18px}
+body:has(#sports-workspace) main#home{margin:20px auto;width:calc(100% - 40px)}
+.with-sport-sidebar #sports-workspace>#league{padding:24px clamp(16px,2.5vw,32px)}
+#sports-workspace #betting-panel{padding:24px clamp(16px,2.5vw,32px)}
+#sports-workspace #league .league-title,#sports-workspace #league .league-title h1{color:var(--text)!important}
+/* Model-quality tables sit on the dark advisor surface, not the retained light table style. */
+#sports-workspace :is(.advisor-quality,#nfl-model-quality) th{background:var(--advisor-raised)!important;color:var(--advisor-text)!important}
