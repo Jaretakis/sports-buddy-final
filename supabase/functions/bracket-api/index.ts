@@ -29,7 +29,8 @@ const oddsService=serviceClient&&oddsApiKey?createOddsService({
   apiKey:oddsApiKey,
   repository:createOddsRepository(serviceClient),
 }):undefined;
-const explain=createNFLAgent({apiKey:Deno.env.get('OPENAI_API_KEY'),model:Deno.env.get('OPENAI_MODEL')});
+const explain=createNFLAgent({apiKey:Deno.env.get('OPENAI_API_KEY'),model:Deno.env.get('OPENAI_MODEL'),
+  reasoningEffort:Deno.env.get('OPENAI_REASONING_EFFORT')??'minimal'});
 const analysisService=createNFLAnalysisService({
   loadForecasts:async()=>forecast,
   loadQuotes:async(userId:string)=>oddsService?.query(userId,new URLSearchParams({sport:'nfl'})),
