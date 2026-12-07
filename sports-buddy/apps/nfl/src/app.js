@@ -2,6 +2,7 @@ import {generateSlate,gradePicks,createRecord,chance,favorite,outcomeLabel,forec
 import {createStore} from './storage.js';
 import {team} from './teams.js';
 import {validateDigest,insightsForWeek,insightsForGame} from './news.js';
+import {fetchHeadlines,fetchStory} from './headlines.js';
 import {formatDateLabel} from './dates.js';
 import {createHistoryView} from './history-view.js';
 
@@ -19,6 +20,7 @@ function sourceDateLabel(source){
   return source.publishedAt?`Published ${date(source.publishedAt)}`:source.retrievedAt?`Publication date unavailable · Checked ${date(source.retrievedAt)}`:'Publication date unavailable';
 }
 let data,store,state,historyView,toastTimer,dialogCleanup=()=>{};
+const headlines={status:'idle',items:[],error:null,loadedAt:null,filter:'all',open:null,stories:new Map()};
 const drafts=new Map();
 let guidedDesk,guidedElement;
 const PRIMARY_TABS=[['week','This Week'],['picks','Top Picks'],['saved','My Picks'],['performance','Performance']];
@@ -127,17 +129,66 @@ function renderUpsets(){
   const rows=forecastGames(currentDraft()).filter(g=>Math.min(g.prediction.homeWin,g.prediction.awayWin)>=.3).sort((a,b)=>Math.min(b.prediction.homeWin,b.prediction.awayWin)-Math.min(a.prediction.homeWin,a.prediction.awayWin));
   return `<div class="section-head"><div><p class="section-kicker">Keep an eye on these</p><h2>Upset Alerts</h2><p>Model underdogs with at least a 30% win estimate. An alert is a reason to compare the matchup, not a guarantee.</p></div><span class="tag tag-risk">${rows.length} games to watch</span></div>${rows.length?`<div class="game-grid">${rows.map(g=>gameCard(g,g.prediction.homeWin<g.prediction.awayWin?'home':'away',{alert:true})).join('')}</div>`:'<div class="empty-state"><h3>No close underdogs in this slate</h3><p>Try another week or compare a matchup.</p></div>'}`;
 }
+function teamNames(){
+  const names=new Set();
+  for(const g of data.games.filter(g=>g.season===state.season&&g.week===state.week))for(const code of [g.home,g.away])names.add(team(code).fullName);
+  return names;
+}
+function headlineMatchup(item){
+  const games=data.games.filter(g=>g.season===state.season&&g.week===state.week);
+  return games.find(g=>[g.home,g.away].some(code=>item.teams.includes(team(code).fullName)))??null;
+}
+async function loadHeadlines(force=false){
+  if(headlines.status==='loading'||(!force&&headlines.status==='ready'))return;
+  headlines.status='loading';headlines.error=null;if(state?.tab==='news')render();
+  try{headlines.items=await fetchHeadlines();headlines.status='ready';headlines.loadedAt=new Date().toISOString();}
+  catch(error){headlines.status='error';headlines.error=error.name==='AbortError'?'The headline request timed out.':'Live headlines could not be loaded right now.';}
+  if(state?.tab==='news')render();
+}
+async function openStory(id){
+  const item=headlines.items.find(a=>a.id===id);if(!item)return;
+  headlines.open=id;render();
+  if(headlines.stories.has(id))return;
+  headlines.stories.set(id,{status:'loading',paragraphs:[]});render();
+  try{const paragraphs=await fetchStory(item);headlines.stories.set(id,{status:paragraphs.length?'ready':'summary',paragraphs});}
+  catch{headlines.stories.set(id,{status:'summary',paragraphs:[]});}
+  if(headlines.open===id)render();
+}
+function renderReader(item){
+  const story=headlines.stories.get(item.id)??{status:'loading',paragraphs:[]},game=headlineMatchup(item);
+  const body=story.status==='loading'?'<p class="toolbar-note">Loading the full story…</p>':story.paragraphs.length?story.paragraphs.map(p=>`<p>${esc(p)}</p>`).join(''):`<p>${esc(item.description||'No summary was provided for this story.')}</p><p class="toolbar-note">The full text is not available in the app for this story, so the ESPN summary is shown.</p>`;
+  return `<article class="news-reader" id="news-reader" tabindex="-1" aria-labelledby="news-reader-title"><button type="button" class="btn btn-secondary btn-small" data-action="close-story">← All headlines</button>
+  ${item.image?`<img class="news-reader-image" src="${esc(item.image)}" alt="${esc(item.imageCaption??'')}" loading="lazy" referrerpolicy="no-referrer">`:''}
+  <div class="game-top">${item.availability?'<span class="tag tag-risk">Injury / availability</span>':''}${item.teams.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+  <h3 id="news-reader-title">${esc(item.headline)}</h3><p class="score-range">${item.byline?esc(item.byline)+' · ':''}${item.published?esc(reviewDate(item.published)):'Date unavailable'} · ESPN</p>
+  <div class="news-reader-body">${body}</div>
+  ${game?`<div class="news-callout"><div><span class="eyebrow">Before you bet</span><strong>${esc(team(game.away).fullName)} at ${esc(team(game.home).fullName)}</strong><p>News is context only. It does not change the model forecast, so check the matchup and the current price.</p></div><button type="button" class="btn btn-primary btn-small" data-action="matchup" data-game="${esc(game.id)}">Open matchup</button></div>`:''}
+  </article>`;
+}
+function renderHeadlines(){
+  if(headlines.status==='idle')setTimeout(()=>void loadHeadlines(),0);
+  const open=headlines.items.find(a=>a.id===headlines.open);
+  if(open)return renderReader(open);
+  const weekTeams=teamNames(),filter=headlines.filter;
+  const items=headlines.items.filter(a=>filter==='availability'?a.availability:filter==='week'?a.teams.some(t=>weekTeams.has(t)):true);
+  const filters=[['all','All headlines'],['week','This week’s matchups'],['availability','Injuries & availability']];
+  const list=headlines.status==='loading'&&!headlines.items.length?'<p class="toolbar-note">Loading live NFL headlines…</p>':headlines.status==='error'&&!headlines.items.length?`<div class="empty-state"><h3>Headlines are unavailable</h3><p>${esc(headlines.error)}</p><button type="button" class="btn btn-primary" data-action="reload-headlines">Try again</button></div>`:!items.length?'<div class="empty-state"><h3>No headlines match this filter</h3><p>Choose another filter or refresh.</p></div>':`<div class="headline-grid">${items.map(a=>`<button type="button" class="headline-card" data-action="open-story" data-id="${esc(a.id)}">${a.image?`<img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<span class="headline-meta">${a.availability?'<span class="tag tag-risk">Injury / availability</span>':''}${a.teams.slice(0,2).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span><strong>${esc(a.headline)}</strong><span class="headline-summary">${esc(a.description)}</span><small>${a.published?esc(reviewDate(a.published)):''} · Read in app</small></button>`).join('')}</div>`;
+  return `<section class="headlines" aria-labelledby="headlines-title"><div class="news-actions"><h3 id="headlines-title">Latest NFL headlines</h3><div class="actions">${filters.map(([id,label])=>`<button type="button" class="btn btn-small ${filter===id?'btn-primary':'btn-secondary'}" data-action="headline-filter" data-filter="${id}" aria-pressed="${filter===id}">${label}</button>`).join('')}<button type="button" class="btn btn-secondary btn-small" data-action="reload-headlines">Refresh</button></div></div>
+  <p class="toolbar-note">Live from ESPN${headlines.loadedAt?' · Updated '+esc(reviewDate(headlines.loadedAt)):''} · Open any story to read it here.</p>${list}</section>`;
+}
 function renderNews(){
   const digest=data.news,items=insightsForWeek(digest,state.season,state.week);
   const latest=digest?`${digest.season} Week ${digest.week}`:'';
   const errorBanner=data.newsError?`<p class="notice notice-warning news-load-error"><strong>News reload unavailable.</strong> ${esc(data.newsError)} ${digest?`Last valid review retained · Reviewed ${esc(reviewDate(digest.reviewedAt))}.`:'No valid review is available yet.'}</p>`:'';
-  return `<div class="section-head"><div><p class="section-kicker">Beyond the final score</p><h2>News & Insights</h2><p>Matchup signals from reporting and game data, with the evidence and the open questions together.</p></div><span class="tag">Weekly Thursday review · 9 AM ET</span></div>
-  <div class="news-actions"><p class="toolbar-note">Local verified digest · no live crawling</p><button type="button" class="btn btn-secondary btn-small" data-action="reload-news">Reload news</button></div>
+  return `<div class="section-head"><div><p class="section-kicker">Beyond the final score</p><h2>News & Insights</h2><p>Live headlines you can read here, plus reviewed matchup signals with their evidence.</p></div><span class="tag">Read in app · no outside links</span></div>
   ${errorBanner}
+  ${renderHeadlines()}
+  <h3 class="news-subhead">Reviewed matchup insights</h3>
+  <div class="news-actions"><p class="toolbar-note">Hand-reviewed weekly digest with sources</p><button type="button" class="btn btn-secondary btn-small" data-action="reload-news">Reload news</button></div>
   <p class="notice">These insights provide context. They make no automatic changes to projected scores or saved picks. Evidence confidence describes the supporting facts, not certainty about a game outcome.</p>
   ${digest?`<p class="review-date">Last reviewed ${esc(reviewDate(digest.reviewedAt))} · ${latest} · ${items.length} active insights for this week</p>`:''}
-  ${items.length?`<div class="insights-grid">${items.map(item=>`<article class="insight-card" id="insight-${esc(item.id)}"><div class="game-top"><span class="tag">${esc(item.category.replaceAll('-',' '))}</span><span class="tag">Evidence: ${esc(item.confidence)}</span></div><div class="insight-teams">${item.teamCodes.map(code=>logo(code)).join('')}</div><h3>${esc(item.title)}</h3><p>${esc(item.summary)}</p><div class="insight-analysis"><span class="eyebrow">What to watch · analysis</span><p>${esc(item.whyItMatters)}</p></div><details><summary>Evidence and sources (${item.sources.length})</summary><dl class="insight-stats">${item.stats.map(stat=>`<dt>${esc(stat.label)}</dt><dd>${esc(stat.value)}<small>Data cutoff: ${esc(stat.cutoff)}</small></dd>`).join('')}</dl><ul class="insight-sources">${item.sources.map(source=>`<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)} ↗</a><small>${esc(sourceDateLabel(source))} · Event ${esc(date(source.eventDate))}</small><p>${esc(source.fact)}</p></li>`).join('')}</ul></details><p class="score-range">Watch until ${esc(kickoff(item.expiresAt))} · Context only</p></article>`).join('')}</div>`:`<div class="empty-state"><h3>${data.newsError?'The news review could not be loaded':'No active review for this week'}</h3><p>${data.newsError?esc(data.newsError):digest?`The latest digest covers ${latest}. Expired items are not shown as current news.`:'A verified review will appear here when available.'}</p>${digest&&(digest.season!==state.season||digest.week!==state.week)?`<button class="btn btn-primary" data-action="latest-news">View ${latest} insights</button>`:''}</div>`}
-  <details class="model-details"><summary>Model research and what changed</summary><p>The original normal-margin conversion overstated final NFL ties. A training-only correction now scales the tie estimate using observed training frequency while preserving the home/away split for non-tie outcomes. Score forecasts are unchanged by this correction.</p><p>We also compared opponent-adjusted ratings, rest features and passing/rushing efficiency. Their score improvements were inconsistent, so they are not the default forecast model.</p><p><a href="model/experiments-report.md" target="_blank" rel="noopener">Opponent-strength experiments</a> · <a href="model/efficiency-report.md" target="_blank" rel="noopener">Football efficiency experiments</a></p></details>`;
+  ${items.length?`<div class="insights-grid">${items.map(item=>`<article class="insight-card" id="insight-${esc(item.id)}"><div class="game-top"><span class="tag">${esc(item.category.replaceAll('-',' '))}</span><span class="tag">Evidence: ${esc(item.confidence)}</span></div><div class="insight-teams">${item.teamCodes.map(code=>logo(code)).join('')}</div><h3>${esc(item.title)}</h3><p>${esc(item.summary)}</p><div class="insight-analysis"><span class="eyebrow">What to watch · analysis</span><p>${esc(item.whyItMatters)}</p></div><details><summary>Evidence and sources (${item.sources.length})</summary><dl class="insight-stats">${item.stats.map(stat=>`<dt>${esc(stat.label)}</dt><dd>${esc(stat.value)}<small>Data cutoff: ${esc(stat.cutoff)}</small></dd>`).join('')}</dl><ul class="insight-sources">${item.sources.map(source=>`<li><strong>${esc(source.title)}</strong><small>${esc(sourceDateLabel(source))} · Event ${esc(date(source.eventDate))}</small><p>${esc(source.fact)}</p></li>`).join('')}</ul></details><p class="score-range">Watch until ${esc(kickoff(item.expiresAt))} · Context only</p></article>`).join('')}</div>`:`<div class="empty-state"><h3>${data.newsError?'The news review could not be loaded':'No active review for this week'}</h3><p>${data.newsError?esc(data.newsError):digest?`The latest digest covers ${latest}. Expired items are not shown as current news.`:'A verified review will appear here when available.'}</p>${digest&&(digest.season!==state.season||digest.week!==state.week)?`<button class="btn btn-primary" data-action="latest-news">View ${latest} insights</button>`:''}</div>`}
+  <details class="model-details"><summary>Model research and what changed</summary><p>The original normal-margin conversion overstated final NFL ties. A training-only correction now scales the tie estimate using observed training frequency while preserving the home/away split for non-tie outcomes. Score forecasts are unchanged by this correction.</p><p>We also compared opponent-adjusted ratings, rest features and passing/rushing efficiency. Their score improvements were inconsistent, so they are not the default forecast model.</p></details>`;
 }
 function renderSaved(rows){
   return `<div class="section-head"><div><p class="section-kicker">Your playbook</p><h2>My Saved Picks</h2><p>Exact predictions and selections, saved on this browser at this localhost address. No Google account or cloud storage is connected.</p></div><div class="actions"><label class="btn btn-secondary btn-small backup-label">Import backup<input id="import-backup" type="file" accept="application/json,.json" class="sr-only"></label></div></div>${rows===null?`<div class="error-state"><h3>Saved picks could not be read</h3><p>The stored data has been preserved. Avoid clearing browser data if you need to recover it.</p></div>`:!rows.length?`<div class="empty-state"><p class="eyebrow">Your first slate is waiting</p><h3>Make a week worth saving.</h3><p>Generate picks in Weekly Sim, or choose your own in Build My Picks.</p><button class="btn btn-primary" data-tab="sim">Go to Weekly Sim</button></div>`:`<div class="saved-grid">${rows.map(r=>{const grade=gradePicks(r.games,r.picks);return `<article class="saved-card"><div class="game-top"><span class="tag">${r.season} · Week ${r.week}</span><span class="tag">${r.type==='custom'?'Custom':'Generated'}</span></div><h3>${esc(r.title)}</h3><p>${r.games.length} picks · ${grade.letter} · ${grade.score}/100 model support</p><p class="score-range">Saved ${date(r.createdAt)} · ${esc(r.modelVersion)}<br>Data through ${snapshotDate(r.dataThrough)}</p><div class="actions"><button class="btn btn-primary btn-small" data-action="reopen" data-id="${esc(r.id)}">Reopen</button><button class="btn btn-secondary btn-small" data-action="edit-saved" data-id="${esc(r.id)}">Edit picks</button><button class="btn btn-secondary btn-small" data-action="rename" data-id="${esc(r.id)}">Rename</button><button class="btn btn-secondary btn-small" data-action="export" data-id="${esc(r.id)}">Export</button><button class="btn btn-secondary btn-small" data-action="delete" data-id="${esc(r.id)}">Delete</button></div></article>`;}).join('')}</div>`}<p class="notice">Browser data clearing can remove these saves. Export a JSON copy to keep a backup. Saves at 127.0.0.1 and localhost use different browser storage.</p>`;
@@ -237,6 +288,10 @@ root.addEventListener('click',e=>{
     else if(action==='import-current')importCurrent();
     else if(action==='open-news'){state.tab='news';state.focusGame=null;render();}
     else if(action==='reload-news'){reloadNews();}
+    else if(action==='reload-headlines'){void loadHeadlines(true);}
+    else if(action==='headline-filter'){headlines.filter=button.dataset.filter;render();root.querySelector(`[data-filter="${button.dataset.filter}"]`)?.focus({preventScroll:true});}
+    else if(action==='open-story'){void openStory(button.dataset.id);const reader=root.querySelector('#news-reader');reader?.focus({preventScroll:true});reader?.scrollIntoView({block:'start'});}
+    else if(action==='close-story'){const id=headlines.open;headlines.open=null;render();root.querySelector(`[data-action="open-story"][data-id="${CSS.escape(id??'')}"]`)?.focus();}
     else if(action==='latest-news'){state.season=data.news.season;state.week=data.news.week;state.focusGame=null;render();}
     else {
       const record=store.list().find(r=>r.id===button.dataset.id);if(!record)throw Error('Saved picks could not be found.');
