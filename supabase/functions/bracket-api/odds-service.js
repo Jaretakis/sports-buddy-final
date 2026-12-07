@@ -140,7 +140,9 @@ export function createOddsService({apiKey,repository,fetcher=fetch,now=()=>Date.
       if(reservation?.status==='cached')return {data:reservation.data,fetchedAt:reservation.fetchedAt,cached:true};
       if(reservation?.status!=='leased')fail(reservationFailure(reservation?.status));
       const leaseId=reservation.leaseId;
-      let completed=false;
+      // Refund the credit only when the provider certainly did not charge: it answered with an error,
+      // or the connection failed before any answer. A timeout or an invalid successful answer keeps it.
+      let completed=false,refundable=false;
       try{
         const endpoint=new URL(`https://api.the-odds-api.com/v4/sports/${request.apiSport}${request.eventId?`/events/${request.eventId}`:''}/odds`);
         endpoint.searchParams.set('apiKey',apiKey);
@@ -152,8 +154,10 @@ export function createOddsService({apiKey,repository,fetcher=fetch,now=()=>Date.
         const timeout=setTimeout(()=>controller.abort(),REQUEST_TIMEOUT_MS);
         let data;
         try{
-          const response=await fetcher(endpoint.toString(),{method:'GET',headers:{Accept:'application/json'},signal:controller.signal});
-          if(!response?.ok)fail(UNAVAILABLE);
+          let response;
+          try{response=await fetcher(endpoint.toString(),{method:'GET',headers:{Accept:'application/json'},signal:controller.signal});}
+          catch(error){refundable=!controller.signal.aborted;throw error;}
+          if(!response?.ok){refundable=true;fail(UNAVAILABLE);}
           data=validateResponse(await readBoundedJson(response),request.markets,request.eventId);
         }finally{clearTimeout(timeout);}
         const fetchedAt=new Date(now()).toISOString();
@@ -163,7 +167,7 @@ export function createOddsService({apiKey,repository,fetcher=fetch,now=()=>Date.
       }catch{
         fail(UNAVAILABLE);
       }finally{
-        if(!completed){try{await repository.release(request.cacheKey,leaseId);}catch{}}
+        if(!completed){try{await (refundable&&repository.refund?repository.refund:repository.release)(request.cacheKey,leaseId);}catch{}}
       }
     },
   };
