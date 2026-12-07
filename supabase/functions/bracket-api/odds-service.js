@@ -122,6 +122,8 @@ function validateResponse(data,markets,eventId){
 
 function reservationFailure(status){
   if(status==='rate_limited'||status==='budget_exceeded')return {status:429,message:'The odds request limit has been reached. Try again later.'};
+  if(status==='user_budget_exceeded')return {status:429,message:'You have reached today\'s live-odds limit for your account. Previous quotes were retained.'};
+  if(status==='unknown_event')return {status:400,message:'Load this sport\'s odds board before requesting player props for one of its games.'};
   if(status==='invalid')return BAD_REQUEST;
   if(status==='pending')return {status:503,message:'Odds for this market are already being fetched. Try again shortly.'};
   return UNAVAILABLE;
