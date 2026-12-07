@@ -158,3 +158,7 @@ body:has(#sports-workspace) main#home{margin:20px auto;width:calc(100% - 40px)}
 #sports-workspace #league .league-title,#sports-workspace #league .league-title h1{color:var(--text)!important}
 /* Model-quality tables sit on the dark advisor surface, not the retained light table style. */
 #sports-workspace :is(.advisor-quality,#nfl-model-quality) th{background:var(--advisor-raised)!important;color:var(--advisor-text)!important}
+/* Off-season notice shown above a sport's workspace. */
+#season-banner{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;max-width:1460px;margin:16px auto 0;width:calc(100% - 40px);box-sizing:border-box;padding:14px 18px;border:1px solid #8a6a1f;border-left:4px solid #e2b758;border-radius:13px;background:#2a2417;color:#f8f7f9;font-size:15px;line-height:1.55}
+#season-banner[hidden]{display:none}
+#season-banner strong{color:#f3cf7a;text-transform:uppercase;letter-spacing:1px;font-size:12px}
