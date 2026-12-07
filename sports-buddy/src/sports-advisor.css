@@ -162,3 +162,10 @@ body:has(#sports-workspace) main#home{margin:20px auto;width:calc(100% - 40px)}
 #season-banner{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;max-width:1460px;margin:16px auto 0;width:calc(100% - 40px);box-sizing:border-box;padding:14px 18px;border:1px solid #8a6a1f;border-left:4px solid #e2b758;border-radius:13px;background:#2a2417;color:#f8f7f9;font-size:15px;line-height:1.55}
 #season-banner[hidden]{display:none}
 #season-banner strong{color:#f3cf7a;text-transform:uppercase;letter-spacing:1px;font-size:12px}
+
+/* The agent needs a Google sign-in; label it wherever the agent appears. */
+.agent-signin-tag {display:inline-block;margin-left:6px;padding:2px 8px;border:1px solid var(--line,#424246);border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.02em;color:var(--muted,#c4c0c8);vertical-align:middle;white-space:nowrap}
+.agent-signin {display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0;padding:10px 12px;border:1px solid var(--line,#424246);border-radius:10px;background:var(--raised,#2b2b2e)}
+.agent-signin[hidden] {display:none}
+.agent-signin p {margin:0;flex:1;min-width:12rem}
+.rec-agent [data-agent-signin] {margin-top:6px}

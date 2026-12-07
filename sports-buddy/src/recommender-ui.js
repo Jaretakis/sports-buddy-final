@@ -194,7 +194,7 @@
       <p><strong>Recommended stake</strong><br>Unavailable. ${esc(a.evidence?.validationReason??'Selection-level validation is unavailable.')}</p>
       <details><summary>Model and evidence</summary><p>${esc(meta?.selectedModel??'Unavailable')} · ${esc(meta?.version??'Unavailable')} · calibration ${meta?.calibrated?'active':'inactive'}. Forecast generated ${esc(quoteDate(meta?.generatedAt))}. Results through ${esc(meta?.dataThrough??'unavailable')}.</p><p>Team sample sizes: ${esc(a.game?.away??'Away')} ${esc(a.evidence?.teamSamples?.away??'unavailable')} · ${esc(a.game?.home??'Home')} ${esc(a.evidence?.teamSamples?.home??'unavailable')}. Selection-level validation sample: ${esc(a.evidence?.sampleSize??'unavailable')}.</p><p>${esc((a.limitations??[]).join(' '))}</p>
       ${a.quote?.settlementSource?`<p><a target="_blank" rel="noopener noreferrer" href="${esc(a.quote.settlementSource)}">Tie settlement rule ↗</a></p>`:''}
-      ${(a.evidence?.news??[]).map(newsEvidence).join('')||'<p>No current reviewed matchup news.</p>'}</details><section class="rec-agent" aria-live="polite"><h3>Agent explanation</h3><p>${esc(agentCurrent||!remote?agentStatus:'Agent explanation unavailable for the current evidence.')}</p>${text?`<p>${esc(text)}</p>`:''}</section>`;
+      ${(a.evidence?.news??[]).map(newsEvidence).join('')||'<p>No current reviewed matchup news.</p>'}</details><section class="rec-agent" aria-live="polite"><h3>Agent explanation ${root.SportsAdvisorUI?.signInTag??''}</h3><p>${esc(agentCurrent||!remote?agentStatus:'Agent explanation unavailable for the current evidence.')}</p>${text?`<p>${esc(text)}</p>`:''}${hostedOdds()&&!hostedOdds().signedIn?'<button type="button" class="button primary" data-agent-signin>Sign in with Google</button>':''}</section>`;
     if(panelMarkup!==html){
       body.innerHTML=html;panelMarkup=html;
       if(expanded)body.querySelector('details').open=true;
@@ -207,7 +207,7 @@
     const request=++sequence;state.row={...row};trigger=button;remote=null;agentText='';
     sourceAtRequest=sourceSnapshot(evaluate());
     const host=hostedOdds(),canAsk=host?.ready&&host.signedIn&&typeof host.requestNFLAnalysis==='function';
-    agentStatus=canAsk?'Checking the selected quote…':'Agent unavailable. A connected account and configured service are required.';
+    agentStatus=canAsk?'Checking the selected quote…':host&&!host.signedIn?'You must sign in with Google to use the agent.':'Agent unavailable. A connected account and configured service are required.';
     checking=Boolean(canAsk);
     panel().innerHTML='<div class="rec-panel-heading"><h2 id="analysis-title">Selection analysis</h2><button type="button" id="rec-close" aria-label="Close analysis">Close</button></div><div id="nfl-analysis-body"></div><div class="advisor-handoff"></div><section class="advisor-conversation"></section>';
     panel().hidden=false;get('originals').classList.add('with-analysis');drawAnalysis();get('rec-close').focus();schedule();
